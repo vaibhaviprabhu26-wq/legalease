@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Case Report - {{ case.get('case_id', 'Case Report') }}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: #f5f5f3;
+            color: #171717;
+            padding: 35px;
+        }
+
+        .report-wrapper {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* HEADER */
+
+        .report-header {
+            background: #111111;
+            color: white;
+            padding: 35px 40px;
+            border-radius: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .brand {
+            color: #d4af37;
+            font-size: 13px;
+            letter-spacing: 3px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .report-header h1 {
+            font-family: "Playfair Display", serif;
+            font-size: 38px;
+        }
+
+        .case-id {
+            color: #d4af37;
+            margin-top: 8px;
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            border: none;
+            cursor: pointer;
+            padding: 12px 18px;
+            border-radius: 9px;
+            font-weight: 600;
+        }
+
+        .print-btn {
+            background: #d4af37;
+            color: #111;
+        }
+
+        .back-btn {
+            background: #ffffff18;
+            color: white;
+            border: 1px solid #ffffff30;
+        }
+
+        /* SECTION */
+
+        .section {
+            background: white;
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 22px;
+            box-shadow: 0 8px 30px rgba(0,0,0,.05);
+        }
+
+        .section-title {
+            font-family: "Playfair Display", serif;
+            font-size: 24px;
+            margin-bottom: 22px;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        .section-title::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 4px;
+            width: 4px;
+            height: 22px;
+            background: #d4af37;
+            border-radius: 5px;
+        }
+
+        /* OVERVIEW */
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .info-box {
+            background: #f7f7f5;
+            border-radius: 12px;
+            padding: 17px;
+            border: 1px solid #eeeeeb;
+        }
+
+        .info-label {
+            color: #777;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 7px;
+        }
+
+        .info-value {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        /* CLIENT */
+
+        .client-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .client-avatar {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: #111;
+            color: #d4af37;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .client-name {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .client-info {
+            color: #777;
+            margin-top: 5px;
+        }
+
+        /* DESCRIPTION */
+
+        .description {
+            line-height: 1.8;
+            color: #555;
+            background: #fafafa;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        /* TIMELINE */
+
+        .timeline {
+            position: relative;
+            margin-left: 15px;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 8px;
+            top: 5px;
+            bottom: 5px;
+            width: 2px;
+            background: #ddd;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 38px;
+            padding-bottom: 28px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 0;
+            top: 3px;
+            width: 18px;
+            height: 18px;
+            background: #d4af37;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 0 2px #d4af37;
+        }
+
+        .timeline-date {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 5px;
+        }
+
+        .timeline-title {
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .timeline-text {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* TABLE */
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            background: #111;
+            color: white;
+            padding: 13px;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 14px 13px;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+
+        /* STATUS */
+
+        .status {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            background: #f1ead0;
+            color: #806714;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* FOOTER */
+
+        .report-footer {
+            text-align: center;
+            color: #888;
+            padding: 25px;
+            font-size: 12px;
+        }
+
+        /* PRINT */
+
+        @media print {
+
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .header-actions {
+                display: none;
+            }
+
+            .section {
+                box-shadow: none;
+                border: 1px solid #eee;
+                break-inside: avoid;
+            }
+
+            .report-header {
+                border-radius: 0;
+            }
+        }
+
+        @media(max-width: 900px) {
+
+            .overview-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media(max-width: 600px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .report-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+
+            .overview-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="report-wrapper">
+
+    <!-- HEADER -->
+
+    <div class="report-header">
+
+        <div>
+            <div class="brand">LEGALEASE</div>
+
+            <h1>Case Report</h1>
+
+            <div class="case-id">
+                {{ case.get('case_id', 'N/A') }}
+            </div>
+        </div>
+
+        <div class="header-actions">
+
+            <button class="back-btn"
+                    onclick="history.back()">
+                ← Back
+            </button>
+
+            <button class="print-btn"
+                    onclick="window.print()">
+                🖨 Print Report
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- CASE OVERVIEW -->
+
+    <div class="section">
+
+        <h2 class="section-title">
+            Case Overview
+        </h2>
+
+        <div class="overview-grid">
+
+            <div class="info-box">
+                <div class="info-label">Case ID</div>
+                <div class="info-value">
+                    {{ case.get('case_id', 'N/A') }}
+                </div>
+            </div>
+
+            <div class="info-box">
+                <div class="info-label">Case Type</div>
+                <div class="info-value">
+                    {{ case.get('case_type', 'N/A') }}
+                </div>
+            </div>
+
+            <div class="info-box">
+                <div class="info-label">Court</div>
+                <div class="info-value">
+                    {{ case.get('court', 'N/A') }}
+                </div>
+            </div>
+
+            <div class="info-box">
+                <div class="info-label">Status</div>
+                <div class="info-value">
+                    <span class="status">
+                        {{ case.get('status', 'N/A') }}
+                    </span>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <div class="info-label">Case Number</div>
+                <div class="info-value">
+                    {{ case.get('case_number', 'N/A') }}
+                </div>
+            </div>
+
+            <div class="info-box">
+                <div class="info-label">Filing Date</div>
+                <div class="info-value">
+                    {{ case.get('filing_date', 'N/A') }}
+                </div>
+            </div>
+
+            <div class="info-box">
+                <div class="info-label">Next Hearing</div>
+                <div class="info-value">
+                    {{ case.get('next_hearing', 'N/A') }}
+                </div>
+            </div>
+
+            <div class="info-box">
+                <div class="info-label">Hearing Time</div>
+                <div class="info-value">
+                    {{ case.get('hearing_time', 'N/A') }}
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CLIENT -->
+
+    <div class="section">
+
+        <h2 class="section-title">
+            Client Information
+        </h2>
+
+        {% if client %}
+
+        <div class="client-card">
+
+            <div class="client-avatar">
+                {{ client.get('full_name', 'C')[0]|upper }}
+            </div>
+
+            <div>
+
+                <div class="client-name">
+                    {{ client.get('full_name', 'Unknown Client') }}
+                </div>
+
+                <div class="client-info">
+                    {{ client.get('email', 'No email') }}
+                    {% if client.get('phone') %}
+                    &nbsp; • &nbsp; {{ client.get('phone') }}
+                    {% endif %}
+                </div>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <p>No client information available.</p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- CASE DESCRIPTION -->
+
+    <div class="section">
+
+        <h2 class="section-title">
+            Case Description
+        </h2>
+
+        <div class="description">
+
+            {{ case.get('description', 'No case description available.') }}
+
+        </div>
+
+    </div>
+
+
+    <!-- CASE HISTORY -->
+
+    <div class="section">
+
+        <h2 class="section-title">
+            Case History
+        </h2>
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+
+                <div class="timeline-dot"></div>
+
+                <div class="timeline-date">
+                    {{ case.get('filing_date', 'N/A') }}
+                </div>
+
+                <div class="timeline-title">
+                    Case Filed
+                </div>
+
+                <div class="timeline-text">
+                    Case was registered under
+                    <strong>
+                        {{ case.get('case_number', case.get('case_id', 'N/A')) }}
+                    </strong>.
+                </div>
+
+            </div>
+
+
+            {% for hearing in case_hearings %}
+
+            <div class="timeline-item">
+
+                <div class="timeline-dot"></div>
+
+                <div class="timeline-date">
+                    {{ hearing.get('hearing_date', 'N/A') }}
+                </div>
+
+                <div class="timeline-title">
+                    Hearing
+                </div>
+
+                <div class="timeline-text">
+
+                    {% if hearing.get('hearing_time') %}
+                        Time: {{ hearing.get('hearing_time') }}<br>
+                    {% endif %}
+
+                    {% if hearing.get('purpose') %}
+                        Purpose: {{ hearing.get('purpose') }}<br>
+                    {% endif %}
+
+                    {% if hearing.get('status') %}
+                        Status: {{ hearing.get('status') }}
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <!-- HEARING HISTORY -->
+
+    <div class="section">
+
+        <h2 class="section-title">
+            Hearing History
+        </h2>
+
+        {% if case_hearings %}
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Purpose</th>
+                        <th>Status</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for hearing in case_hearings %}
+
+                    <tr>
+
+                        <td>
+                            {{ hearing.get('hearing_date', 'N/A') }}
+                        </td>
+
+                        <td>
+                            {{ hearing.get('hearing_time', 'N/A') }}
+                        </td>
+
+                        <td>
+                            {{ hearing.get('purpose', 'N/A') }}
+                        </td>
+
+                        <td>
+                            <span class="status">
+                                {{ hearing.get('status', 'N/A') }}
+                            </span>
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <p>No hearing history available.</p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- DOCUMENTS -->
+
+    <div class="section">
+
+        <h2 class="section-title">
+            Case Documents
+        </h2>
+
+        {% if case_documents %}
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Document</th>
+                        <th>Type</th>
+                        <th>Uploaded</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for document in case_documents %}
+
+                    <tr>
+
+                        <td>
+                            {{ document.get('filename',
+                               document.get('document_name', 'Document')) }}
+                        </td>
+
+                        <td>
+                            {{ document.get('document_type', 'N/A') }}
+                        </td>
+
+                        <td>
+                            {{ document.get('uploaded_at', 'N/A') }}
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <p>No documents uploaded for this case.</p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- RELATED APPOINTMENTS -->
+
+    <div class="section">
+
+        <h2 class="section-title">
+            Related Appointments
+        </h2>
+
+        {% if related_appointments %}
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for appointment in related_appointments %}
+
+                    <tr>
+
+                        <td>
+                            {{ appointment.get('appointment_date', 'N/A') }}
+                        </td>
+
+                        <td>
+                            {{ appointment.get('appointment_time', 'N/A') }}
+                        </td>
+
+                        <td>
+                            <span class="status">
+                                {{ appointment.get('status', 'N/A') }}
+                            </span>
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <p>No related appointments found.</p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <div class="report-footer">
+
+        LegalEase — Advocate Case & Appointment Management System
+
+        <br>
+
+        Confidential Case Report
+
+    </div>
+
+</div>
+
+</body>
+</html>

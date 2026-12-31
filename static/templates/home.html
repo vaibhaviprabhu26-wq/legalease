@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LegalEase | Advocate Appointment Booking</title>
+
+    <!-- ================= CSS ================= -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/home.css') }}">
+
+    <!-- ================= GOOGLE FONTS ================= -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap"
+          rel="stylesheet">
+
+    <!-- ================= FONT AWESOME ================= -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+                         NAVBAR
+===================================================== -->
+
+<header>
+
+    <nav class="navbar">
+
+        <!-- LOGO -->
+
+        <div class="logo">
+
+            <i class="fa-solid fa-scale-balanced"></i>
+
+            <span>LegalEase</span>
+
+        </div>
+
+
+        <!-- NAV LINKS -->
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="{{ url_for('home') }}">
+                    Home
+                </a>
+            </li>
+
+
+            <li>
+                <a href="{{ url_for('auth.appointment') }}">
+                    Appointment
+                </a>
+            </li>
+
+
+            <!-- PRACTICE AREAS -->
+
+            <li class="dropdown">
+
+                <a href="#">
+
+                    Practice Areas
+
+                    <i class="fa-solid fa-angle-down"></i>
+
+                </a>
+
+
+                <ul class="dropdown-menu">
+
+                    <li>
+                        <a href="{{ url_for('criminal_law') }}">
+                            Criminal Law
+                        </a>
+                    </li>
+
+                </ul>
+
+            </li>
+
+
+            <!-- OTHER -->
+
+            <li class="dropdown">
+
+                <a href="#">
+
+                    Other
+
+                    <i class="fa-solid fa-angle-down"></i>
+
+                </a>
+
+
+                <ul class="dropdown-menu">
+
+                    <li>
+                        <a href="{{ url_for('about') }}">
+                            About Us
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a href="{{ url_for('faq') }}">
+                            FAQ
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a href="{{ url_for('contact') }}">
+                            Contact Us
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a href="{{ url_for('privacy') }}">
+                            Privacy Policy
+                        </a>
+                    </li>
+
+
+                    <li>
+                        <a href="{{ url_for('terms') }}">
+                            Terms & Conditions
+                        </a>
+                    </li>
+
+                </ul>
+
+            </li>
+
+        </ul>
+
+
+        <!-- PROFILE -->
+
+        <div class="profile">
+
+            <a href="{{ url_for('auth.profile') }}">
+
+                <i class="fa-solid fa-user"></i>
+
+            </a>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+
+<!-- =====================================================
+                         HERO
+===================================================== -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="hero-tag">
+            Trusted Legal Services
+        </span>
+
+
+        <h1>
+            Professional Advocate Appointment
+            Booking & Case Management System
+        </h1>
+
+
+        <p>
+
+            Book appointments online, upload legal documents,
+            track case progress and receive trusted legal support
+            from experienced professionals.
+
+        </p>
+
+
+        <div class="hero-buttons">
+
+            <a href="{{ url_for('auth.appointment') }}"
+               class="primary-btn">
+
+                <i class="fa-solid fa-calendar-check"></i>
+
+                Book Appointment
+
+            </a>
+
+
+            <a href="{{ url_for('auth.profile') }}"
+               class="secondary-btn">
+
+                <i class="fa-solid fa-folder-open"></i>
+
+                Track Case
+
+            </a>
+
+        </div>
+
+
+        <!-- HERO FEATURES -->
+
+        <div class="hero-features">
+
+            <div>
+
+                <i class="fa-solid fa-check"></i>
+
+                Online Booking
+
+            </div>
+
+
+            <div>
+
+                <i class="fa-solid fa-check"></i>
+
+                Secure Case Management
+
+            </div>
+
+
+            <div>
+
+                <i class="fa-solid fa-check"></i>
+
+                Confidential Legal Support
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+                    ABOUT ADVOCATE
+===================================================== -->
+
+<section class="about-advocate reveal">
+
+    <div class="container">
+
+
+        <!-- IMAGE -->
+
+        <div class="about-image">
+
+            <img src="{{ url_for('static', filename='images/advocate.jpg') }}"
+                 alt="Advocate">
+
+        </div>
+
+
+        <!-- CONTENT -->
+
+        <div class="about-content">
+
+            <span class="section-tag">
+                About Advocate
+            </span>
+
+
+            <h2>
+                Experienced & Trusted Legal Professional
+            </h2>
+
+
+            <p>
+
+                Our advocate is a qualified
+                <b>LL.B. Graduate</b> with
+                <b>10+ Years of Legal Experience</b>
+                in providing reliable legal consultation
+                and professional representation.
+
+                We are committed to protecting our clients'
+                rights with honesty, dedication,
+                and complete confidentiality.
+
+            </p>
+
+
+            <div class="about-info">
+
+
+                <div class="info-box">
+
+                    <i class="fa-solid fa-graduation-cap"></i>
+
+                    <div>
+
+                        <h4>Education</h4>
+
+                        <span>
+                            LL.B. Graduate
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <i class="fa-solid fa-scale-balanced"></i>
+
+                    <div>
+
+                        <h4>Experience</h4>
+
+                        <span>
+                            10+ Years
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <a href="{{ url_for('about') }}"
+               class="primary-btn">
+
+                Learn More
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+                     ABOUT OFFICE
+===================================================== -->
+
+<section class="about-office reveal">
+
+    <div class="container">
+
+
+        <div class="office-content">
+
+            <span class="section-tag">
+                About Office
+            </span>
+
+
+            <h2>
+                Professional Legal Services Under One Roof
+            </h2>
+
+
+            <p>
+
+                Our office provides trusted legal consultation,
+                appointment booking, case management,
+                and secure document handling in a professional
+                and client-friendly environment.
+
+                We believe in transparency, timely updates,
+                and personalized legal support.
+
+            </p>
+
+
+            <div class="office-list">
+
+                <p>
+
+                    <i class="fa-solid fa-check"></i>
+
+                    Client-Focused Legal Support
+
+                </p>
+
+
+                <p>
+
+                    <i class="fa-solid fa-check"></i>
+
+                    Secure Case Management
+
+                </p>
+
+
+                <p>
+
+                    <i class="fa-solid fa-check"></i>
+
+                    Online Appointment Booking
+
+                </p>
+
+
+                <p>
+
+                    <i class="fa-solid fa-check"></i>
+
+                    Confidential Legal Services
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="office-image">
+
+            <img src="{{ url_for('static', filename='images/office.jpeg') }}"
+                 alt="Legal Office">
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+                    PRACTICE AREAS
+===================================================== -->
+
+<section class="practice reveal">
+
+
+    <div class="section-title">
+
+        <span>
+            Practice Areas
+        </span>
+
+
+        <h2>
+            Our Practice Areas
+        </h2>
+
+
+        <p>
+
+            We provide trusted legal services with
+            professional guidance and effective legal
+            solutions for every client.
+
+        </p>
+
+    </div>
+
+
+
+    <div class="practice-container">
+
+
+        <!-- ONLY CRIMINAL LAW -->
+
+        <a href="{{ url_for('criminal_law') }}"
+           class="practice-card">
+
+
+            <img src="{{ url_for('static', filename='images/cri.png') }}"
+                 alt="Criminal Law">
+
+
+            <div class="practice-content">
+
+                <h3>
+                    Criminal Law
+                </h3>
+
+
+                <p>
+
+                    Professional legal representation
+                    for criminal cases, bail matters,
+                    and court proceedings.
+
+                </p>
+
+
+                <span class="practice-link">
+
+                    Explore Criminal Law
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </span>
+
+            </div>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+                    WHY CHOOSE US
+===================================================== -->
+
+<section class="why-us reveal">
+
+
+    <div class="section-title white-title">
+
+        <span>
+            Why Choose Us
+        </span>
+
+
+        <h2>
+            Why Clients Trust Our Legal Services
+        </h2>
+
+
+        <p>
+
+            We are committed to providing professional
+            legal guidance, transparent communication,
+            and dedicated support for every client.
+
+        </p>
+
+    </div>
+
+
+
+    <div class="why-container">
+
+
+        <!-- CARD 1 -->
+
+        <div class="why-card">
+
+            <i class="fa-solid fa-scale-balanced"></i>
+
+            <h3>
+                Experienced Advocate
+            </h3>
+
+            <p>
+
+                10+ years of experience in handling
+                legal matters with professionalism.
+
+            </p>
+
+        </div>
+
+
+        <!-- CARD 2 -->
+
+        <div class="why-card">
+
+            <i class="fa-solid fa-calendar-check"></i>
+
+            <h3>
+                Easy Appointment
+            </h3>
+
+            <p>
+
+                Book your legal consultation quickly
+                through our online system.
+
+            </p>
+
+        </div>
+
+
+        <!-- CARD 3 -->
+
+        <div class="why-card">
+
+            <i class="fa-solid fa-folder-open"></i>
+
+            <h3>
+                Case Management
+            </h3>
+
+            <p>
+
+                Manage your case details and documents
+                securely in one place.
+
+            </p>
+
+        </div>
+
+
+        <!-- CARD 4 -->
+
+        <div class="why-card">
+
+            <i class="fa-solid fa-user-shield"></i>
+
+            <h3>
+                Client Confidentiality
+            </h3>
+
+            <p>
+
+                Your legal information remains
+                secure and confidential.
+
+            </p>
+
+        </div>
+
+
+        <!-- CARD 5 -->
+
+        <div class="why-card">
+
+            <i class="fa-solid fa-comments"></i>
+
+            <h3>
+                Transparent Communication
+            </h3>
+
+            <p>
+
+                Stay informed with timely updates
+                and clear legal guidance.
+
+            </p>
+
+        </div>
+
+
+        <!-- CARD 6 -->
+
+        <div class="why-card">
+
+            <i class="fa-solid fa-handshake"></i>
+
+            <h3>
+                Trusted Legal Support
+            </h3>
+
+            <p>
+
+                Dedicated legal assistance focused
+                on protecting your rights.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+                         CTA
+===================================================== -->
+
+<section class="cta reveal">
+
+
+    <div class="cta-content">
+
+        <span>
+            Need Legal Assistance?
+        </span>
+
+
+        <h2>
+            Let's Protect Your Rights Together
+        </h2>
+
+
+        <p>
+
+            Schedule your appointment today and receive
+            trusted legal guidance from an experienced advocate.
+
+        </p>
+
+
+        <div class="cta-buttons">
+
+
+            <a href="{{ url_for('auth.appointment') }}"
+               class="primary-btn">
+
+                <i class="fa-solid fa-calendar-check"></i>
+
+                Book Appointment
+
+            </a>
+
+
+            <a href="{{ url_for('contact') }}"
+               class="secondary-btn">
+
+                <i class="fa-solid fa-phone"></i>
+
+                Contact Us
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+                         FAQ
+===================================================== -->
+
+<section class="faq reveal">
+
+
+    <div class="section-title">
+
+        <span>
+            FAQ
+        </span>
+
+
+        <h2>
+            Frequently Asked Questions
+        </h2>
+
+    </div>
+
+
+
+    <div class="faq-container">
+
+
+        <details>
+
+            <summary>
+                How can I book an appointment?
+            </summary>
+
+
+            <p>
+
+                Register or log in to your account,
+                select a date and time, and confirm
+                your appointment online.
+
+            </p>
+
+        </details>
+
+
+
+        <details>
+
+            <summary>
+                Can I upload legal documents online?
+            </summary>
+
+
+            <p>
+
+                Yes. You can securely upload legal
+                documents through your dashboard
+                after logging in.
+
+            </p>
+
+        </details>
+
+
+
+        <details>
+
+            <summary>
+                How do I track my case?
+            </summary>
+
+
+            <p>
+
+                Log in to your account and visit
+                the Case Status section to view
+                the latest updates.
+
+            </p>
+
+        </details>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+                         FOOTER
+===================================================== -->
+
+<footer>
+
+
+    <div class="footer-container">
+
+
+        <!-- ABOUT -->
+
+        <div class="footer-about">
+
+            <h2>
+                LegalEase
+            </h2>
+
+
+            <p>
+
+                Professional Advocate Appointment
+                & Case Management System.
+
+            </p>
+
+        </div>
+
+
+
+        <!-- QUICK LINKS -->
+
+        <div class="footer-links">
+
+            <h3>
+                Quick Links
+            </h3>
+
+
+            <ul>
+
+                <li>
+                    <a href="{{ url_for('home') }}">
+                        Home
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="{{ url_for('auth.appointment') }}">
+                        Appointment
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="{{ url_for('criminal_law') }}">
+                        Criminal Law
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="{{ url_for('about') }}">
+                        About
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="{{ url_for('contact') }}">
+                        Contact
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+
+
+        <!-- CONTACT -->
+
+        <div class="footer-contact">
+
+            <h3>
+                Contact
+            </h3>
+
+
+            <p>
+
+                <i class="fa-solid fa-phone"></i>
+
+                +91 9876543210
+
+            </p>
+
+
+            <p>
+
+                <i class="fa-solid fa-envelope"></i>
+
+                support@legalease.com
+
+            </p>
+
+
+            <p>
+
+                <i class="fa-solid fa-location-dot"></i>
+
+                Vengurla, Maharashtra
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="footer-bottom">
+
+        © 2026 LegalEase.
+        All Rights Reserved.
+
+    </div>
+
+</footer>
+
+
+
+<!-- =====================================================
+                         JAVASCRIPT
+===================================================== -->
+
+<script src="{{ url_for('static', filename='js/home.js') }}"></script>
+
+
+</body>
+
+</html>

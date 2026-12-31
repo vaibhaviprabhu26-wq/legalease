@@ -1,0 +1,757 @@
+/*=========================================
+        GOOGLE FONT
+=========================================*/
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/*=========================================
+        RESET
+=========================================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+/*=========================================
+        BODY
+=========================================*/
+
+body{
+
+    background:#f8f9fb;
+
+    color:#222;
+
+    line-height:1.8;
+
+}
+/*==========================
+NAVBAR
+===========================*/
+
+.navbar{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8%;
+
+    background: rgba(15, 23, 42, 0.35);   /* Dark Blue Black Transparent */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+
+    z-index: 9999;
+    transition: all .4s ease;
+}
+/*==========================
+LOGO
+===========================*/
+
+.logo{
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    color:#fff;
+
+    cursor:pointer;
+
+}
+
+.logo i{
+
+    color:#D4AF37;
+    font-size:30px;
+
+}
+
+.logo span{
+
+    font-size:28px;
+    font-weight:700;
+
+}
+
+
+/*==========================
+NAV MENU
+===========================*/
+
+.nav-links{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:35px;
+
+    list-style:none;
+
+    margin-left:auto;
+
+    margin-right:35px;
+
+}
+
+.nav-links li{
+
+    position:relative;
+
+}
+
+.nav-links a{
+
+    color:#fff;
+
+    text-decoration:none;
+
+    font-size:16px;
+
+    font-weight:500;
+
+    transition:.4s;
+
+}
+
+
+/*==========================
+UNDERLINE
+===========================*/
+
+.nav-links a::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    bottom:-8px;
+
+    width:0%;
+
+    height:2px;
+
+    background:#D4AF37;
+
+    transition:.4s;
+
+}
+
+.nav-links a:hover{
+
+    color:#D4AF37;
+
+}
+
+.nav-links a:hover::after{
+
+    width:100%;
+
+}
+/*==========================
+DROPDOWN
+===========================*/
+
+.dropdown-menu{
+
+    position:absolute;
+
+    top:45px;
+
+    left:0;
+
+    width:220px;
+
+    background:#000306;
+
+    border-radius:12px;
+
+    overflow:hidden;
+
+    list-style:none;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transform:translateY(20px);
+
+    transition:.35s;
+
+}
+
+.dropdown:hover .dropdown-menu{
+
+    opacity:1;
+
+    visibility:visible;
+
+    transform:translateY(0);
+
+}
+
+.dropdown-menu li a{
+
+    display:block;
+
+    padding:15px 20px;
+
+    color:white;
+
+    transition:.3s;
+
+}
+
+.dropdown-menu li a:hover{
+
+    background:#f2f1ef;
+
+    color:#D4AF37;
+
+    padding-left:28px;
+
+}
+
+/*==========================
+PROFILE
+===========================*/
+
+.profile a{
+
+    width:45px;
+    height:45px;
+
+    border-radius:50%;
+
+    background:#D4AF37;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:#081B33;
+
+    text-decoration:none;
+
+    transition:.3s;
+
+}
+
+.profile a:hover{
+
+    background:#fff;
+
+    transform:translateY(-4px);
+
+}
+
+/*=========================================
+        HERO
+=========================================*/
+
+.hero{
+    position: relative;
+    width:100%;
+    height:400px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+
+    background:
+    linear-gradient(rgba(0,0,0,.60), rgba(0,0,0,.60)),
+    url("../images/faq.jpeg");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    color:#D4AF37;
+}
+
+.hero-content h1{
+    font-size:48px;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.hero-content p{
+    font-size:18px;
+    color:#fbf6f6;
+    font-weight:400;
+}
+
+/*=========================================
+        FAQ SECTION
+=========================================*/
+
+.faq-section{
+
+    width:90%;
+
+    max-width:1100px;
+
+    margin:70px auto;
+
+}
+
+/*=========================================
+        SECTION TITLE
+=========================================*/
+
+.section-title{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    font-size:28px;
+
+    font-weight:700;
+
+    color:#222;
+
+    margin-bottom:30px;
+
+}
+
+.section-title i{
+
+    color:#D4AF37;
+
+    font-size:32px;
+
+}
+
+/*=========================================
+        FAQ CARD
+=========================================*/
+
+.faq{
+
+    background:#fff;
+
+    border-radius:18px;
+
+    margin-bottom:20px;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.08);
+
+    transition:.35s;
+
+}
+
+.faq:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+    0 20px 40px rgba(0,0,0,.12);
+
+}
+
+/*=========================================
+        QUESTION
+=========================================*/
+
+.question{
+
+    width:100%;
+
+    background:none;
+
+    border:none;
+
+    outline:none;
+
+    cursor:pointer;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:25px 30px;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    color:#222;
+
+}
+
+.question span{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+}
+
+.question span i{
+
+    color:#D4AF37;
+
+    font-size:20px;
+
+}
+
+.question .fa-chevron-down{
+
+    color:#D4AF37;
+
+    transition:.35s;
+
+}
+/*=========================================
+        ANSWER
+=========================================*/
+
+.answer{
+
+    max-height:0;
+
+    overflow:hidden;
+
+    transition:max-height .45s ease;
+
+    background:#fff;
+
+}
+
+.answer p{
+
+    padding:0 30px 25px;
+
+    color:#666;
+
+    font-size:16px;
+
+    line-height:30px;
+
+}
+
+/*=========================================
+        ACTIVE FAQ
+=========================================*/
+
+.faq.active{
+
+    border-left:5px solid #D4AF37;
+
+}
+
+.faq.active .question{
+
+    color:#D4AF37;
+
+}
+
+.faq.active .fa-chevron-down{
+
+    transform:rotate(180deg);
+
+}
+
+/*=========================================
+        HOVER EFFECT
+=========================================*/
+
+.question:hover{
+
+    background:#faf8f2;
+
+}
+
+.question:hover span i{
+
+    transform:scale(1.15);
+
+    transition:.3s;
+
+}
+
+/*=========================================
+        TEXT SELECTION
+=========================================*/
+
+::selection{
+
+    background:#D4AF37;
+
+    color:#fff;
+
+}
+
+/*=========================================
+        SCROLLBAR
+=========================================*/
+
+::-webkit-scrollbar{
+
+    width:9px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#D4AF37;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#ececec;
+
+}
+/*=========================================
+            FOOTER
+=========================================*/
+footer{
+margin-top:80px;
+background:#070707;
+padding-top:70px;
+}
+
+.footer-container{
+width:90%;
+max-width:1300px;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:60px;
+padding-bottom:50px;
+}
+
+.footer-about h2{
+font-size:30px;
+margin-bottom:18px;
+color:#d4af37;
+}
+.footer-links h3,
+.footer-contact h3{
+    font-size:24px;
+    margin-bottom:20px;
+    color:#D4AF37;
+}
+.footer-about p{
+color:#cfcfcf;
+line-height:1.9;
+}
+
+.footer-links h3,
+.footer-contact h3{
+font-size:24px;
+margin-bottom:20px;
+}
+
+.footer-links ul{
+list-style:none;
+}
+
+.footer-links ul li{
+margin-bottom:14px;
+}
+
+.footer-links ul li a{
+color:#ddd;
+transition:.3s;
+}
+
+.footer-links ul li a:hover{
+padding-left:8px;
+color:#d4af37;
+}
+
+.footer-contact p{
+margin-bottom:18px;
+display:flex;
+align-items:center;
+gap:10px;
+color:#ddd;
+}
+
+.footer-contact i{
+color:#d4af37;
+font-size:18px;
+}
+
+.footer-bottom{
+border-top:1px solid rgba(255,255,255,.08);
+padding:20px;
+text-align:center;
+color:#aaa;
+font-size:15px;
+}
+/*=========================================
+        RESPONSIVE
+=========================================*/
+
+@media(max-width:992px){
+
+    .hero h1{
+
+        font-size:40px;
+
+    }
+
+    .section-title{
+
+        font-size:24px;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .hero{
+
+        padding:70px 20px 50px;
+
+    }
+
+    .hero h1{
+
+        font-size:34px;
+
+    }
+
+    .hero p{
+
+        font-size:15px;
+
+        line-height:28px;
+
+    }
+
+    .faq-section{
+
+        width:94%;
+
+    }
+
+    .question{
+
+        padding:20px;
+
+        font-size:16px;
+
+    }
+
+    .question span{
+
+        align-items:flex-start;
+
+    }
+
+    .answer p{
+
+        padding:0 20px 20px;
+
+        font-size:15px;
+
+        line-height:28px;
+
+    }
+
+}
+
+@media(max-width:480px){
+
+    .hero h1{
+
+        font-size:28px;
+
+    }
+
+    .section-title{
+
+        font-size:20px;
+
+    }
+
+    .section-title i{
+
+        font-size:24px;
+
+    }
+
+    .question{
+
+        font-size:15px;
+
+    }
+
+    .question span{
+
+        gap:10px;
+
+    }
+
+    .question span i{
+
+        font-size:17px;
+
+    }
+
+}
+
+/*=========================================
+        SMOOTH ANIMATION
+=========================================*/
+
+.hero,
+.faq{
+
+    animation:fadeUp .7s ease;
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(35px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}

@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Appointment | LegalEase</title>
+
+    <!-- ================= GOOGLE FONT ================= -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- ================= FONT AWESOME ================= -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- ================= APPOINTMENT CSS ================= -->
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/appointment.css') }}">
+
+</head>
+
+<body>
+
+    <!-- =====================================================
+                            NAVBAR
+    ====================================================== -->
+
+    <header>
+
+        <nav class="navbar">
+
+            <!-- LOGO -->
+            <div class="logo">
+
+                <i class="fa-solid fa-scale-balanced"></i>
+
+                <span>LegalEase</span>
+
+            </div>
+
+
+            <!-- NAV LINKS -->
+            <ul class="nav-links">
+
+                <!-- HOME -->
+                <li>
+                    <a href="{{ url_for('home') }}">
+                        Home
+                    </a>
+                </li>
+
+
+                <!-- APPOINTMENT -->
+                <li>
+                    <a href="{{ url_for('auth.appointment') }}">
+                        Appointment
+                    </a>
+                </li>
+
+
+                <!-- PRACTICE AREAS -->
+                <li class="dropdown">
+
+                    <a href="#">
+                        Practice Areas
+                        <i class="fa-solid fa-angle-down"></i>
+                    </a>
+
+                    <ul class="dropdown-menu">
+
+                        <li>
+                            <a href="#">
+                                Criminal Law
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#">
+                                Civil Law
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#">
+                                Family Law
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#">
+                                Property Law
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#">
+                                Corporate Law
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#">
+                                Consumer Law
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+
+                <!-- OTHER -->
+                <li class="dropdown">
+
+                    <a href="#">
+                        Other
+                        <i class="fa-solid fa-angle-down"></i>
+                    </a>
+
+                    <ul class="dropdown-menu">
+
+                        <!-- ABOUT -->
+                        <li>
+                            <a href="{{ url_for('about') }}">
+                                About Us
+                            </a>
+                        </li>
+
+
+                        <!-- FAQ -->
+                        <li>
+                            <a href="{{ url_for('faq') }}">
+                                FAQ
+                            </a>
+                        </li>
+
+
+                        <!-- CONTACT -->
+                        <li>
+                            <a href="{{ url_for('contact') }}">
+                                Contact Us
+                            </a>
+                        </li>
+
+
+                        <!-- PRIVACY -->
+                        <li>
+                            <a href="{{ url_for('privacy') }}">
+                                Privacy Policy
+                            </a>
+                        </li>
+
+
+                        <!-- TERMS -->
+                        <li>
+                            <a href="{{ url_for('terms') }}">
+                                Terms & Conditions
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+            </ul>
+
+
+            <!-- PROFILE -->
+            <div class="profile">
+
+               <a href="{{ url_for('auth.profile') }}">
+
+                    <i class="fa-solid fa-user"></i>
+
+                </a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =====================================================
+                            HERO
+    ====================================================== -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+                Book Appointment
+            </h1>
+
+            <p>
+                Quickly schedule your legal consultation with our advocate.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+                         APPOINTMENT FORM
+    ====================================================== -->
+
+    <section class="appointment-section">
+
+        <div class="appointment-card">
+
+            <h2>
+                Appointment Details
+            </h2>
+
+
+            <form id="appointmentForm"
+                action="{{ url_for('auth.book_appointment') }}"
+                method="POST">
+
+
+                <!-- ================= ROW 1 ================= -->
+
+                <div class="input-row">
+
+
+                    <!-- FULL NAME -->
+                    <div class="input-box">
+
+                        <label for="name">
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="full_name"
+                            placeholder="Enter Full Name"
+                            required>
+
+                        <small></small>
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+                    <div class="input-box">
+
+                        <label for="email">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter Email"
+                            required>
+
+                        <small></small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================= ROW 2 ================= -->
+
+                <div class="input-row">
+
+
+                    <!-- PHONE -->
+                    <div class="input-box">
+
+                        <label for="phone">
+                            Phone Number
+                        </label>
+
+                        <input
+                            type="text"
+                            id="phone"
+                            name="mobile"
+                            placeholder="Enter Phone Number"
+                            maxlength="10"
+                            required>
+
+                        <small></small>
+
+                    </div>
+
+
+                    <!-- DATE -->
+                    <div class="input-box">
+
+                        <label for="date">
+                            Appointment Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="date"
+                            name="appointment_date"
+                            required>
+
+                        <small></small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================= ROW 3 ================= -->
+
+                <div class="input-row">
+
+
+                    <!-- TIME -->
+                    <div class="input-box">
+
+                        <label for="time">
+                            Appointment Time
+                        </label>
+
+                        <select
+                            id="time"
+                            name="appointment_time"
+                            required>
+
+                            <option value="">
+                                Select Time
+                            </option>
+
+                            <option value="09:00 AM">
+                                09:00 AM
+                            </option>
+
+                            <option value="09:30 AM">
+                                09:30 AM
+                            </option>
+
+                            <option value="10:00 AM">
+                                10:00 AM
+                            </option>
+
+                            <option value="10:30 AM">
+                                10:30 AM
+                            </option>
+
+                            <option value="11:00 AM">
+                                11:00 AM
+                            </option>
+
+                            <option value="11:30 AM">
+                                11:30 AM
+                            </option>
+
+                            <option value="12:00 PM">
+                                12:00 PM
+                            </option>
+
+                            <option value="12:30 PM">
+                                12:30 PM
+                            </option>
+
+                            <option value="01:00 PM">
+                                01:00 PM
+                            </option>
+
+                            <option value="01:30 PM">
+                                01:30 PM
+                            </option>
+
+                            <option value="02:00 PM">
+                                02:00 PM
+                            </option>
+
+                            <option value="02:30 PM">
+                                02:30 PM
+                            </option>
+
+                            <option value="03:00 PM">
+                                03:00 PM
+                            </option>
+
+                            <option value="03:30 PM">
+                                03:30 PM
+                            </option>
+
+                            <option value="04:00 PM">
+                                04:00 PM
+                            </option>
+
+                            <option value="04:30 PM">
+                                04:30 PM
+                            </option>
+
+                            <option value="05:00 PM">
+                                05:00 PM
+                            </option>
+
+                            <option value="05:30 PM">
+                                05:30 PM
+                            </option>
+
+                            <option value="06:00 PM">
+                                06:00 PM
+                            </option>
+
+                            <option value="06:30 PM">
+                                06:30 PM
+                            </option>
+
+                            <option value="07:00 PM">
+                                07:00 PM
+                            </option>
+
+                        </select>
+
+                        <small></small>
+
+                    </div>
+
+
+                    <!-- CASE TYPE -->
+                    <div class="input-box">
+
+                        <label for="caseType">
+                            Case Type
+                        </label>
+
+                        <select
+                            id="caseType"
+                            name="case_type"
+                            required>
+
+                            <option value="">
+                                Select Case Type
+                            </option>
+
+                            <option value="Criminal Law">
+                                Criminal Law
+                            </option>
+
+                            <option value="Civil Law">
+                                Civil Law
+                            </option>
+
+                            <option value="Family Law">
+                                Family Law
+                            </option>
+
+                            <option value="Property Law">
+                                Property Law
+                            </option>
+
+                            <option value="Corporate Law">
+                                Corporate Law
+                            </option>
+
+                            <option value="Consumer Law">
+                                Consumer Law
+                            </option>
+
+                        </select>
+
+                        <small></small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================= ADDRESS ================= -->
+
+                <div class="input-box">
+
+                    <label for="address">
+                        Address
+                    </label>
+
+                    <textarea
+                        id="address"
+                        name="address"
+                        rows="3"
+                        placeholder="Enter Address"
+                        required></textarea>
+
+                    <small></small>
+
+                </div>
+
+
+                <!-- ================= DESCRIPTION ================= -->
+
+                <div class="input-box">
+
+                    <label for="description">
+                        Case Description
+                    </label>
+
+                    <textarea
+                        id="description"
+                        name="case_description"
+                        rows="6"
+                        placeholder="Describe your legal issue"
+                        required></textarea>
+
+                    <small></small>
+
+                </div>
+
+
+                <!-- ================= BOOK BUTTON ================= -->
+
+                <button
+                    type="submit"
+                    class="appointment-btn">
+
+                    <i class="fa-solid fa-calendar-check"></i>
+
+                    Book Appointment
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+                              FAQ
+    ====================================================== -->
+
+    <section class="faq-section">
+
+        <h2>
+            Frequently Asked Questions
+        </h2>
+
+
+        <!-- FAQ 1 -->
+
+        <div class="faq">
+
+            <div class="question">
+
+                <h3>
+                    How many days in advance can I book?
+                </h3>
+
+                <i class="fa-solid fa-plus"></i>
+
+            </div>
+
+            <div class="answer">
+
+                <p>
+                    Appointments can be booked from tomorrow up to
+                    the next 30 days.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- FAQ 2 -->
+
+        <div class="faq">
+
+            <div class="question">
+
+                <h3>
+                    Can I upload documents later?
+                </h3>
+
+                <i class="fa-solid fa-plus"></i>
+
+            </div>
+
+            <div class="answer">
+
+                <p>
+                    Yes. You can upload documents after the appointment
+                    is approved.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- FAQ 3 -->
+
+        <div class="faq">
+
+            <div class="question">
+
+                <h3>
+                    Can I cancel my appointment?
+                </h3>
+
+                <i class="fa-solid fa-plus"></i>
+
+            </div>
+
+            <div class="answer">
+
+                <p>
+                    Yes, before the advocate approves the appointment.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- FAQ 4 -->
+
+        <div class="faq">
+
+            <div class="question">
+
+                <h3>
+                    How will I know my appointment is approved?
+                </h3>
+
+                <i class="fa-solid fa-plus"></i>
+
+            </div>
+
+            <div class="answer">
+
+                <p>
+                    You will receive a notification on your profile dashboard.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+                            FOOTER
+    ====================================================== -->
+
+    <footer>
+
+        <div class="footer-container">
+
+
+            <!-- ABOUT -->
+
+            <div class="footer-about">
+
+                <h2>
+                    LegalEase
+                </h2>
+
+                <p>
+                    Professional Advocate Appointment &
+                    Case Management System.
+                </p>
+
+            </div>
+
+
+            <!-- QUICK LINKS -->
+
+            <div class="footer-links">
+
+                <h3>
+                    Quick Links
+                </h3>
+
+                <ul>
+
+                    <li>
+                        <a href="{{ url_for('home') }}">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('auth.appointment') }}">
+                            Appointment
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#">
+                            Practice Area
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('about') }}">
+                            About
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('contact') }}">
+                            Contact
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- CONTACT -->
+
+            <div class="footer-contact">
+
+                <h3>
+                    Contact
+                </h3>
+
+                <p>
+
+                    <i class="fa-solid fa-phone"></i>
+
+                    +91 9876543210
+
+                </p>
+
+
+                <p>
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    support@legalease.com
+
+                </p>
+
+
+                <p>
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    Vengurla, Maharashtra
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER BOTTOM -->
+
+        <div class="footer-bottom">
+
+            © 2026 LegalEase. All Rights Reserved.
+
+        </div>
+
+    </footer>
+
+
+    <!-- =====================================================
+                         APPOINTMENT JS
+    ====================================================== -->
+
+    <script src="{{ url_for('static', filename='js/appointment.js') }}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,75 @@
+ 
+{% extends "base.html" %}
+{% block content %}
+<div class="container" style="max-width:1000px;margin:40px auto;padding:20px;font-family:Arial,sans-serif;">
+    <h1>My Payments</h1>
+    <p>View your appointment payments and receipts.</p>
+
+    {% if payment_error %}
+    <div style="padding:12px;margin:15px 0;background:#ffe8e8;color:#900;border-radius:6px;">
+        {{ payment_error }}
+    </div>
+    {% endif %}
+
+    {% if payments %}
+    <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;">
+            <thead>
+                <tr style="background:#222;color:white;">
+                    <th style="padding:12px;">Appointment</th>
+                    <th style="padding:12px;">Date</th>
+                    <th style="padding:12px;">Amount</th>
+                    <th style="padding:12px;">Method</th>
+                    <th style="padding:12px;">Status</th>
+                    <th style="padding:12px;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in payments %}
+                <tr style="border-bottom:1px solid #ddd;text-align:center;">
+                    <td style="padding:12px;">{{ item.get('appointment_id', item.get('_id', '—')) }}</td>
+                    <td style="padding:12px;">{{ item.get('appointment_date', '—') }}</td>
+                    <td style="padding:12px;">₹{{ item.get('payment_amount', 0) }}</td>
+                    <td style="padding:12px;">{{ item.get('payment_method', '—') }}</td>
+                    <td style="padding:12px;">{{ item.get('payment_status', 'Pending') }}</td>
+                    <td style="padding:12px;">
+                        {% if item.get('payment_status') == 'Paid' %}
+                            <a href="{{ url_for('auth.payment_receipt', appointment_id=item.get('_id')) }}">View Receipt</a>
+                        {% elif item.get('payment_code') and item.get('payment_amount', 0)|float > 0 %}
+                            <a href="{{ url_for('auth.payment_checkout', appointment_id=item.get('_id'), method='UPI') }}">Pay Online</a>
+                            <button type="button" onclick="requestCash('{{ item.get('_id') }}')">Request Cash Payment</button>
+                        {% else %}
+                            <span>Waiting for admin to set amount</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p>No payment records are available yet.</p>
+    {% endif %}
+
+    <p style="margin-top:25px;"><a href="{{ url_for('auth.dashboard') }}">Back to Dashboard</a></p>
+</div>
+
+<script>
+async function requestCash(appointmentId) {
+    if (!confirm("Submit a cash payment request? The status will remain Pending until the admin confirms payment.")) return;
+
+    try {
+        const response = await fetch("{{ url_for('auth.request_cash_payment') }}", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({appointment_id: appointmentId})
+        });
+        const result = await response.json();
+        alert(result.message || (result.success ? "Cash request submitted." : "Unable to submit request."));
+        if (result.success) window.location.reload();
+    } catch (error) {
+        alert("Could not submit the request. Please try again.");
+    }
+}
+</script>
+{% endblock %}

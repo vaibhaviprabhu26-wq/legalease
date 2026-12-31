@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Terms & Conditions | LegalEase</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/terms.css') }}">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- =====================================================
+                        NAVBAR
+====================================================== -->
+
+<header>
+
+    <nav class="navbar">
+
+        <!-- LOGO -->
+        <div class="logo">
+
+            <i class="fa-solid fa-scale-balanced"></i>
+
+            <span>LegalEase</span>
+
+        </div>
+
+
+        <!-- NAV LINKS -->
+        <ul class="nav-links">
+
+            <!-- HOME -->
+            <li>
+                <a href="{{ url_for('index') }}">
+                    Home
+                </a>
+            </li>
+
+
+            <!-- APPOINTMENT -->
+            <li>
+                <a href="{{ url_for('auth.appointment') }}">
+                    Appointment
+                </a>
+            </li>
+
+
+            <!-- PRACTICE AREAS -->
+            <li class="dropdown">
+
+                <a href="#">
+                    Practice Areas
+                    <i class="fa-solid fa-angle-down"></i>
+                </a>
+
+                <ul class="dropdown-menu">
+
+                    <li>
+                        <a href="#">Criminal Law</a>
+                    </li>
+
+                    <li>
+                        <a href="#">Civil Law</a>
+                    </li>
+
+                    <li>
+                        <a href="#">Family Law</a>
+                    </li>
+
+                    <li>
+                        <a href="#">Property Law</a>
+                    </li>
+
+                    <li>
+                        <a href="#">Corporate Law</a>
+                    </li>
+
+                    <li>
+                        <a href="#">Consumer Law</a>
+                    </li>
+
+                </ul>
+
+            </li>
+
+
+            <!-- OTHER -->
+            <li class="dropdown">
+
+                <a href="#">
+                    Other
+                    <i class="fa-solid fa-angle-down"></i>
+                </a>
+
+                <ul class="dropdown-menu">
+
+                    <!-- ABOUT -->
+                    <li>
+                        <a href="{{ url_for('about') }}">
+                            About Us
+                        </a>
+                    </li>
+
+                    <!-- FAQ -->
+                    <li>
+                        <a href="{{ url_for('faq') }}">
+                            FAQ
+                        </a>
+                    </li>
+
+                    <!-- CONTACT -->
+                    <li>
+                        <a href="{{ url_for('contact') }}">
+                            Contact Us
+                        </a>
+                    </li>
+
+                    <!-- PRIVACY -->
+                    <li>
+                        <a href="{{ url_for('privacy') }}">
+                            Privacy Policy
+                        </a>
+                    </li>
+
+                    <!-- TERMS -->
+                    <li>
+                        <a href="{{ url_for('terms') }}">
+                            Terms & Conditions
+                        </a>
+                    </li>
+
+                </ul>
+
+            </li>
+
+        </ul>
+
+
+        <!-- PROFILE -->
+        <div class="profile">
+
+             <a href="{{ url_for('auth.profile') }}">
+                <i class="fa-solid fa-user"></i>
+            </a>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+<!-- =====================================================
+                          HERO
+====================================================== -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+            Terms & Conditions
+        </h1>
+
+        <h2>
+            Committed to Transparency, Trust & Professional Legal Services
+        </h2>
+
+        <p>
+            Please read these Terms & Conditions carefully before using the
+            LegalEase platform. These guidelines explain the rules,
+            responsibilities, and conditions that govern the use of our legal
+            services while ensuring a secure, transparent, and professional
+            experience for every client.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+                    TERMS CONTAINER
+====================================================== -->
+
+<section class="terms-container">
+
+
+    <!-- ================= CARD 1 ================= -->
+
+    <div class="term-card">
+
+        <div class="card-title">
+
+            <i class="fa-solid fa-file-contract"></i>
+
+            <h3>
+                Acceptance of Terms
+            </h3>
+
+        </div>
+
+        <p>
+            By accessing or using the LegalEase website, you acknowledge that
+            you have read, understood, and agreed to comply with these Terms &
+            Conditions. These terms govern your use of the platform, including
+            account registration, appointment booking, case tracking, and all
+            services provided through the website. If you do not agree with
+            any part of these terms, you should discontinue using the platform
+            immediately.
+        </p>
+
+    </div>
+
+
+    <!-- ================= CARD 2 ================= -->
+
+    <div class="term-card">
+
+        <div class="card-title">
+
+            <i class="fa-solid fa-user-check"></i>
+
+            <h3>
+                User Responsibilities
+            </h3>
+
+        </div>
+
+        <p>
+            Users are responsible for providing accurate and up-to-date
+            personal information during registration and appointment booking.
+            You must maintain the confidentiality of your account credentials
+            and are responsible for all activities performed through your
+            account. Providing false information may result in suspension
+            of services.
+        </p>
+
+    </div>
+
+
+    <!-- ================= CARD 3 ================= -->
+
+    <div class="term-card">
+
+        <div class="card-title">
+
+            <i class="fa-solid fa-calendar-check"></i>
+
+            <h3>
+                Appointment Booking
+            </h3>
+
+        </div>
+
+        <p>
+            Appointment requests submitted through LegalEase are subject to
+            the availability and approval of the advocate. Booking an
+            appointment does not guarantee confirmation until it has been
+            reviewed and approved. Clients will receive updates through
+            the notification system.
+        </p>
+
+    </div>
+
+
+    <!-- ================= CARD 4 ================= -->
+
+    <div class="term-card">
+
+        <div class="card-title">
+
+            <i class="fa-solid fa-calendar-xmark"></i>
+
+            <h3>
+                Appointment Cancellation
+            </h3>
+
+        </div>
+
+        <p>
+            Appointments may be cancelled or rescheduled before the scheduled
+            consultation, subject to advocate availability. Repeated
+            cancellations, misuse of the booking system, or failure to attend
+            appointments without notice may affect future booking privileges.
+        </p>
+
+    </div>
+
+
+    <!-- ================= CARD 5 ================= -->
+
+    <div class="term-card">
+
+        <div class="card-title">
+
+            <i class="fa-solid fa-gavel"></i>
+
+            <h3>
+                Legal Consultation
+            </h3>
+
+        </div>
+
+        <p>
+            LegalEase provides a secure platform for managing appointments
+            and legal case information. Professional legal advice is offered
+            only during official consultations conducted by the advocate and
+            should not be considered available through website content alone.
+        </p>
+
+    </div>
+
+
+    <!-- ================= CARD 6 ================= -->
+
+    <div class="term-card">
+
+        <div class="card-title">
+
+            <i class="fa-solid fa-user-shield"></i>
+
+            <h3>
+                Privacy & Confidentiality
+            </h3>
+
+        </div>
+
+        <p>
+            LegalEase is committed to protecting the privacy of every client.
+            Personal information, uploaded documents, appointment records,
+            and case-related details are handled with strict confidentiality.
+            Appropriate security measures are implemented to help protect
+            user data against unauthorized access, misuse, or disclosure.
+        </p>
+
+    </div>
+
+
+    <!-- ================= CARD 7 ================= -->
+
+    <div class="term-card">
+
+        <div class="card-title">
+
+            <i class="fa-solid fa-folder-open"></i>
+
+            <h3>
+                Case Information
+            </h3>
+
+        </div>
+
+        <p>
+            Registered clients can securely access their case information
+            through their LegalEase account. Case updates are intended solely
+            for authorized users. Sharing confidential case details with
+            unauthorized individuals is strongly discouraged and may affect
+            the security of your legal information.
+        </p>
+
+    </div>
+
+
+    <!-- ================= CARD 8 ================= -->
+
+    <div class="term-card">
+
+        <div class="card-title">
+
+            <i class="fa-solid fa-ban"></i>
+
+            <h3>
+                Prohibited Activities
+            </h3>
+
+        </div>
+
+        <p>
+            Users must not misuse the website by providing false information,
+            uploading harmful or illegal content, attempting unauthorized
+            access, interfering with website functionality, or engaging in
+            activities that compromise the security or integrity of the
+            LegalEase platform. Such actions may result in suspension
+            of the account.
+        </p>
+
+    </div>
+
+
+    <!-- ================= CARD 9 ================= -->
+
+    <div class="term-card">
+
+        <div class="card-title">
+
+            <i class="fa-solid fa-copyright"></i>
+
+            <h3>
+                Intellectual Property
+            </h3>
+
+        </div>
+
+        <p>
+            All website content, including text, graphics, icons, logos,
+            images, layouts, and branding elements are the intellectual
+            property of LegalEase. No material may be copied, reproduced,
+            modified, distributed, or used without prior written permission
+            from the website owner.
+        </p>
+
+    </div>
+
+
+    <!-- ================= CARD 10 ================= -->
+
+    <div class="term-card">
+
+        <div class="card-title">
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+            <h3>
+                Limitation of Liability
+            </h3>
+
+        </div>
+
+        <p>
+            LegalEase provides a secure platform for appointment management
+            and legal communication. However, the platform cannot guarantee
+            legal outcomes, court decisions, or consultation results. We
+            shall not be responsible for delays arising from court procedures,
+            technical failures, or circumstances beyond reasonable control.
+        </p>
+
+    </div>
+
+
+    <!-- ================= CARD 11 ================= -->
+
+    <div class="term-card">
+
+        <div class="card-title">
+
+            <i class="fa-solid fa-rotate"></i>
+
+            <h3>
+                Changes to Terms & Conditions
+            </h3>
+
+        </div>
+
+        <p>
+            LegalEase reserves the right to modify or update these Terms &
+            Conditions whenever necessary. Updated versions become effective
+            immediately after publication on the website. Continued use of
+            the platform signifies your acceptance of the revised Terms &
+            Conditions.
+        </p>
+
+    </div>
+
+
+    <!-- ================= CARD 12 ================= -->
+
+    <div class="term-card">
+
+        <div class="card-title">
+
+            <i class="fa-solid fa-phone-volume"></i>
+
+            <h3>
+                Contact Information
+            </h3>
+
+        </div>
+
+        <p>
+            If you have any questions, concerns, or require clarification
+            regarding these Terms & Conditions, please contact us through
+            the Contact Us page or the official communication details
+            provided on the LegalEase website. Our team will make every
+            effort to assist you as promptly as possible.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+                      FOOTER NOTE
+====================================================== -->
+
+<section class="bottom-note">
+
+    <i class="fa-solid fa-circle-check"></i>
+
+    <p>
+        By continuing to use LegalEase, you acknowledge that you have read,
+        understood, and agreed to these Terms & Conditions.
+    </p>
+
+</section>
+
+
+<!-- =====================================================
+                         FOOTER
+====================================================== -->
+
+<footer>
+
+    <div class="footer-container">
+
+
+        <!-- ABOUT -->
+
+        <div class="footer-about">
+
+            <h2>
+                LegalEase
+            </h2>
+
+            <p>
+                Professional Advocate Appointment & Case Management System.
+            </p>
+
+        </div>
+
+
+        <!-- LINKS -->
+
+        <div class="footer-links">
+
+            <h3>
+                Quick Links
+            </h3>
+
+            <ul>
+
+                <li>
+                    <a href="{{ url_for('index') }}">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('auth.appointment') }}">
+                        Appointment
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#">
+                        Practice Area
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('about') }}">
+                        About
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('contact') }}">
+                        Contact
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <!-- CONTACT -->
+
+        <div class="footer-contact">
+
+            <h3>
+                Contact
+            </h3>
+
+            <p>
+                <i class="fa-solid fa-phone"></i>
+                +91 9876543210
+            </p>
+
+            <p>
+                <i class="fa-solid fa-envelope"></i>
+                support@legalease.com
+            </p>
+
+            <p>
+                <i class="fa-solid fa-location-dot"></i>
+                Vengurla, Maharashtra
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- COPYRIGHT -->
+
+    <div class="footer-bottom">
+
+        © 2026 LegalEase. All Rights Reserved.
+
+    </div>
+
+</footer>
+
+
+<!-- =====================================================
+                         JAVASCRIPT
+====================================================== -->
+
+<script src="{{ url_for('static', filename='js/terms.js') }}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,20 @@
+LEGAL EASE - FORGOT PASSWORD EMAIL OTP SETUP
+
+1. Open the LegalEase .env file.
+2. Enable 2-Step Verification on the Gmail account used to send OTPs.
+3. Create a Google App Password (16 characters).
+4. Set these values in .env:
+
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_EMAIL=your-gmail-address@gmail.com
+SMTP_PASSWORD=your-16-character-app-password
+SMTP_FROM=LegalEase <your-gmail-address@gmail.com>
+
+5. Save .env and restart Flask.
+
+The Forgot Password flow sends a 6-digit OTP to the registered email.
+The OTP expires after 5 minutes. After successful OTP verification,
+the user gets 10 minutes to set a new password.
+
+Do not share or upload your Gmail App Password.

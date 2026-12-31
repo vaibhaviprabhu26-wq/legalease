@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Privacy Policy | LegalEase</title>
+
+
+    <!-- ================= CSS ================= -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/terms.css') }}">
+
+
+    <!-- ================= FONT AWESOME ================= -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+                        NAVBAR
+====================================================== -->
+
+<header>
+
+    <nav class="navbar">
+
+
+        <!-- LOGO -->
+
+        <div class="logo">
+
+            <i class="fa-solid fa-scale-balanced"></i>
+
+            <span>LegalEase</span>
+
+        </div>
+
+
+        <!-- NAV LINKS -->
+
+        <ul class="nav-links">
+
+
+            <!-- HOME -->
+
+            <li>
+
+                <a href="{{ url_for('home') }}">
+                    Home
+                </a>
+
+            </li>
+
+
+            <!-- APPOINTMENT -->
+
+            <li>
+
+                <a href="{{ url_for('auth.appointment') }}">
+                    Appointment
+                </a>
+
+            </li>
+
+
+            <!-- PRACTICE AREAS -->
+
+            <li class="dropdown">
+
+                <a href="#">
+
+                    Practice Areas
+
+                    <i class="fa-solid fa-angle-down"></i>
+
+                </a>
+
+
+                <ul class="dropdown-menu">
+
+                    <li>
+                        <a href="#">Criminal Law</a>
+                    </li>
+
+                    <li>
+                        <a href="#">Civil Law</a>
+                    </li>
+
+                    <li>
+                        <a href="#">Family Law</a>
+                    </li>
+
+                    <li>
+                        <a href="#">Property Law</a>
+                    </li>
+
+                    <li>
+                        <a href="#">Corporate Law</a>
+                    </li>
+
+                    <li>
+                        <a href="#">Consumer Law</a>
+                    </li>
+
+                </ul>
+
+            </li>
+
+
+            <!-- OTHER -->
+
+            <li class="dropdown">
+
+                <a href="#">
+
+                    Other
+
+                    <i class="fa-solid fa-angle-down"></i>
+
+                </a>
+
+
+                <ul class="dropdown-menu">
+
+
+                    <!-- ABOUT -->
+
+                    <li>
+
+                        <a href="{{ url_for('about') }}">
+                            About Us
+                        </a>
+
+                    </li>
+
+
+                    <!-- FAQ -->
+
+                    <li>
+
+                        <a href="{{ url_for('faq') }}">
+                            FAQ
+                        </a>
+
+                    </li>
+
+
+                    <!-- CONTACT -->
+
+                    <li>
+
+                        <a href="{{ url_for('contact') }}">
+                            Contact Us
+                        </a>
+
+                    </li>
+
+
+                    <!-- PRIVACY -->
+
+                    <li>
+
+                        <a href="{{ url_for('privacy') }}">
+                            Privacy Policy
+                        </a>
+
+                    </li>
+
+
+                    <!-- TERMS -->
+
+                    <li>
+
+                        <a href="{{ url_for('terms') }}">
+                            Terms & Conditions
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </li>
+
+        </ul>
+
+
+        <!-- PROFILE -->
+
+        <div class="profile">
+
+
+             <a href="{{ url_for('auth.profile') }}">
+
+                <i class="fa-solid fa-user"></i>
+
+            </a>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+
+<!-- =====================================================
+                            HERO
+====================================================== -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+
+        <h1>
+
+            Privacy Policy
+
+        </h1>
+
+
+        <h2>
+
+            Protecting Your Privacy with Trust, Security & Transparency
+
+        </h2>
+
+
+        <p>
+
+            At LegalEase, your privacy is our priority.
+            This Privacy Policy explains how we collect,
+            use, store, and protect your personal information
+            while ensuring a secure, transparent, and reliable
+            experience throughout your legal journey.
+
+        </p>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+                    PRIVACY CONTAINER
+====================================================== -->
+
+<section class="terms-container">
+
+
+    <!-- ================= CARD 1 ================= -->
+
+    <div class="term-card">
+
+        <div class="card-title">
+
+            <i class="fa-solid fa-circle-info"></i>
+
+            <h3>
+                Information We Collect
+            </h3>
+
+        </div>
+
+
+        <p>
+
+            LegalEase collects information that you voluntarily
+            provide during registration, appointment booking,
+            and while communicating with us.
+
+            This may include your name, email address,
+            mobile number, appointment details, and other
+            information required to provide legal services
+            efficiently.
+
+        </p>
+
+    </div>
+
+
+
+    <!-- ================= CARD 2 ================= -->
+
+    <div class="term-card">
+
+        <div class="card-title">
+
+            <i class="fa-solid fa-database"></i>
+
+            <h3>
+                How We Use Your Information
+            </h3>
+
+        </div>
+
+
+        <p>
+
+            The information collected is used to manage
+            appointments, maintain case records, communicate
+            important updates, improve our services, respond
+            to your enquiries, and provide a smooth and secure
+            experience throughout your interaction with the
+            LegalEase platform.
+
+        </p>
+
+    </div>
+
+
+
+    <!-- ================= CARD 3 ================= -->
+
+    <div class="term-card">
+
+        <div class="card-title">
+
+            <i class="fa-solid fa-lock"></i>
+
+            <h3>
+                Data Security
+            </h3>
+
+        </div>
+
+
+        <p>
+
+            We implement appropriate administrative and
+            technical security measures to safeguard your
+            personal information from unauthorized access,
+            alteration, disclosure, or misuse.
+
+            While we strive to protect your data, no online
+            system can guarantee absolute security.
+
+        </p>
+
+    </div>
+
+
+
+    <!-- ================= CARD 4 ================= -->
+
+    <div class="term-card">
+
+        <div class="card-title">
+
+            <i class="fa-solid fa-cookie-bite"></i>
+
+            <h3>
+                Cookies & Website Usage
+            </h3>
+
+        </div>
+
+
+        <p>
+
+            LegalEase may use cookies or similar technologies
+            to improve website performance, enhance user
+            experience, remember preferences, and analyse
+            website traffic.
+
+            These cookies do not collect sensitive legal
+            information without your consent.
+
+        </p>
+
+    </div>
+
+
+
+    <!-- ================= CARD 5 ================= -->
+
+    <div class="term-card">
+
+        <div class="card-title">
+
+            <i class="fa-solid fa-share-nodes"></i>
+
+            <h3>
+                Information Sharing
+            </h3>
+
+        </div>
+
+
+        <p>
+
+            LegalEase does not sell or rent your personal
+            information.
+
+            Your information is shared only when necessary
+            for providing our legal services, complying with
+            legal obligations, or protecting the rights and
+            security of our users.
+
+        </p>
+
+    </div>
+
+
+
+    <!-- ================= CARD 6 ================= -->
+
+    <div class="term-card">
+
+        <div class="card-title">
+
+            <i class="fa-solid fa-user-shield"></i>
+
+            <h3>
+                User Rights
+            </h3>
+
+        </div>
+
+
+        <p>
+
+            Every client has the right to access, review,
+            and update their personal information available
+            on the LegalEase platform.
+
+            If you believe any information is inaccurate or
+            incomplete, you may request corrections by
+            contacting us.
+
+            We are committed to ensuring that your information
+            remains accurate and up to date.
+
+        </p>
+
+    </div>
+
+
+
+    <!-- ================= CARD 7 ================= -->
+
+    <div class="term-card">
+
+        <div class="card-title">
+
+            <i class="fa-solid fa-file-shield"></i>
+
+            <h3>
+                Case Confidentiality
+            </h3>
+
+        </div>
+
+
+        <p>
+
+            All legal case information, documents, and
+            communication shared through LegalEase are treated
+            as confidential.
+
+            Access to such information is restricted to
+            authorized individuals involved in providing
+            legal services.
+
+            We take every reasonable step to protect the
+            confidentiality of your legal matters.
+
+        </p>
+
+    </div>
+
+
+
+    <!-- ================= CARD 8 ================= -->
+
+    <div class="term-card">
+
+        <div class="card-title">
+
+            <i class="fa-solid fa-clock-rotate-left"></i>
+
+            <h3>
+                Data Retention
+            </h3>
+
+        </div>
+
+
+        <p>
+
+            Personal information and appointment records are
+            retained only for as long as necessary to provide
+            our services, comply with legal obligations,
+            resolve disputes, and maintain essential business
+            records.
+
+            Once the information is no longer required,
+            appropriate measures are taken to securely
+            remove or archive it.
+
+        </p>
+
+    </div>
+
+
+
+    <!-- ================= CARD 9 ================= -->
+
+    <div class="term-card">
+
+        <div class="card-title">
+
+            <i class="fa-solid fa-arrows-rotate"></i>
+
+            <h3>
+                Changes to This Privacy Policy
+            </h3>
+
+        </div>
+
+
+        <p>
+
+            LegalEase reserves the right to modify or update
+            this Privacy Policy whenever necessary.
+
+            Any changes will become effective immediately
+            after being published on this website.
+
+            Continued use of the platform after updates
+            indicates your acceptance of the revised
+            Privacy Policy.
+
+        </p>
+
+    </div>
+
+
+
+    <!-- ================= CARD 10 ================= -->
+
+    <div class="term-card">
+
+        <div class="card-title">
+
+            <i class="fa-solid fa-headset"></i>
+
+            <h3>
+                Contact Us
+            </h3>
+
+        </div>
+
+
+        <p>
+
+            If you have any questions, concerns, or requests
+            regarding this Privacy Policy or the handling of
+            your personal information, please contact us
+            through the Contact Us page or the official
+            communication details provided on the LegalEase
+            platform.
+
+            We will respond to your request as soon as
+            reasonably possible.
+
+        </p>
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+                        BOTTOM NOTE
+====================================================== -->
+
+<section class="bottom-note">
+
+
+    <i class="fa-solid fa-shield-heart"></i>
+
+
+    <p>
+
+        Your trust is important to us.
+        LegalEase is committed to protecting your personal
+        information and maintaining the confidentiality of
+        your legal records with professionalism,
+        transparency, and security.
+
+    </p>
+
+
+</section>
+
+
+
+<!-- =====================================================
+                            FOOTER
+====================================================== -->
+
+<footer>
+
+
+    <div class="footer-container">
+
+
+        <!-- ABOUT -->
+
+        <div class="footer-about">
+
+            <h2>
+                LegalEase
+            </h2>
+
+            <p>
+
+                Professional Advocate Appointment &
+                Case Management System.
+
+            </p>
+
+        </div>
+
+
+
+        <!-- QUICK LINKS -->
+
+        <div class="footer-links">
+
+            <h3>
+                Quick Links
+            </h3>
+
+
+            <ul>
+
+
+                <li>
+
+                    <a href="{{ url_for('home') }}">
+                        Home
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="{{ url_for('auth.appointment') }}">
+                        Appointment
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="#">
+                        Practice Area
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="{{ url_for('about') }}">
+                        About
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="{{ url_for('contact') }}">
+                        Contact
+                    </a>
+
+                </li>
+
+
+            </ul>
+
+        </div>
+
+
+
+        <!-- CONTACT -->
+
+        <div class="footer-contact">
+
+
+            <h3>
+                Contact
+            </h3>
+
+
+            <p>
+
+                <i class="fa-solid fa-phone"></i>
+
+                +91 9876543210
+
+            </p>
+
+
+            <p>
+
+                <i class="fa-solid fa-envelope"></i>
+
+                support@legalease.com
+
+            </p>
+
+
+            <p>
+
+                <i class="fa-solid fa-location-dot"></i>
+
+                Vengurla, Maharashtra
+
+            </p>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- FOOTER BOTTOM -->
+
+    <div class="footer-bottom">
+
+        © 2026 LegalEase. All Rights Reserved.
+
+    </div>
+
+
+</footer>
+
+
+
+<!-- =====================================================
+                            JAVASCRIPT
+====================================================== -->
+
+<script src="{{ url_for('static', filename='js/terms.js') }}"></script>
+
+
+</body>
+
+</html>

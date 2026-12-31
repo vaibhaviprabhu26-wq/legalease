@@ -1,0 +1,807 @@
+/*=========================================
+GOOGLE FONT
+=========================================*/
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#ffffff;
+    color:#111;
+    overflow-x:hidden;
+}
+
+/*=========================================
+ROOT
+=========================================*/
+
+:root{
+
+--black:#111;
+--white:#ffffff;
+--gold:#D4AF37;
+--gray:#f6f6f6;
+--border:#dddddd;
+--shadow:0 10px 30px rgba(0,0,0,.08);
+
+}
+
+/*==========================
+NAVBAR
+===========================*/
+
+.navbar{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8%;
+
+    background: rgba(15, 23, 42, 0.35);   /* Dark Blue Black Transparent */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+
+    z-index: 9999;
+    transition: all .4s ease;
+}
+/*==========================
+LOGO
+===========================*/
+
+.logo{
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    color:#fff;
+
+    cursor:pointer;
+
+}
+
+.logo i{
+
+    color:#D4AF37;
+    font-size:30px;
+
+}
+
+.logo span{
+
+    font-size:28px;
+    font-weight:700;
+
+}
+
+
+/*==========================
+NAV MENU
+===========================*/
+
+.nav-links{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:35px;
+
+    list-style:none;
+
+    margin-left:auto;
+
+    margin-right:35px;
+
+}
+
+.nav-links li{
+
+    position:relative;
+
+}
+
+.nav-links a{
+
+    color:#fff;
+
+    text-decoration:none;
+
+    font-size:16px;
+
+    font-weight:500;
+
+    transition:.4s;
+
+}
+
+
+/*==========================
+UNDERLINE
+===========================*/
+
+.nav-links a::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    bottom:-8px;
+
+    width:0%;
+
+    height:2px;
+
+    background:#D4AF37;
+
+    transition:.4s;
+
+}
+
+.nav-links a:hover{
+
+    color:#D4AF37;
+
+}
+
+.nav-links a:hover::after{
+
+    width:100%;
+
+}
+/*==========================
+DROPDOWN
+===========================*/
+
+.dropdown-menu{
+
+    position:absolute;
+
+    top:45px;
+
+    left:0;
+
+    width:220px;
+
+    background:#000306;
+
+    border-radius:12px;
+
+    overflow:hidden;
+
+    list-style:none;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transform:translateY(20px);
+
+    transition:.35s;
+
+}
+
+.dropdown:hover .dropdown-menu{
+
+    opacity:1;
+
+    visibility:visible;
+
+    transform:translateY(0);
+
+}
+
+.dropdown-menu li a{
+
+    display:block;
+
+    padding:15px 20px;
+
+    color:white;
+
+    transition:.3s;
+
+}
+
+.dropdown-menu li a:hover{
+
+    background:#f2f1ef;
+
+    color:#D4AF37;
+
+    padding-left:28px;
+
+}
+
+/*==========================
+PROFILE
+===========================*/
+
+.profile a{
+
+    width:45px;
+    height:45px;
+
+    border-radius:50%;
+
+    background:#D4AF37;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:#081B33;
+
+    text-decoration:none;
+
+    transition:.3s;
+
+}
+
+.profile a:hover{
+
+    background:#fff;
+
+    transform:translateY(-4px);
+
+}
+
+/*=========================================
+HERO
+=========================================*/
+
+
+.hero{
+    position: relative;
+    width:100%;
+    height:400px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+
+    background:
+    linear-gradient(rgba(0,0,0,.60), rgba(0,0,0,.60)),
+    url("../images/appointment-bgjpg.jpg");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    color:#D4AF37;
+}
+
+.hero-content h1{
+    font-size:48px;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.hero-content p{
+    font-size:18px;
+    color:#f1f1f1;
+    font-weight:400;
+}
+/*=========================================
+FORM SECTION
+=========================================*/
+
+.appointment-section{
+
+padding:80px 20px;
+
+display:flex;
+
+justify-content:center;
+
+background:#fff;
+
+}
+
+.appointment-card{
+
+width:900px;
+
+background:#fff;
+
+padding:45px;
+
+border-radius:18px;
+
+box-shadow:var(--shadow);
+
+}
+
+.appointment-card h2{
+
+text-align:center;
+
+margin-bottom:35px;
+
+font-size:34px;
+
+color:#060606;
+
+}
+
+/*=========================================
+FORM
+=========================================*/
+
+form{
+
+display:flex;
+
+flex-direction:column;
+
+gap:25px;
+
+}
+
+.input-row{
+
+display:flex;
+
+gap:25px;
+
+}
+
+.input-box{
+
+flex:1;
+
+display:flex;
+
+flex-direction:column;
+
+}
+
+.input-box label{
+    display:block;
+    margin-bottom:8px;
+    font-size:15px;
+    font-weight:600;
+    color:#D4AF37;
+}
+
+.input-box input,
+.input-box select,
+.input-box textarea{
+
+padding:15px 18px;
+
+border:2px solid var(--border);
+
+border-radius:12px;
+
+outline:none;
+
+font-size:15px;
+
+transition:.3s;
+
+resize:none;
+
+background:#fff;
+
+}
+
+.input-box input:focus,
+.input-box select:focus,
+.input-box textarea:focus{
+
+border-color:var(--gold);
+
+box-shadow:0 0 10px rgba(212,175,55,.25);
+
+}
+/*=========================================
+VALIDATION
+=========================================*/
+
+.input-box small{
+
+    margin-top:8px;
+    color:#e53935;
+    font-size:13px;
+    font-weight:500;
+    display:none;
+
+}
+
+.input-box.error small{
+
+    display:block;
+
+}
+
+.input-box.error input,
+.input-box.error textarea,
+.input-box.error select{
+
+    border:2px solid #e53935;
+    background:#fff8f8;
+
+}
+
+.input-box.success input,
+.input-box.success textarea,
+.input-box.success select{
+
+    border:2px solid #2e7d32;
+    background:#f8fff8;
+
+}
+
+/*=========================================
+BUTTON
+=========================================*/
+
+.appointment-btn{
+
+    width:220px;
+    height:55px;
+
+    margin:20px auto 0;
+
+    border:none;
+    border-radius:12px;
+
+    background:#111;
+    color:#fff;
+
+    font-size:17px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+}
+
+.appointment-btn:hover{
+
+    background:#D4AF37;
+    color:#111;
+
+    transform:translateY(-3px);
+
+    box-shadow:0 12px 25px rgba(212,175,55,.35);
+
+}
+
+/*=========================================
+FAQ
+=========================================*/
+
+.faq-section{
+
+    padding:90px 8%;
+    background:#080808;
+
+}
+
+.faq-section h2{
+
+    text-align:center;
+    font-size:38px;
+    margin-bottom:45px;
+    color:#D4AF37;
+
+}
+
+.faq{
+
+    max-width:900px;
+    margin:20px auto;
+
+    background:#fff;
+
+    border-radius:14px;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+
+    overflow:hidden;
+
+}
+
+.question{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:22px 28px;
+
+    cursor:pointer;
+
+}
+
+.question h3{
+
+    font-size:18px;
+    font-weight:600;
+
+}
+
+.question i{
+
+    color:#D4AF37;
+
+    transition:.35s;
+
+}
+
+.answer{
+
+    max-height:0;
+
+    overflow:hidden;
+
+    transition:.4s ease;
+
+}
+
+.answer p{
+
+    padding:0 28px 22px;
+
+    color:#555;
+    line-height:1.8;
+
+}
+
+.faq.active .answer{
+
+    max-height:200px;
+
+}
+
+.faq.active i{
+
+    transform:rotate(45deg);
+
+}
+
+/*=========================================
+            FOOTER
+=========================================*/
+footer{
+margin-top:80px;
+background:#070707;
+padding-top:70px;
+}
+
+.footer-container{
+width:90%;
+max-width:1300px;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:60px;
+padding-bottom:50px;
+}
+
+.footer-about h2{
+font-size:30px;
+margin-bottom:18px;
+color:#d4af37;
+}
+.footer-links h3,
+.footer-contact h3{
+    font-size:24px;
+    margin-bottom:20px;
+    color:#D4AF37;
+}
+.footer-about p{
+color:#cfcfcf;
+line-height:1.9;
+}
+
+.footer-links h3,
+.footer-contact h3{
+font-size:24px;
+margin-bottom:20px;
+}
+
+.footer-links ul{
+list-style:none;
+}
+
+.footer-links ul li{
+margin-bottom:14px;
+}
+
+.footer-links ul li a{
+color:#ddd;
+transition:.3s;
+}
+
+.footer-links ul li a:hover{
+padding-left:8px;
+color:#d4af37;
+}
+
+.footer-contact p{
+margin-bottom:18px;
+display:flex;
+align-items:center;
+gap:10px;
+color:#ddd;
+}
+
+.footer-contact i{
+color:#d4af37;
+font-size:18px;
+}
+
+.footer-bottom{
+border-top:1px solid rgba(255,255,255,.08);
+padding:20px;
+text-align:center;
+color:#aaa;
+font-size:15px;
+}
+
+/*=========================================
+ANIMATION
+=========================================*/
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateY(0);
+
+    }
+
+}
+
+.appointment-card{
+
+    animation:fadeUp .8s;
+
+}
+
+/*=========================================
+RESPONSIVE
+=========================================*/
+
+@media(max-width:991px){
+
+    .appointment-card{
+
+        width:100%;
+
+    }
+
+    .input-row{
+
+        flex-direction:column;
+
+        gap:20px;
+
+    }
+
+    .hero-content h1{
+
+        font-size:38px;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    header{
+
+        padding:0 20px;
+
+    }
+
+    nav{
+
+        gap:15px;
+
+    }
+
+    nav a{
+
+        font-size:14px;
+
+    }
+
+    .appointment-card{
+
+        padding:25px;
+
+    }
+
+    .hero-content h1{
+
+        font-size:30px;
+
+    }
+
+    .hero-content p{
+
+        font-size:15px;
+
+    }
+
+    .faq-section h2{
+
+        font-size:30px;
+
+    }
+
+}
+
+@media(max-width:576px){
+
+    .appointment-hero{
+
+        height:250px;
+
+    }
+
+    .appointment-card{
+
+        border-radius:12px;
+
+    }
+
+    .appointment-btn{
+
+        width:100%;
+
+    }
+
+}
+@media(max-width:768px){
+
+.hero{
+    height:300px;
+}
+
+.hero-content h1{
+    font-size:34px;
+}
+
+.hero-content p{
+    font-size:15px;
+}
+
+}

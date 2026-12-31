@@ -1,0 +1,2950 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Criminal Law | LegalEase</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+    /* =========================================================
+       ROOT
+    ========================================================= */
+
+    :root{
+        --black:#090909;
+        --black-2:#111111;
+        --black-3:#1a1a1a;
+
+        --white:#ffffff;
+        --off-white:#f7f7f5;
+
+        --gold:#c9a227;
+        --gold-light:#e0bd4e;
+        --gold-dark:#9e7c12;
+
+        --gray:#666666;
+        --border:#dedbd2;
+
+        --shadow:0 20px 50px rgba(0,0,0,.10);
+        --transition:.35s ease;
+    }
+
+
+    /* =========================================================
+       RESET
+    ========================================================= */
+
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+    }
+
+    html{
+        scroll-behavior:smooth;
+    }
+
+    body{
+        font-family:"DM Sans",sans-serif;
+        background:var(--white);
+        color:var(--black);
+        line-height:1.7;
+        overflow-x:hidden;
+    }
+
+    a{
+        text-decoration:none;
+        color:inherit;
+    }
+
+    img{
+        width:100%;
+        display:block;
+    }
+
+    button{
+        font-family:inherit;
+    }
+
+    .container{
+        width:min(1180px,92%);
+        margin:auto;
+    }
+
+
+    /* =========================================================
+       SCROLL BAR
+    ========================================================= */
+
+    ::-webkit-scrollbar{
+        width:8px;
+    }
+
+    ::-webkit-scrollbar-track{
+        background:#eee;
+    }
+
+    ::-webkit-scrollbar-thumb{
+        background:var(--gold);
+        border-radius:10px;
+    }
+
+
+    
+/*==========================
+NAVBAR
+===========================*/
+
+.navbar{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8%;
+
+    background: rgba(15, 23, 42, 0.35);   /* Dark Blue Black Transparent */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+
+    z-index: 9999;
+    transition: all .4s ease;
+}
+/*==========================
+LOGO
+===========================*/
+
+.logo{
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    color:#fff;
+
+    cursor:pointer;
+
+}
+
+.logo i{
+
+    color:#D4AF37;
+    font-size:30px;
+
+}
+
+.logo span{
+
+    font-size:28px;
+    font-weight:700;
+
+}
+
+
+/*==========================
+NAV MENU
+===========================*/
+
+.nav-links{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:35px;
+
+    list-style:none;
+
+    margin-left:auto;
+
+    margin-right:35px;
+
+}
+
+.nav-links li{
+
+    position:relative;
+
+}
+
+.nav-links a{
+
+    color:#fff;
+
+    text-decoration:none;
+
+    font-size:16px;
+
+    font-weight:500;
+
+    transition:.4s;
+
+}
+
+
+/*==========================
+UNDERLINE
+===========================*/
+
+.nav-links a::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    bottom:-8px;
+
+    width:0%;
+
+    height:2px;
+
+    background:#D4AF37;
+
+    transition:.4s;
+
+}
+
+.nav-links a:hover{
+
+    color:#D4AF37;
+
+}
+
+.nav-links a:hover::after{
+
+    width:100%;
+
+}
+/*==========================
+DROPDOWN
+===========================*/
+
+.dropdown-menu{
+
+    position:absolute;
+
+    top:45px;
+
+    left:0;
+
+    width:220px;
+
+    background:#000306;
+
+    border-radius:12px;
+
+    overflow:hidden;
+
+    list-style:none;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transform:translateY(20px);
+
+    transition:.35s;
+
+}
+
+.dropdown:hover .dropdown-menu{
+
+    opacity:1;
+
+    visibility:visible;
+
+    transform:translateY(0);
+
+}
+
+.dropdown-menu li a{
+
+    display:block;
+
+    padding:15px 20px;
+
+    color:white;
+
+    transition:.3s;
+
+}
+
+.dropdown-menu li a:hover{
+
+    background:#f2f1ef;
+
+    color:#D4AF37;
+
+    padding-left:28px;
+
+}
+
+/*==========================
+PROFILE
+===========================*/
+
+.profile a{
+
+    width:45px;
+    height:45px;
+
+    border-radius:50%;
+
+    background:#D4AF37;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:#081B33;
+
+    text-decoration:none;
+
+    transition:.3s;
+
+}
+
+.profile a:hover{
+
+    background:#fff;
+
+    transform:translateY(-4px);
+
+}
+
+    /* =========================================================
+       HERO
+    ========================================================= */
+
+    .hero{
+        min-height:680px;
+
+        position:relative;
+
+        display:flex;
+        align-items:center;
+        justify-content:center;
+
+        overflow:hidden;
+
+        background:
+            linear-gradient(
+                rgba(0,0,0,.72),
+                rgba(0,0,0,.82)
+            ),
+            url("{{ url_for('static', filename='images/criminal.jpeg') }}")
+            center/cover no-repeat;
+    }
+
+    /*
+       Golden transparent glow
+    */
+
+    .hero::before{
+        content:"";
+        position:absolute;
+
+        width:600px;
+        height:600px;
+
+        border-radius:50%;
+
+        background:rgba(201,162,39,.10);
+
+        filter:blur(80px);
+
+        top:-250px;
+        right:-150px;
+    }
+
+    .hero::after{
+        content:"";
+        position:absolute;
+
+        inset:0;
+
+        background:
+            linear-gradient(
+                90deg,
+                rgba(0,0,0,.9),
+                transparent,
+                rgba(0,0,0,.85)
+            );
+    }
+
+    .hero-content{
+        position:relative;
+        z-index:2;
+
+        text-align:center;
+
+        max-width:900px;
+
+        padding:120px 20px 70px;
+
+        animation:heroReveal 1.2s ease forwards;
+    }
+
+    .hero-label{
+        display:inline-flex;
+        align-items:center;
+        gap:10px;
+
+        color:var(--gold);
+
+        font-size:13px;
+        font-weight:700;
+
+        letter-spacing:3px;
+        text-transform:uppercase;
+
+        margin-bottom:20px;
+    }
+
+    .hero-label::before,
+    .hero-label::after{
+        content:"";
+        width:45px;
+        height:1px;
+        background:var(--gold);
+    }
+
+    .hero h1{
+        font-family:"Playfair Display",serif;
+
+        color:var(--white);
+
+        font-size:clamp(48px,8vw,88px);
+
+        line-height:1.05;
+
+        margin-bottom:20px;
+    }
+
+    .hero h1 span{
+        color:var(--gold);
+    }
+
+    .hero-description{
+        max-width:720px;
+        margin:auto;
+
+        color:#ddd;
+
+        font-size:17px;
+    }
+
+    .hero-buttons{
+        margin-top:35px;
+
+        display:flex;
+        justify-content:center;
+        gap:15px;
+        flex-wrap:wrap;
+    }
+
+    .btn{
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+        gap:10px;
+
+        min-width:175px;
+
+        padding:14px 22px;
+
+        font-size:14px;
+        font-weight:700;
+
+        border:1px solid var(--gold);
+
+        transition:var(--transition);
+    }
+
+    .btn-gold{
+        background:var(--gold);
+        color:var(--black);
+    }
+
+    .btn-gold:hover{
+        background:var(--gold-light);
+        transform:translateY(-3px);
+        box-shadow:0 12px 25px rgba(201,162,39,.22);
+    }
+
+    .btn-outline{
+        background:transparent;
+        color:var(--white);
+    }
+
+    .btn-outline:hover{
+        background:var(--white);
+        color:var(--black);
+        transform:translateY(-3px);
+    }
+
+    .hero-scroll{
+        position:absolute;
+        z-index:3;
+
+        bottom:25px;
+        left:50%;
+        transform:translateX(-50%);
+
+        color:#aaa;
+
+        font-size:11px;
+        letter-spacing:2px;
+        text-transform:uppercase;
+    }
+
+    .hero-scroll i{
+        display:block;
+        color:var(--gold);
+        text-align:center;
+        margin-top:7px;
+
+        animation:scrollBounce 1.6s infinite;
+    }
+
+
+    /* =========================================================
+       COMMON SECTION
+    ========================================================= */
+
+    section{
+        padding:95px 0;
+    }
+
+    .section-heading{
+        max-width:760px;
+        margin:0 auto 55px;
+
+        text-align:center;
+    }
+
+    .eyebrow{
+        display:block;
+
+        color:var(--gold);
+
+        font-size:12px;
+        font-weight:700;
+
+        letter-spacing:3px;
+        text-transform:uppercase;
+
+        margin-bottom:12px;
+    }
+
+    .section-heading h2{
+        font-family:"Playfair Display",serif;
+
+        font-size:clamp(34px,5vw,52px);
+
+        line-height:1.15;
+
+        margin-bottom:17px;
+    }
+
+    .section-heading p{
+        color:var(--gray);
+        font-size:15px;
+    }
+
+
+    /* =========================================================
+       INTRO
+    ========================================================= */
+
+    .intro{
+        background:var(--white);
+    }
+
+    .intro-grid{
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:70px;
+
+        align-items:center;
+    }
+
+    .intro-image{
+        position:relative;
+    }
+
+    .intro-image img{
+        height:500px;
+        object-fit:cover;
+
+        filter:grayscale(100%);
+    }
+
+    .intro-image::after{
+        content:"";
+
+        position:absolute;
+
+        top:20px;
+        left:20px;
+
+        width:100%;
+        height:100%;
+
+        border:1px solid var(--gold);
+
+        z-index:-1;
+    }
+
+    .intro-content .eyebrow{
+        margin-bottom:10px;
+    }
+
+    .intro-content h2{
+        font-family:"Playfair Display",serif;
+
+        font-size:45px;
+        line-height:1.15;
+
+        margin-bottom:20px;
+    }
+
+    .intro-content h2 span{
+        color:var(--gold);
+    }
+
+    .intro-content p{
+        color:var(--gray);
+        margin-bottom:16px;
+        font-size:15px;
+    }
+
+    .highlight-box{
+        margin-top:28px;
+
+        padding:20px 22px;
+
+        border-left:3px solid var(--gold);
+
+        background:var(--off-white);
+    }
+
+    .highlight-box strong{
+        display:block;
+        margin-bottom:5px;
+    }
+
+
+    /* =========================================================
+       ADVOCATE ROLE - BLACK SECTION
+    ========================================================= */
+
+    .advocate-section{
+        background:var(--black);
+        color:var(--white);
+    }
+
+    .advocate-section .section-heading p{
+        color:#aaa;
+    }
+
+    .advocate-grid{
+        display:grid;
+
+        grid-template-columns:repeat(3,1fr);
+
+        gap:22px;
+    }
+
+    .advocate-card{
+        padding:35px 28px;
+
+        border:1px solid rgba(255,255,255,.12);
+
+        background:rgba(255,255,255,.025);
+
+        transition:var(--transition);
+    }
+
+    .advocate-card:hover{
+        transform:translateY(-8px);
+
+        border-color:var(--gold);
+
+        background:rgba(201,162,39,.06);
+    }
+
+    .advocate-icon{
+        width:58px;
+        height:58px;
+
+        display:flex;
+        align-items:center;
+        justify-content:center;
+
+        color:var(--gold);
+
+        border:1px solid var(--gold);
+
+        margin-bottom:22px;
+
+        font-size:21px;
+    }
+
+    .advocate-card h3{
+        font-family:"Playfair Display",serif;
+
+        font-size:24px;
+
+        margin-bottom:12px;
+    }
+
+    .advocate-card p{
+        color:#aaa;
+        font-size:14px;
+    }
+
+
+    /* =========================================================
+       IMPORTANT LAWS
+    ========================================================= */
+
+    .laws{
+        background:var(--off-white);
+    }
+
+    .laws-grid{
+        display:grid;
+
+        grid-template-columns:repeat(3,1fr);
+
+        gap:20px;
+    }
+
+    .law-card{
+        background:var(--white);
+
+        padding:30px;
+
+        border:1px solid var(--border);
+
+        position:relative;
+
+        overflow:hidden;
+
+        transition:var(--transition);
+    }
+
+    .law-card::before{
+        content:"";
+
+        position:absolute;
+
+        left:0;
+        top:0;
+
+        width:4px;
+        height:0;
+
+        background:var(--gold);
+
+        transition:var(--transition);
+    }
+
+    .law-card:hover{
+        transform:translateY(-7px);
+        box-shadow:var(--shadow);
+    }
+
+    .law-card:hover::before{
+        height:100%;
+    }
+
+    .law-number{
+        font-family:"Playfair Display",serif;
+
+        font-size:14px;
+
+        color:var(--gold);
+
+        margin-bottom:10px;
+    }
+
+    .law-card h3{
+        font-family:"Playfair Display",serif;
+
+        font-size:23px;
+
+        margin-bottom:12px;
+    }
+
+    .law-card p{
+        color:var(--gray);
+        font-size:14px;
+    }
+
+
+    /* =========================================================
+       CASE TYPES
+    ========================================================= */
+
+    .cases{
+        background:var(--white);
+    }
+
+    .case-grid{
+        display:grid;
+
+        grid-template-columns:repeat(3,1fr);
+
+        gap:18px;
+    }
+
+    .case-item{
+        min-height:175px;
+
+        padding:28px;
+
+        display:flex;
+        flex-direction:column;
+        justify-content:space-between;
+
+        border:1px solid var(--border);
+
+        transition:var(--transition);
+    }
+
+    .case-item:hover{
+        background:var(--black);
+        color:var(--white);
+
+        transform:translateY(-6px);
+
+        border-color:var(--black);
+    }
+
+    .case-icon{
+        color:var(--gold);
+
+        font-size:24px;
+
+        margin-bottom:20px;
+    }
+
+    .case-item h3{
+        font-family:"Playfair Display",serif;
+
+        font-size:21px;
+    }
+
+    .case-item p{
+        color:var(--gray);
+        font-size:13px;
+        margin-top:7px;
+    }
+
+    .case-item:hover p{
+        color:#aaa;
+    }
+
+
+    /* =========================================================
+       DOCUMENTS
+    ========================================================= */
+
+    .documents{
+        background:var(--off-white);
+    }
+
+    .documents-layout{
+        display:grid;
+
+        grid-template-columns:.8fr 1.2fr;
+
+        gap:70px;
+
+        align-items:center;
+    }
+
+    .documents-intro h2{
+        font-family:"Playfair Display",serif;
+
+        font-size:45px;
+
+        line-height:1.15;
+
+        margin-bottom:20px;
+    }
+
+    .documents-intro p{
+        color:var(--gray);
+        font-size:15px;
+    }
+
+    .document-list{
+        display:grid;
+        gap:12px;
+    }
+
+    .document-item{
+        display:flex;
+        align-items:center;
+        gap:16px;
+
+        background:var(--white);
+
+        padding:18px 20px;
+
+        border:1px solid var(--border);
+
+        transition:var(--transition);
+    }
+
+    .document-item:hover{
+        transform:translateX(8px);
+        border-color:var(--gold);
+    }
+
+    .document-item i{
+        color:var(--gold);
+
+        width:35px;
+        height:35px;
+
+        display:flex;
+        align-items:center;
+        justify-content:center;
+
+        border:1px solid var(--gold);
+    }
+
+    .document-item span{
+        font-size:14px;
+        font-weight:600;
+    }
+
+
+    /* =========================================================
+       PROCESS TIMELINE
+    ========================================================= */
+
+    .process{
+        background:var(--white);
+    }
+
+    .timeline{
+        position:relative;
+
+        max-width:900px;
+
+        margin:auto;
+    }
+
+    .timeline::before{
+        content:"";
+
+        position:absolute;
+
+        left:30px;
+        top:0;
+        bottom:0;
+
+        width:1px;
+
+        background:var(--gold);
+    }
+
+    .timeline-item{
+        position:relative;
+
+        display:grid;
+
+        grid-template-columns:62px 1fr;
+
+        gap:25px;
+
+        margin-bottom:35px;
+    }
+
+    .timeline-number{
+        width:60px;
+        height:60px;
+
+        border-radius:50%;
+
+        background:var(--black);
+
+        color:var(--gold);
+
+        display:flex;
+        align-items:center;
+        justify-content:center;
+
+        font-weight:700;
+
+        border:2px solid var(--gold);
+
+        position:relative;
+        z-index:2;
+    }
+
+    .timeline-content{
+        padding:4px 0 0;
+    }
+
+    .timeline-content h3{
+        font-family:"Playfair Display",serif;
+
+        font-size:25px;
+
+        margin-bottom:6px;
+    }
+
+    .timeline-content p{
+        color:var(--gray);
+        font-size:14px;
+    }
+
+
+    /* =========================================================
+       WHY US
+    ========================================================= */
+
+    .why-us{
+        background:var(--black);
+        color:var(--white);
+    }
+
+    .why-grid{
+        display:grid;
+
+        grid-template-columns:repeat(4,1fr);
+
+        gap:18px;
+    }
+
+    .why-card{
+        text-align:center;
+
+        padding:35px 20px;
+
+        border:1px solid rgba(255,255,255,.1);
+
+        transition:var(--transition);
+    }
+
+    .why-card:hover{
+        border-color:var(--gold);
+        transform:translateY(-7px);
+    }
+
+    .why-card i{
+        color:var(--gold);
+
+        font-size:27px;
+
+        margin-bottom:17px;
+    }
+
+    .why-card h3{
+        font-family:"Playfair Display",serif;
+
+        font-size:21px;
+
+        margin-bottom:8px;
+    }
+
+    .why-card p{
+        color:#999;
+        font-size:13px;
+    }
+
+
+    /* =========================================================
+       FAQ
+    ========================================================= */
+
+    .faq{
+        background:var(--white);
+    }
+
+    .faq-container{
+        max-width:900px;
+        margin:auto;
+    }
+
+    .faq-item{
+        border-bottom:1px solid var(--border);
+    }
+
+    .faq-question{
+        width:100%;
+
+        background:none;
+        border:0;
+
+        padding:22px 5px;
+
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+
+        text-align:left;
+
+        cursor:pointer;
+
+        font-size:16px;
+        font-weight:700;
+
+        color:var(--black);
+    }
+
+    .faq-question i{
+        color:var(--gold);
+
+        transition:var(--transition);
+    }
+
+    .faq-answer{
+        max-height:0;
+        overflow:hidden;
+
+        transition:max-height .4s ease;
+    }
+
+    .faq-answer p{
+        color:var(--gray);
+
+        font-size:14px;
+
+        padding:0 35px 22px 5px;
+    }
+
+    .faq-item.active .faq-question i{
+        transform:rotate(180deg);
+    }
+
+
+    /* =========================================================
+       CTA
+    ========================================================= */
+
+    .cta{
+        padding:90px 0;
+
+        background:
+            linear-gradient(
+                rgba(0,0,0,.93),
+                rgba(0,0,0,.93)
+            ),
+            url("{{ url_for('static', filename='images/criminal1.jpeg') }}")
+            center/cover fixed no-repeat;
+
+        color:var(--white);
+
+        text-align:center;
+    }
+
+    .cta-content{
+        max-width:760px;
+        margin:auto;
+    }
+
+    .cta h2{
+        font-family:"Playfair Display",serif;
+
+        font-size:clamp(35px,5vw,55px);
+
+        margin-bottom:15px;
+    }
+
+    .cta h2 span{
+        color:var(--gold);
+    }
+
+    .cta p{
+        color:#aaa;
+        font-size:15px;
+        margin-bottom:30px;
+    }
+
+
+    /* =========================================================
+       FOOTER
+    ========================================================= */
+
+    footer{
+        background:#050505;
+
+        color:#aaa;
+
+        padding:45px 0 25px;
+    }
+
+    .footer-grid{
+        display:grid;
+
+        grid-template-columns:1.3fr 1fr 1fr;
+
+        gap:50px;
+
+        padding-bottom:35px;
+
+        border-bottom:1px solid rgba(255,255,255,.1);
+    }
+
+    .footer-logo{
+        font-family:"Playfair Display",serif;
+
+        color:var(--white);
+
+        font-size:28px;
+
+        margin-bottom:12px;
+    }
+
+    .footer-logo span{
+        color:var(--gold);
+    }
+
+    .footer-column h3{
+        color:var(--white);
+
+        font-size:15px;
+
+        margin-bottom:15px;
+    }
+
+    .footer-column p,
+    .footer-column a{
+        display:block;
+
+        color:#888;
+
+        font-size:13px;
+
+        margin-bottom:8px;
+
+        transition:var(--transition);
+    }
+
+    .footer-column a:hover{
+        color:var(--gold);
+    }
+
+    .footer-bottom{
+        padding-top:22px;
+
+        text-align:center;
+
+        font-size:12px;
+
+        color:#666;
+    }
+
+
+    /* =========================================================
+       REVEAL ANIMATION
+    ========================================================= */
+
+    .reveal{
+        opacity:0;
+
+        transform:translateY(35px);
+
+        transition:
+            opacity .8s ease,
+            transform .8s ease;
+    }
+
+    .reveal.show{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+
+    /* =========================================================
+       KEYFRAMES
+    ========================================================= */
+
+    @keyframes heroReveal{
+
+        from{
+            opacity:0;
+            transform:translateY(35px);
+        }
+
+        to{
+            opacity:1;
+            transform:translateY(0);
+        }
+
+    }
+
+    @keyframes scrollBounce{
+
+        0%,100%{
+            transform:translateY(0);
+        }
+
+        50%{
+            transform:translateY(7px);
+        }
+
+    }
+
+
+    /* =========================================================
+       RESPONSIVE
+    ========================================================= */
+
+    @media(max-width:900px){
+
+        .nav-links{
+            display:none;
+        }
+
+        .intro-grid,
+        .documents-layout{
+            grid-template-columns:1fr;
+            gap:45px;
+        }
+
+        .advocate-grid,
+        .laws-grid{
+            grid-template-columns:1fr 1fr;
+        }
+
+        .case-grid{
+            grid-template-columns:1fr 1fr;
+        }
+
+        .why-grid{
+            grid-template-columns:1fr 1fr;
+        }
+
+        .footer-grid{
+            grid-template-columns:1fr 1fr;
+        }
+
+    }
+
+
+    @media(max-width:600px){
+
+        section{
+            padding:70px 0;
+        }
+
+        .hero{
+            min-height:620px;
+        }
+
+        .hero h1{
+            font-size:48px;
+        }
+
+        .hero-description{
+            font-size:15px;
+        }
+
+        .hero-buttons{
+            flex-direction:column;
+            align-items:center;
+        }
+
+        .btn{
+            width:100%;
+            max-width:300px;
+        }
+
+        .intro-image img{
+            height:350px;
+        }
+
+        .intro-content h2,
+        .documents-intro h2{
+            font-size:36px;
+        }
+
+        .advocate-grid,
+        .laws-grid,
+        .case-grid,
+        .why-grid,
+        .footer-grid{
+            grid-template-columns:1fr;
+        }
+
+        .timeline-item{
+            grid-template-columns:52px 1fr;
+            gap:15px;
+        }
+
+        .timeline::before{
+            left:25px;
+        }
+
+        .timeline-number{
+            width:50px;
+            height:50px;
+        }
+
+    }
+
+    </style>
+</head>
+
+
+<body>
+
+
+
+<!-- =====================================================
+                        NAVBAR
+====================================================== -->
+
+<header>
+
+    <nav class="navbar">
+
+
+        <!-- LOGO -->
+
+        <div class="logo">
+
+            <i class="fa-solid fa-scale-balanced"></i>
+
+            <span>LegalEase</span>
+
+        </div>
+
+
+        <!-- NAV LINKS -->
+
+        <ul class="nav-links">
+
+
+            <!-- HOME -->
+
+            <li>
+
+                <a href="{{ url_for('home') }}">
+                    Home
+                </a>
+
+            </li>
+
+
+            <!-- APPOINTMENT -->
+
+            <li>
+
+                <a href="{{ url_for('auth.appointment') }}">
+                    Appointment
+                </a>
+
+            </li>
+
+
+            <!-- PRACTICE AREAS -->
+
+            <li class="dropdown">
+
+                <a href="#">
+
+                    Practice Areas
+
+                    <i class="fa-solid fa-angle-down"></i>
+
+                </a>
+
+
+                <ul class="dropdown-menu">
+                    <li><a href="/criminal-law">Criminal Law</a></li>
+                    <li><a href="/civil-law">Civil Law</a></li>
+                    <li><a href="/family-law">Family Law</a></li>
+                    <li><a href="/property-law">Property Law</a></li>
+                    <li><a href="/corporate-law">Corporate Law</a></li>
+                    <li><a href="/consumer-law">Consumer Law</a></li>
+                </ul>
+            </li>
+
+
+            <!-- OTHER -->
+
+            <li class="dropdown">
+
+                <a href="#">
+
+                    Other
+
+                    <i class="fa-solid fa-angle-down"></i>
+
+                </a>
+
+
+                <ul class="dropdown-menu">
+
+
+                    <!-- ABOUT -->
+
+                    <li>
+
+                        <a href="{{ url_for('about') }}">
+                            About Us
+                        </a>
+
+                    </li>
+
+
+                    <!-- FAQ -->
+
+                    <li>
+
+                        <a href="{{ url_for('faq') }}">
+                            FAQ
+                        </a>
+
+                    </li>
+
+
+                    <!-- CONTACT -->
+
+                    <li>
+
+                        <a href="{{ url_for('contact') }}">
+                            Contact Us
+                        </a>
+
+                    </li>
+
+
+                    <!-- PRIVACY -->
+
+                    <li>
+
+                        <a href="{{ url_for('privacy') }}">
+                            Privacy Policy
+                        </a>
+
+                    </li>
+
+
+                    <!-- TERMS -->
+
+                    <li>
+
+                        <a href="{{ url_for('terms') }}">
+                            Terms & Conditions
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </li>
+
+        </ul>
+
+
+        <!-- PROFILE -->
+
+        <div class="profile">
+
+            <!-- Dashboard route माहित नसल्यामुळे सध्या # -->
+
+             <a href="{{ url_for('auth.profile') }}">
+
+                <i class="fa-solid fa-user"></i>
+
+            </a>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<header class="hero">
+
+    <div class="hero-content">
+
+        <div class="hero-label">
+            Legal Practice Area
+        </div>
+
+        <h1>
+            Criminal <span>Law</span>
+        </h1>
+
+        <p class="hero-description">
+            Strategic legal representation and professional guidance
+            for individuals facing criminal allegations, investigations,
+            trials and related legal proceedings.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="{{ url_for('auth.appointment') }}"
+               class="btn btn-gold">
+                <i class="fa-solid fa-calendar-check"></i>
+                Book Appointment
+            </a>
+
+            <a href="#about"
+               class="btn btn-outline">
+                Explore Criminal Law
+                <i class="fa-solid fa-arrow-down"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-scroll">
+        Scroll to explore
+        <i class="fa-solid fa-chevron-down"></i>
+    </div>
+
+</header>
+
+
+<!-- =========================================================
+     ABOUT CRIMINAL LAW
+========================================================= -->
+
+<section class="intro" id="about">
+
+    <div class="container intro-grid">
+
+        <div class="intro-image reveal">
+
+            <img
+                src="{{ url_for('static', filename='images/cri.png') }}"
+                alt="Criminal Law">
+
+        </div>
+
+
+        <div class="intro-content reveal">
+
+            <span class="eyebrow">
+                Understanding Criminal Law
+            </span>
+
+            <h2>
+                Protecting Your
+                <span>Legal Rights</span>
+            </h2>
+
+            <p>
+                Criminal law deals with offences that are considered
+                harmful to individuals, property, public order or
+                society. A criminal matter may begin with a complaint,
+                investigation or other legal proceedings and can
+                eventually proceed before a court.
+            </p>
+
+            <p>
+                Criminal proceedings can have serious consequences.
+                Professional legal guidance can help a person understand
+                the allegations, applicable law, procedural requirements
+                and available legal remedies.
+            </p>
+
+            <p>
+                Our approach focuses on understanding the facts,
+                examining available evidence, researching the applicable
+                law and preparing an appropriate legal strategy for the
+                client's circumstances.
+            </p>
+
+            <div class="highlight-box">
+
+                <strong>
+                    Legal assistance should begin early.
+                </strong>
+
+                <span>
+                    Every criminal matter is fact-specific. A qualified
+                    advocate can explain the available legal options
+                    after reviewing the circumstances of the case.
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     ADVOCATE ROLE
+========================================================= -->
+
+<section class="advocate-section">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <span class="eyebrow">
+                Our Legal Role
+            </span>
+
+            <h2>
+                What Can Our Advocate Do?
+            </h2>
+
+            <p>
+                From understanding the allegations to preparing the case,
+                our advocate provides legal assistance throughout the
+                appropriate stages of the matter.
+            </p>
+
+        </div>
+
+
+        <div class="advocate-grid">
+
+            <div class="advocate-card reveal">
+
+                <div class="advocate-icon">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+
+                <h3>
+                    Case Assessment
+                </h3>
+
+                <p>
+                    Review the facts, allegations, documents and
+                    circumstances to understand the legal issues involved
+                    in the matter.
+                </p>
+
+            </div>
+
+
+            <div class="advocate-card reveal">
+
+                <div class="advocate-icon">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                </div>
+
+                <h3>
+                    Legal Strategy
+                </h3>
+
+                <p>
+                    Research the applicable law and develop an appropriate
+                    legal strategy based on the facts and available
+                    evidence.
+                </p>
+
+            </div>
+
+
+            <div class="advocate-card reveal">
+
+                <div class="advocate-icon">
+                    <i class="fa-solid fa-gavel"></i>
+                </div>
+
+                <h3>
+                    Court Representation
+                </h3>
+
+                <p>
+                    Assist with pleadings, hearings, submissions and
+                    representation before the appropriate court or
+                    authority.
+                </p>
+
+            </div>
+
+
+            <div class="advocate-card reveal">
+
+                <div class="advocate-icon">
+                    <i class="fa-solid fa-file-lines"></i>
+                </div>
+
+                <h3>
+                    Documentation
+                </h3>
+
+                <p>
+                    Help prepare and review relevant legal documents,
+                    applications, replies and other case-related
+                    paperwork.
+                </p>
+
+            </div>
+
+
+            <div class="advocate-card reveal">
+
+                <div class="advocate-icon">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+
+                <h3>
+                    Legal Advice
+                </h3>
+
+                <p>
+                    Explain the legal position, procedural steps and
+                    potential options in language the client can
+                    understand.
+                </p>
+
+            </div>
+
+
+            <div class="advocate-card reveal">
+
+                <div class="advocate-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+                <h3>
+                    Rights Protection
+                </h3>
+
+                <p>
+                    Work to ensure that the client's lawful rights and
+                    interests are properly presented during the
+                    proceedings.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     IMPORTANT INDIAN CRIMINAL LAWS
+========================================================= -->
+
+<section class="laws">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <span class="eyebrow">
+                Key Legal Framework
+            </span>
+
+            <h2>
+                Important Criminal Laws
+            </h2>
+
+            <p>
+                Criminal matters in India are governed by various
+                substantive and procedural laws. The principal criminal
+                codes were substantially reorganised from 1 July 2024.
+            </p>
+
+        </div>
+
+
+        <div class="laws-grid">
+
+            <article class="law-card reveal">
+
+                <div class="law-number">
+                    01
+                </div>
+
+                <h3>
+                    Bharatiya Nyaya Sanhita, 2023
+                </h3>
+
+                <p>
+                    The BNS replaced the Indian Penal Code for offences
+                    and related punishments, subject to the applicable
+                    transitional and legal provisions.
+                </p>
+
+            </article>
+
+
+            <article class="law-card reveal">
+
+                <div class="law-number">
+                    02
+                </div>
+
+                <h3>
+                    Bharatiya Nagarik Suraksha Sanhita, 2023
+                </h3>
+
+                <p>
+                    The BNSS provides the principal criminal procedure
+                    framework, including investigation, arrest,
+                    bail, inquiry and trial-related procedures.
+                </p>
+
+            </article>
+
+
+            <article class="law-card reveal">
+
+                <div class="law-number">
+                    03
+                </div>
+
+                <h3>
+                    Bharatiya Sakshya Adhiniyam, 2023
+                </h3>
+
+                <p>
+                    The BSA provides the framework relating to evidence
+                    and admissibility in judicial proceedings.
+                </p>
+
+            </article>
+
+
+            <article class="law-card reveal">
+
+                <div class="law-number">
+                    04
+                </div>
+
+                <h3>
+                    Constitution of India
+                </h3>
+
+                <p>
+                    Constitutional protections and fundamental rights
+                    may be relevant to criminal proceedings and the
+                    protection of individual liberty.
+                </p>
+
+            </article>
+
+
+            <article class="law-card reveal">
+
+                <div class="law-number">
+                    05
+                </div>
+
+                <h3>
+                    Special Criminal Laws
+                </h3>
+
+                <p>
+                    Certain matters may additionally be governed by
+                    specialised legislation depending on the nature
+                    of the alleged offence.
+                </p>
+
+            </article>
+
+
+            <article class="law-card reveal">
+
+                <div class="law-number">
+                    06
+                </div>
+
+                <h3>
+                    Procedural Remedies
+                </h3>
+
+                <p>
+                    Depending on the circumstances, legal remedies may
+                    include bail applications, revisions, appeals,
+                    writ remedies or other appropriate proceedings.
+                </p>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     TYPES OF CASES
+========================================================= -->
+
+<section class="cases" id="cases">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <span class="eyebrow">
+                Matters We Handle
+            </span>
+
+            <h2>
+                Types of Criminal Cases
+            </h2>
+
+            <p>
+                The exact legal remedy depends on the facts, allegations,
+                evidence and stage of the proceedings.
+            </p>
+
+        </div>
+
+
+        <div class="case-grid">
+
+            <div class="case-item reveal">
+
+                <div>
+                    <div class="case-icon">
+                        <i class="fa-solid fa-building-shield"></i>
+                    </div>
+
+                    <h3>
+                        Criminal Complaints
+                    </h3>
+
+                    <p>
+                        Legal assistance concerning criminal complaints
+                        and related proceedings.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="case-item reveal">
+
+                <div>
+                    <div class="case-icon">
+                        <i class="fa-solid fa-handcuffs"></i>
+                    </div>
+
+                    <h3>
+                        Arrest & Bail Matters
+                    </h3>
+
+                    <p>
+                        Assistance relating to arrest, custody and
+                        applicable bail remedies.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="case-item reveal">
+
+                <div>
+                    <div class="case-icon">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+
+                    <h3>
+                        Criminal Defence
+                    </h3>
+
+                    <p>
+                        Representation and defence strategy in appropriate
+                        criminal proceedings.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="case-item reveal">
+
+                <div>
+                    <div class="case-icon">
+                        <i class="fa-solid fa-file-circle-exclamation"></i>
+                    </div>
+
+                    <h3>
+                        FIR Related Matters
+                    </h3>
+
+                    <p>
+                        Legal advice concerning FIRs and related
+                        procedural remedies.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="case-item reveal">
+
+                <div>
+                    <div class="case-icon">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                    </div>
+
+                    <h3>
+                        Trial Proceedings
+                    </h3>
+
+                    <p>
+                        Assistance with case preparation, evidence and
+                        court proceedings.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="case-item reveal">
+
+                <div>
+                    <div class="case-icon">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </div>
+
+                    <h3>
+                        Appeals & Revisions
+                    </h3>
+
+                    <p>
+                        Assistance with appropriate appellate or
+                        revisional remedies.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     DOCUMENTS
+========================================================= -->
+
+<section class="documents">
+
+    <div class="container documents-layout">
+
+        <div class="documents-intro reveal">
+
+            <span class="eyebrow">
+                Before Your Consultation
+            </span>
+
+            <h2>
+                Documents You May Need
+            </h2>
+
+            <p>
+                The documents required vary according to the case.
+                Bringing relevant records can help the advocate understand
+                the matter more efficiently.
+            </p>
+
+        </div>
+
+
+        <div class="document-list">
+
+            <div class="document-item reveal">
+
+                <i class="fa-solid fa-id-card"></i>
+
+                <span>
+                    Identity and contact details
+                </span>
+
+            </div>
+
+
+            <div class="document-item reveal">
+
+                <i class="fa-solid fa-file-lines"></i>
+
+                <span>
+                    FIR / complaint copy, if available
+                </span>
+
+            </div>
+
+
+            <div class="document-item reveal">
+
+                <i class="fa-solid fa-folder-open"></i>
+
+                <span>
+                    Court notices, summons or orders
+                </span>
+
+            </div>
+
+
+            <div class="document-item reveal">
+
+                <i class="fa-solid fa-paperclip"></i>
+
+                <span>
+                    Relevant documents and correspondence
+                </span>
+
+            </div>
+
+
+            <div class="document-item reveal">
+
+                <i class="fa-solid fa-images"></i>
+
+                <span>
+                    Photographs, videos or other relevant material
+                </span>
+
+            </div>
+
+
+            <div class="document-item reveal">
+
+                <i class="fa-solid fa-file-pdf"></i>
+
+                <span>
+                    Previous legal applications or orders
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     LEGAL PROCESS
+========================================================= -->
+
+<section class="process">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <span class="eyebrow">
+                How We Handle A Matter
+            </span>
+
+            <h2>
+                Criminal Case Process
+            </h2>
+
+            <p>
+                Every matter follows its own legal path. The following
+                is a general overview and not a prediction of the result
+                of any individual case.
+            </p>
+
+        </div>
+
+
+        <div class="timeline">
+
+            <div class="timeline-item reveal">
+
+                <div class="timeline-number">
+                    01
+                </div>
+
+                <div class="timeline-content">
+
+                    <h3>
+                        Initial Consultation
+                    </h3>
+
+                    <p>
+                        Understand the client's situation, allegations,
+                        documents and immediate concerns.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="timeline-item reveal">
+
+                <div class="timeline-number">
+                    02
+                </div>
+
+                <div class="timeline-content">
+
+                    <h3>
+                        Legal Assessment
+                    </h3>
+
+                    <p>
+                        Review the applicable law, facts, documents and
+                        procedural position.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="timeline-item reveal">
+
+                <div class="timeline-number">
+                    03
+                </div>
+
+                <div class="timeline-content">
+
+                    <h3>
+                        Case Preparation
+                    </h3>
+
+                    <p>
+                        Prepare relevant applications, responses,
+                        documents and legal submissions as required.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="timeline-item reveal">
+
+                <div class="timeline-number">
+                    04
+                </div>
+
+                <div class="timeline-content">
+
+                    <h3>
+                        Court / Authority Proceedings
+                    </h3>
+
+                    <p>
+                        Represent the client before the appropriate
+                        authority or court during relevant proceedings.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="timeline-item reveal">
+
+                <div class="timeline-number">
+                    05
+                </div>
+
+                <div class="timeline-content">
+
+                    <h3>
+                        Further Legal Remedy
+                    </h3>
+
+                    <p>
+                        Where legally appropriate, advise regarding
+                        subsequent remedies, appeals, revisions or
+                        other proceedings.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     WHY CHOOSE
+========================================================= -->
+
+<section class="why-us">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <span class="eyebrow">
+                Why LegalEase
+            </span>
+
+            <h2>
+                Professional Legal Assistance
+            </h2>
+
+            <p>
+                Our focus is on preparation, legal research,
+                communication and responsible representation.
+            </p>
+
+        </div>
+
+
+        <div class="why-grid">
+
+            <div class="why-card reveal">
+
+                <i class="fa-solid fa-user-tie"></i>
+
+                <h3>
+                    Experienced Advocate
+                </h3>
+
+                <p>
+                    Professional legal guidance based on the facts
+                    and applicable law.
+                </p>
+
+            </div>
+
+
+            <div class="why-card reveal">
+
+                <i class="fa-solid fa-book-open"></i>
+
+                <h3>
+                    Legal Research
+                </h3>
+
+                <p>
+                    Careful consideration of relevant statutes,
+                    procedure and case law.
+                </p>
+
+            </div>
+
+
+            <div class="why-card reveal">
+
+                <i class="fa-solid fa-comments"></i>
+
+                <h3>
+                    Clear Communication
+                </h3>
+
+                <p>
+                    Legal information explained in a practical
+                    and understandable manner.
+                </p>
+
+            </div>
+
+
+            <div class="why-card reveal">
+
+                <i class="fa-solid fa-lock"></i>
+
+                <h3>
+                    Confidentiality
+                </h3>
+
+                <p>
+                    Client information and case discussions are
+                    handled with appropriate professional care.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     FAQ
+========================================================= -->
+
+<section class="faq" id="faq">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <span class="eyebrow">
+                Frequently Asked Questions
+            </span>
+
+            <h2>
+                Criminal Law FAQ
+            </h2>
+
+            <p>
+                General information for understanding common questions.
+                Legal advice depends on the facts of each matter.
+            </p>
+
+        </div>
+
+
+        <div class="faq-container">
+
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+
+                    What should I do if I receive a criminal notice?
+
+                    <i class="fa-solid fa-chevron-down"></i>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    <p>
+                        Read the notice carefully, preserve all related
+                        documents and seek professional legal advice
+                        promptly. Avoid ignoring court or authority
+                        communications.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+
+                    Can an advocate help with a bail matter?
+
+                    <i class="fa-solid fa-chevron-down"></i>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    <p>
+                        An advocate can explain the applicable bail
+                        provisions and, where appropriate, prepare and
+                        present the relevant application before the
+                        competent court.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+
+                    What documents should I bring for consultation?
+
+                    <i class="fa-solid fa-chevron-down"></i>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    <p>
+                        Bring the FIR or complaint, notices, court orders,
+                        identity documents and any relevant evidence or
+                        correspondence available to you.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+
+                    How long does a criminal case take?
+
+                    <i class="fa-solid fa-chevron-down"></i>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    <p>
+                        There is no fixed duration. The timeline depends
+                        on the nature of the matter, investigation,
+                        evidence, court schedule and procedural stages.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+
+                    Can I discuss my case before booking?
+
+                    <i class="fa-solid fa-chevron-down"></i>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    <p>
+                        You can book a consultation to discuss your
+                        circumstances and understand the legal options
+                        available after the advocate reviews the relevant
+                        facts and documents.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+
+                    Is the information on this page legal advice?
+
+                    <i class="fa-solid fa-chevron-down"></i>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    <p>
+                        No. This page provides general legal information
+                        only. The appropriate legal advice or remedy
+                        depends on the specific facts and circumstances
+                        of each case.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     CTA
+========================================================= -->
+
+<section class="cta">
+
+    <div class="container">
+
+        <div class="cta-content reveal">
+
+            <span class="eyebrow">
+                Need Legal Assistance?
+            </span>
+
+            <h2>
+                Speak With Our
+                <span>Advocate</span>
+            </h2>
+
+            <p>
+                Discuss your matter, understand the legal position and
+                explore the appropriate next steps.
+            </p>
+
+            <a href="{{ url_for('auth.appointment') }}"
+               class="btn btn-gold">
+
+                <i class="fa-solid fa-calendar-check"></i>
+
+                Book An Appointment
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div class="footer-column">
+
+                <div class="footer-logo">
+                    Legal<span>Ease</span>
+                </div>
+
+                <p>
+                    Professional legal information and appointment
+                    assistance for clients seeking legal guidance.
+                </p>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>
+                    Practice Areas
+                </h3>
+
+                <a href="/criminal_law">
+                    Criminal Law
+                </a>
+
+                <a href="/civil-law">
+                    Civil Law
+                </a>
+
+                <a href="/family-law">
+                    Family Law
+                </a>
+
+                <a href="/property-law">
+                    Property Law
+                </a>
+
+                <a href="/corporate-law">
+                    Corporate Law
+                </a>
+
+                <a href="/consumer-law">
+                    Consumer Law
+                </a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>
+                    Quick Links
+                </h3>
+
+                <a href="/">
+                    Home
+                </a>
+
+                <a href="#about">
+                    About
+                </a>
+
+                <a href="#cases">
+                    Cases
+                </a>
+
+                <a href="#faq">
+                    FAQ
+                </a>
+
+                <a href="{{ url_for('auth.appointment') }}">
+                    Book Appointment
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            © 2026 LegalEase. All Rights Reserved.
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+    /* =====================================================
+       SCROLL REVEAL
+    ===================================================== */
+
+    const revealElements =
+        document.querySelectorAll(".reveal");
+
+
+    const revealObserver =
+        new IntersectionObserver(
+            (entries, observer) => {
+
+                entries.forEach(entry => {
+
+                    if(entry.isIntersecting){
+
+                        entry.target.classList.add("show");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            },
+            {
+                threshold:.12
+            }
+        );
+
+
+    revealElements.forEach(element => {
+
+        revealObserver.observe(element);
+
+    });
+
+
+    /* =====================================================
+       FAQ ACCORDION
+    ===================================================== */
+
+    const faqItems =
+        document.querySelectorAll(".faq-item");
+
+
+    faqItems.forEach(item => {
+
+        const question =
+            item.querySelector(".faq-question");
+
+        const answer =
+            item.querySelector(".faq-answer");
+
+
+        question.addEventListener("click", () => {
+
+            faqItems.forEach(otherItem => {
+
+                if(otherItem !== item){
+
+                    otherItem.classList.remove("active");
+
+                    const otherAnswer =
+                        otherItem.querySelector(".faq-answer");
+
+                    otherAnswer.style.maxHeight = null;
+
+                }
+
+            });
+
+
+            item.classList.toggle("active");
+
+
+            if(item.classList.contains("active")){
+
+                answer.style.maxHeight =
+                    answer.scrollHeight + "px";
+
+            }
+            else{
+
+                answer.style.maxHeight = null;
+
+            }
+
+        });
+
+    });
+
+
+    /* =====================================================
+       NAVBAR SCROLL EFFECT
+    ===================================================== */
+
+    const navbar =
+        document.querySelector(".navbar");
+
+
+    window.addEventListener("scroll", () => {
+
+        if(window.scrollY > 50){
+
+            navbar.style.background =
+                "rgba(5,5,5,.98)";
+
+        }
+        else{
+
+            navbar.style.background =
+                "rgba(9,9,9,.94)";
+
+        }
+
+    });
+
+</script>
+
+
+</body>
+</html>
+```

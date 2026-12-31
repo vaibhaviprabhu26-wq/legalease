@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Appointment | LegalEase</title>
+
+    <!-- ================= GOOGLE FONT ================= -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- ================= FONT AWESOME ================= -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- ================= APPOINTMENT CSS ================= -->
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/appointment.css') }}">
+
+</head>
+
+<body>
+
+    <!-- =====================================================
+                            NAVBAR
+    ====================================================== -->
+
+    <header>
+
+        <nav class="navbar">
+
+            <!-- LOGO -->
+            <div class="logo">
+
+                <i class="fa-solid fa-scale-balanced"></i>
+
+                <span>LegalEase</span>
+
+            </div>
+
+
+            <!-- NAV LINKS -->
+            <ul class="nav-links">
+
+                <!-- HOME -->
+                <li>
+                    <a href="{{ url_for('home') }}">
+                        Home
+                    </a>
+                </li>
+
+
+                <!-- APPOINTMENT -->
+                <li>
+                    <a href="{{ url_for('auth.appointment') }}">
+                        Appointment
+                    </a>
+                </li>
+
+
+                <!-- PRACTICE AREAS -->
+                <li class="dropdown">
+
+                    <a href="#">
+                        Practice Areas
+                        <i class="fa-solid fa-angle-down"></i>
+                    </a>
+
+                    <ul class="dropdown-menu">
+
+                        <li>
+                            <a href="#">
+                                Criminal Law
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#">
+                                Civil Law
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#">
+                                Family Law
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#">
+                                Property Law
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#">
+                                Corporate Law
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#">
+                                Consumer Law
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+
+                <!-- OTHER -->
+                <li class="dropdown">
+
+                    <a href="#">
+                        Other
+                        <i class="fa-solid fa-angle-down"></i>
+                    </a>
+
+                    <ul class="dropdown-menu">
+
+                        <!-- ABOUT -->
+                        <li>
+                            <a href="{{ url_for('about') }}">
+                                About Us
+                            </a>
+                        </li>
+
+
+                        <!-- FAQ -->
+                        <li>
+                            <a href="{{ url_for('faq') }}">
+                                FAQ
+                            </a>
+                        </li>
+
+
+                        <!-- CONTACT -->
+                        <li>
+                            <a href="{{ url_for('contact') }}">
+                                Contact Us
+                            </a>
+                        </li>
+
+
+                        <!-- PRIVACY -->
+                        <li>
+                            <a href="{{ url_for('privacy') }}">
+                                Privacy Policy
+                            </a>
+                        </li>
+
+
+                        <!-- TERMS -->
+                        <li>
+                            <a href="{{ url_for('terms') }}">
+                                Terms & Conditions
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+            </ul>
+
+
+            <!-- PROFILE -->
+            <div class="profile">
+
+               <a href="{{ url_for('auth.profile') }}">
+
+                    <i class="fa-solid fa-user"></i>
+
+                </a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =====================================================
+                            HERO
+    ====================================================== -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+                Book Appointment
+            </h1>
+
+            <p>
+                Quickly schedule your legal consultation with our advocate.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+                         APPOINTMENT FORM
+    ====================================================== -->
+
+    <section class="appointment-section">
+
+        <div class="appointment-card">
+
+            <h2>
+                Appointment Details
+            </h2>
+
+
+            <form id="appointmentForm"
+                action="{{ url_for('auth.book_appointment') }}"
+                method="POST">
+
+
+                <!-- ================= ROW 1 ================= -->
+
+                <div class="input-row">
+
+
+                    <!-- FULL NAME -->
+                    <div class="input-box">
+
+                        <label for="name">
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="full_name"
+                            placeholder="Enter Full Name"
+                            value="{{ user.get('full_name', '') }}"
+                            readonly
+                            required>
+
+                        <small></small>
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+                    <div class="input-box">
+
+                        <label for="email">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter Email"
+                            value="{{ user.get('email', '') }}"
+                            readonly
+                            required>
+
+                        <small></small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================= ROW 2 ================= -->
+
+                <div class="input-row">
+
+
+                    <!-- PHONE -->
+                    <div class="input-box">
+
+                        <label for="phone">
+                            Phone Number
+                        </label>
+
+                        <input
+                            type="text"
+                            id="phone"
+                            name="mobile"
+                            placeholder="Enter Phone Number"
+                            value="{{ user.get('mobile', '') }}"
+                            maxlength="10"
+                            readonly
+                            required>
+
+                        <small></small>
+
+                    </div>
+
+
+                    <!-- DATE -->
+                    <div class="input-box">
+
+                        <label for="date">
+                            Appointment Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="date"
+                            name="appointment_date"
+                            required>
+
+                        <small></small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================= ROW 3 ================= -->
+
+                <div class="input-row">
+
+
+                    <!-- TIME -->
+                    <div class="input-box">
+
+                        <label for="time">
+                            Appointment Time
+                        </label>
+
+                        <select
+                            id="time"
+                            name="appointment_time"
+                            required
+                            disabled>
+
+                            <option value="">
+                                Select Time
+                            </option>
+
+                        </select>
+
+                        <small></small>
+
+                    </div>
+
+
+                    <!-- CASE TYPE -->
+                    <div class="input-box">
+
+                        <label for="caseType">
+                            Case Type
+                        </label>
+
+                        <select
+                            id="caseType"
+                            name="case_type"
+                            required>
+
+                            <option value="">
+                                Select Case Type
+                            </option>
+
+                            <option value="Criminal Law">
+                                Criminal Law
+                            </option>
+
+                            <option value="Civil Law">
+                                Civil Law
+                            </option>
+
+                            <option value="Family Law">
+                                Family Law
+                            </option>
+
+                            <option value="Property Law">
+                                Property Law
+                            </option>
+
+                            <option value="Corporate Law">
+                                Corporate Law
+                            </option>
+
+                            <option value="Consumer Law">
+                                Consumer Law
+                            </option>
+
+                        </select>
+
+                        <small></small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================= ADDRESS ================= -->
+
+                <div class="input-box">
+
+                    <label for="address">
+                        Address
+                    </label>
+
+                    <textarea
+                        id="address"
+                        name="address"
+                        rows="3"
+                        placeholder="Enter Address"
+                        required>{{ user.get('address', '') }}{% if user.get('city') %}, {{ user.get('city') }}{% endif %}{% if user.get('state') %}, {{ user.get('state') }}{% endif %}</textarea>
+
+                    <small></small>
+
+                </div>
+
+
+                <!-- ================= DESCRIPTION ================= -->
+
+                <div class="input-box">
+
+                    <label for="description">
+                        Case Description
+                    </label>
+
+                    <textarea
+                        id="description"
+                        name="case_description"
+                        rows="6"
+                        placeholder="Describe your legal issue"
+                        required></textarea>
+
+                    <small></small>
+
+                </div>
+
+
+                <!-- ================= BOOK BUTTON ================= -->
+
+                <button
+                    type="submit"
+                    class="appointment-btn">
+
+                    <i class="fa-solid fa-calendar-check"></i>
+
+                    Book Appointment
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+                              FAQ
+    ====================================================== -->
+
+    <section class="faq-section">
+
+        <h2>
+            Frequently Asked Questions
+        </h2>
+
+
+        <!-- FAQ 1 -->
+
+        <div class="faq">
+
+            <div class="question">
+
+                <h3>
+                    How many days in advance can I book?
+                </h3>
+
+                <i class="fa-solid fa-plus"></i>
+
+            </div>
+
+            <div class="answer">
+
+                <p>
+                    Appointments can be booked from tomorrow up to
+                    the next 30 days.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- FAQ 2 -->
+
+        <div class="faq">
+
+            <div class="question">
+
+                <h3>
+                    Can I upload documents later?
+                </h3>
+
+                <i class="fa-solid fa-plus"></i>
+
+            </div>
+
+            <div class="answer">
+
+                <p>
+                    Yes. You can upload documents after the appointment
+                    is approved.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- FAQ 3 -->
+
+        <div class="faq">
+
+            <div class="question">
+
+                <h3>
+                    Can I cancel my appointment?
+                </h3>
+
+                <i class="fa-solid fa-plus"></i>
+
+            </div>
+
+            <div class="answer">
+
+                <p>
+                    Yes, before the advocate approves the appointment.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- FAQ 4 -->
+
+        <div class="faq">
+
+            <div class="question">
+
+                <h3>
+                    How will I know my appointment is approved?
+                </h3>
+
+                <i class="fa-solid fa-plus"></i>
+
+            </div>
+
+            <div class="answer">
+
+                <p>
+                    You will receive a notification on your profile dashboard.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+                            FOOTER
+    ====================================================== -->
+
+    <footer>
+
+        <div class="footer-container">
+
+
+            <!-- ABOUT -->
+
+            <div class="footer-about">
+
+                <h2>
+                    LegalEase
+                </h2>
+
+                <p>
+                    Professional Advocate Appointment &
+                    Case Management System.
+                </p>
+
+            </div>
+
+
+            <!-- QUICK LINKS -->
+
+            <div class="footer-links">
+
+                <h3>
+                    Quick Links
+                </h3>
+
+                <ul>
+
+                    <li>
+                        <a href="{{ url_for('home') }}">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('auth.appointment') }}">
+                            Appointment
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#">
+                            Practice Area
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('about') }}">
+                            About
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('contact') }}">
+                            Contact
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- CONTACT -->
+
+            <div class="footer-contact">
+
+                <h3>
+                    Contact
+                </h3>
+
+                <p>
+
+                    <i class="fa-solid fa-phone"></i>
+
+                    +91 9876543210
+
+                </p>
+
+
+                <p>
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    support@legalease.com
+
+                </p>
+
+
+                <p>
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    Vengurla, Maharashtra
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER BOTTOM -->
+
+        <div class="footer-bottom">
+
+            © 2026 LegalEase. All Rights Reserved.
+
+        </div>
+
+    </footer>
+
+
+    <!-- =====================================================
+                         APPOINTMENT JS
+    ====================================================== -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const dateInput =
+        document.getElementById("date");
+
+    const timeSelect =
+        document.getElementById("time");
+
+    const form =
+        document.getElementById("appointmentForm");
+
+    if (!dateInput || !timeSelect) {
+        console.error(
+            "Appointment date/time fields not found."
+        );
+        return;
+    }
+
+
+    /* =====================================================
+       ELEMENT MESSAGES
+    ===================================================== */
+
+    const dateMessage =
+        dateInput
+            .parentElement
+            .querySelector("small");
+
+    const timeMessage =
+        timeSelect
+            .parentElement
+            .querySelector("small");
+
+
+    /* =====================================================
+       SETTINGS FROM FLASK
+    ===================================================== */
+
+    const advanceBookingDays =
+        Number(
+            "{{ advance_booking|default(30)|int }}"
+        ) || 30;
+
+
+    /* =====================================================
+       DATE HELPERS
+    ===================================================== */
+
+    function formatDateLocal(date) {
+
+        return (
+            date.getFullYear()
+            + "-"
+            + String(
+                date.getMonth() + 1
+            ).padStart(2, "0")
+            + "-"
+            + String(
+                date.getDate()
+            ).padStart(2, "0")
+        );
+
+    }
+
+
+    function getToday() {
+
+        const date =
+            new Date();
+
+        date.setHours(
+            0,
+            0,
+            0,
+            0
+        );
+
+        return date;
+
+    }
+
+
+    function getTomorrowString() {
+
+        const tomorrow =
+            getToday();
+
+        tomorrow.setDate(
+            tomorrow.getDate() + 1
+        );
+
+        return formatDateLocal(
+            tomorrow
+        );
+
+    }
+
+
+    function getLastBookableDateString() {
+
+        const lastDate =
+            getToday();
+
+        lastDate.setDate(
+            lastDate.getDate()
+            + advanceBookingDays
+        );
+
+        return formatDateLocal(
+            lastDate
+        );
+
+    }
+
+
+    /* =====================================================
+       TIME FORMAT
+    ===================================================== */
+
+    function formatTime(value) {
+
+        const text =
+            String(value || "").trim();
+
+        const parts =
+            text.split(":");
+
+        if (parts.length < 2) {
+            return text;
+        }
+
+        let hour =
+            parseInt(
+                parts[0],
+                10
+            );
+
+        const minute =
+            parts[1] || "00";
+
+        if (
+            Number.isNaN(hour)
+        ) {
+            return text;
+        }
+
+        const period =
+            hour >= 12
+                ? "PM"
+                : "AM";
+
+        hour =
+            hour % 12 || 12;
+
+        return (
+            hour
+            + ":"
+            + minute
+            + " "
+            + period
+        );
+
+    }
+
+
+    /* =====================================================
+       MESSAGES
+    ===================================================== */
+
+    function setMessage(
+        element,
+        text,
+        error
+    ) {
+
+        if (!element) {
+            return;
+        }
+
+        element.textContent =
+            text || "";
+
+        element.style.color =
+            error
+                ? "#e53935"
+                : "";
+
+    }
+
+
+    /* =====================================================
+       RESET TIME
+    ===================================================== */
+
+    function resetTime(
+        text = "Select Time"
+    ) {
+
+        timeSelect.innerHTML =
+            "";
+
+        const option =
+            document.createElement(
+                "option"
+            );
+
+        option.value =
+            "";
+
+        option.textContent =
+            text;
+
+        timeSelect.appendChild(
+            option
+        );
+
+        timeSelect.disabled =
+            true;
+
+    }
+
+
+    /* =====================================================
+       RESET DATE + TIME
+    ===================================================== */
+
+    function resetDateAndTime(
+        message
+    ) {
+
+        dateInput.value =
+            "";
+
+        resetTime(
+            "Select Time"
+        );
+
+        setMessage(
+            dateMessage,
+            message,
+            true
+        );
+
+        setMessage(
+            timeMessage,
+            "",
+            false
+        );
+
+    }
+
+
+    /* =====================================================
+       LOAD AVAILABILITY
+    ===================================================== */
+
+    async function loadAvailability(
+        selectedDate
+    ) {
+
+        resetTime(
+            "Loading available times..."
+        );
+
+        setMessage(
+            dateMessage,
+            "",
+            false
+        );
+
+        setMessage(
+            timeMessage,
+            "",
+            false
+        );
+
+
+        if (!selectedDate) {
+
+            resetTime(
+                "Select Time"
+            );
+
+            return;
+
+        }
+
+
+        /* -------------------------------------------------
+           CLIENT DATE RANGE CHECK
+        ------------------------------------------------- */
+
+        const tomorrow =
+            getTomorrowString();
+
+        const lastDate =
+            getLastBookableDateString();
+
+
+        if (
+            selectedDate < tomorrow
+        ) {
+
+            resetDateAndTime(
+                "Appointments can be booked from tomorrow."
+            );
+
+            return;
+
+        }
+
+
+        if (
+            selectedDate > lastDate
+        ) {
+
+            resetDateAndTime(
+                "This date is outside the booking period."
+            );
+
+            return;
+
+        }
+
+
+        /* -------------------------------------------------
+           API
+        ------------------------------------------------- */
+
+        const apiUrl =
+            "{{ url_for('auth.client_availability_api') }}"
+            + "?date="
+            + encodeURIComponent(
+                selectedDate
+            );
+
+
+        try {
+
+            const response =
+                await fetch(
+                    apiUrl,
+                    {
+                        method: "GET",
+
+                        headers: {
+                            "Accept":
+                                "application/json"
+                        },
+
+                        credentials:
+                            "same-origin",
+
+                        cache:
+                            "no-store"
+                    }
+                );
+
+
+            let data = {};
+
+            try {
+
+                data =
+                    await response.json();
+
+            } catch (jsonError) {
+
+                data = {
+                    success: false,
+                    message:
+                        "Server returned an invalid response."
+                };
+
+            }
+
+
+            /* -------------------------------------------------
+               API ERROR
+            ------------------------------------------------- */
+
+            if (
+                !response.ok
+                ||
+                !data.success
+            ) {
+
+                resetDateAndTime(
+                    data.message
+                    ||
+                    "Unable to load availability."
+                );
+
+                return;
+
+            }
+
+
+            /* -------------------------------------------------
+               CLOSED DAY / BLOCKED DATE
+            ------------------------------------------------- */
+
+            if (
+                !data.available
+            ) {
+
+                resetDateAndTime(
+                    data.message
+                    ||
+                    "Appointments are not available on this date."
+                );
+
+                return;
+
+            }
+
+
+            /* -------------------------------------------------
+               SLOTS
+            ------------------------------------------------- */
+
+            const slots =
+                Array.isArray(
+                    data.slots
+                )
+                    ? data.slots
+                    : [];
+
+
+            if (
+                !slots.length
+            ) {
+
+                resetDateAndTime(
+                    data.message
+                    ||
+                    "No appointment slots are available."
+                );
+
+                return;
+
+            }
+
+
+            /* -------------------------------------------------
+               BUILD TIME DROPDOWN
+            ------------------------------------------------- */
+
+            timeSelect.innerHTML =
+                "";
+
+
+            const firstOption =
+                document.createElement(
+                    "option"
+                );
+
+            firstOption.value =
+                "";
+
+            firstOption.textContent =
+                "Select Time";
+
+            timeSelect.appendChild(
+                firstOption
+            );
+
+
+            slots.forEach(
+                function (slot) {
+
+                    const option =
+                        document.createElement(
+                            "option"
+                        );
+
+                    option.value =
+                        slot;
+
+                    option.textContent =
+                        formatTime(
+                            slot
+                        );
+
+                    timeSelect.appendChild(
+                        option
+                    );
+
+                }
+            );
+
+
+            timeSelect.disabled =
+                false;
+
+
+            setMessage(
+                dateMessage,
+                slots.length
+                + " appointment slot(s) available.",
+                false
+            );
+
+        }
+
+        catch (error) {
+
+            console.error(
+                "Availability API Error:",
+                error
+            );
+
+            resetDateAndTime(
+                "Unable to connect to availability. Please try again."
+            );
+
+        }
+
+    }
+
+
+    /* =====================================================
+       DATE RANGE
+    ===================================================== */
+
+    dateInput.min =
+        getTomorrowString();
+
+    dateInput.max =
+        getLastBookableDateString();
+
+
+    resetTime(
+        "Select Time"
+    );
+
+
+    /* =====================================================
+       DATE CHANGE
+    ===================================================== */
+
+    dateInput.addEventListener(
+        "change",
+        function () {
+
+            loadAvailability(
+                this.value
+            );
+
+        }
+    );
+
+
+    /* =====================================================
+       TIME CHANGE
+    ===================================================== */
+
+    timeSelect.addEventListener(
+        "change",
+        function () {
+
+            if (
+                this.value
+            ) {
+
+                setMessage(
+                    timeMessage,
+                    "Selected: "
+                    +
+                    formatTime(
+                        this.value
+                    ),
+                    false
+                );
+
+            } else {
+
+                setMessage(
+                    timeMessage,
+                    "",
+                    false
+                );
+
+            }
+
+        }
+    );
+
+
+    /* =====================================================
+       FINAL SUBMIT VALIDATION
+    ===================================================== */
+
+    if (form) {
+
+        form.addEventListener(
+            "submit",
+            function (event) {
+
+                /* -----------------------------------------
+                   DATE
+                ----------------------------------------- */
+
+                if (
+                    !dateInput.value
+                ) {
+
+                    event.preventDefault();
+
+                    setMessage(
+                        dateMessage,
+                        "Please select an available date.",
+                        true
+                    );
+
+                    resetTime(
+                        "Select Time"
+                    );
+
+                    return;
+
+                }
+
+
+                /* -----------------------------------------
+                   TIME
+                ----------------------------------------- */
+
+                if (
+                    !timeSelect.value
+                    ||
+                    timeSelect.disabled
+                ) {
+
+                    event.preventDefault();
+
+                    setMessage(
+                        timeMessage,
+                        "Please select an available time.",
+                        true
+                    );
+
+                    return;
+
+                }
+
+            }
+        );
+
+    }
+
+});
+</script>
+
+</body>
+
+</html>

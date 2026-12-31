@@ -1,0 +1,6237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cases | LegalEase Admin</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet"
+>
+
+<link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+>
+
+<style>
+
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+
+    --black:#111111;
+    --gold:#d4af37;
+    --gold-dark:#ad8b20;
+    --gold-light:#faf4df;
+
+    --white:#ffffff;
+    --background:#f5f5f5;
+
+    --border:#e7e7e7;
+    --text:#181818;
+    --muted:#888888;
+
+    --green:#2d9460;
+    --green-light:#e5f5eb;
+
+    --orange:#bf861d;
+    --orange-light:#fbf0d8;
+
+    --red:#d14a4a;
+    --red-light:#fae5e5;
+
+    --blue:#4d79a8;
+    --blue-light:#e8f0fa;
+
+    --gray-light:#eeeeee;
+
+    --sidebar-width:285px;
+
+    --shadow:0 8px 30px rgba(0,0,0,.055);
+}
+
+body{
+    font-family:"DM Sans",sans-serif;
+    background:var(--background);
+    color:var(--text);
+    min-height:100vh;
+}
+
+button,
+input,
+select,
+textarea{
+    font-family:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.sidebar{
+
+    position:fixed;
+    top:0;
+    left:0;
+
+    width:var(--sidebar-width);
+    height:100vh;
+
+    background:var(--black);
+    color:white;
+
+    display:flex;
+    flex-direction:column;
+
+    z-index:1000;
+
+    padding:28px 16px 20px;
+
+    overflow-y:auto;
+}
+
+.sidebar::-webkit-scrollbar{
+    width:0;
+}
+
+.logo{
+
+    display:flex;
+    align-items:center;
+
+    gap:13px;
+
+    padding:0 13px 35px;
+}
+
+.logo-icon{
+
+    width:46px;
+    height:46px;
+
+    border:1px solid var(--gold);
+
+    border-radius:12px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    color:var(--gold);
+
+    font-size:22px;
+}
+
+.logo-text{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:24px;
+
+    font-weight:700;
+}
+
+.logo-text span{
+    color:var(--gold);
+}
+
+.sidebar-section{
+    margin-bottom:28px;
+}
+
+.sidebar-title{
+
+    color:#777;
+
+    font-size:10px;
+
+    font-weight:700;
+
+    letter-spacing:1.7px;
+
+    padding:0 14px 10px;
+
+    text-transform:uppercase;
+}
+
+.nav-list{
+    list-style:none;
+}
+
+.nav-item{
+    margin-bottom:5px;
+}
+
+.nav-link{
+
+    position:relative;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    min-height:48px;
+
+    padding:0 15px;
+
+    border-radius:11px;
+
+    color:#ddd;
+
+    font-size:15px;
+
+    font-weight:500;
+
+    transition:.25s;
+}
+
+.nav-link i{
+
+    width:22px;
+
+    text-align:center;
+
+    font-size:16px;
+
+    color:#d7d7d7;
+
+    transition:.25s;
+}
+
+.nav-link:hover{
+
+    background:rgba(255,255,255,.07);
+
+    color:white;
+}
+
+.nav-link:hover i{
+    color:var(--gold);
+}
+
+.nav-link.active{
+
+    background:var(--gold);
+
+    color:#111;
+
+    font-weight:700;
+
+    box-shadow:0 8px 20px rgba(212,175,55,.20);
+}
+
+.nav-link.active i{
+    color:#111;
+}
+
+.nav-badge{
+
+    margin-left:auto;
+
+    min-width:23px;
+
+    height:23px;
+
+    padding:0 7px;
+
+    border-radius:20px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:var(--gold);
+
+    color:#111;
+
+    font-size:11px;
+
+    font-weight:700;
+}
+
+.nav-link.active .nav-badge{
+
+    background:#111;
+
+    color:var(--gold);
+}
+
+.sidebar-bottom{
+
+    margin-top:auto;
+
+    padding-top:20px;
+
+    border-top:1px solid #303030;
+}
+
+.logout-link:hover{
+
+    background:rgba(217,76,76,.10);
+
+    color:#ff8585;
+}
+
+.logout-link:hover i{
+    color:#ff8585;
+}
+
+
+/* =========================================================
+   OVERLAY
+========================================================= */
+
+.sidebar-overlay{
+
+    display:none;
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.45);
+
+    z-index:900;
+}
+
+.sidebar-overlay.active{
+    display:block;
+}
+
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+.main-area{
+
+    margin-left:var(--sidebar-width);
+
+    min-height:100vh;
+}
+
+
+/* =========================================================
+   TOPBAR
+========================================================= */
+
+.topbar{
+
+    height:90px;
+
+    background:white;
+
+    border-bottom:1px solid var(--border);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    padding:0 38px;
+
+    position:sticky;
+
+    top:0;
+
+    z-index:500;
+}
+
+.topbar-left{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+}
+
+.breadcrumb{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    font-size:14px;
+}
+
+.muted{
+    color:#929292;
+}
+
+.arrow{
+    color:#b7b7b7;
+}
+
+.current{
+    font-weight:700;
+}
+
+.topbar-right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:22px;
+}
+
+
+/* =========================================================
+   NOTIFICATION
+========================================================= */
+
+.notification-btn{
+
+    position:relative;
+
+    width:44px;
+    height:44px;
+
+    border:1px solid var(--border);
+
+    background:white;
+
+    border-radius:13px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    font-size:17px;
+
+    color:#222;
+
+    transition:.2s;
+}
+
+.notification-btn:hover{
+
+    color:var(--gold);
+
+    border-color:var(--gold);
+}
+
+.notification-dot{
+
+    position:absolute;
+
+    top:8px;
+    right:8px;
+
+    width:7px;
+    height:7px;
+
+    background:var(--gold);
+
+    border-radius:50%;
+
+    border:2px solid white;
+}
+
+.notification-count{
+
+    position:absolute;
+
+    top:-7px;
+    right:-7px;
+
+    min-width:21px;
+    height:21px;
+
+    padding:0 5px;
+
+    background:var(--gold);
+
+    color:#111;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    font-size:10px;
+
+    font-weight:700;
+
+    border:2px solid white;
+}
+
+
+/* =========================================================
+   ADMIN PROFILE
+========================================================= */
+
+.admin-profile{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+}
+
+.admin-avatar{
+
+    width:44px;
+    height:44px;
+
+    background:var(--black);
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    color:var(--gold);
+}
+
+.admin-info{
+
+    display:flex;
+
+    flex-direction:column;
+}
+
+.admin-name{
+
+    font-size:14px;
+
+    font-weight:700;
+}
+
+.admin-role{
+
+    font-size:12px;
+
+    color:var(--muted);
+
+    margin-top:2px;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+.mobile-menu-btn{
+
+    display:none;
+
+    width:42px;
+    height:42px;
+
+    border:1px solid var(--border);
+
+    background:white;
+
+    border-radius:10px;
+
+    align-items:center;
+
+    justify-content:center;
+
+    color:#222;
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.content{
+    padding:38px;
+}
+
+.page-heading{
+
+    display:flex;
+
+    align-items:flex-end;
+
+    justify-content:space-between;
+
+    margin-bottom:28px;
+}
+
+.heading-label{
+
+    color:var(--gold);
+
+    font-size:11px;
+
+    font-weight:700;
+
+    letter-spacing:1.7px;
+
+    text-transform:uppercase;
+
+    margin-bottom:6px;
+}
+
+.page-title{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:38px;
+
+    line-height:1.15;
+}
+
+.page-subtitle{
+
+    color:var(--muted);
+
+    font-size:14px;
+
+    margin-top:8px;
+}
+
+.primary-btn{
+
+    height:45px;
+
+    padding:0 19px;
+
+    border:none;
+
+    border-radius:11px;
+
+    background:var(--black);
+
+    color:white;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:9px;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    transition:.2s;
+}
+
+.primary-btn:hover{
+
+    background:var(--gold);
+
+    color:#111;
+}
+
+
+/* =========================================================
+   STATS
+========================================================= */
+
+.stats-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(5,1fr);
+
+    gap:16px;
+
+    margin-bottom:22px;
+}
+
+.stat-card{
+
+    background:white;
+
+    border:1px solid var(--border);
+
+    border-radius:15px;
+
+    padding:19px;
+
+    box-shadow:var(--shadow);
+
+    position:relative;
+
+    overflow:hidden;
+
+    transition:.2s;
+}
+
+.stat-card:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 12px 35px rgba(0,0,0,.08);
+}
+
+.stat-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    top:0;
+
+    width:4px;
+    height:100%;
+
+    background:var(--gold);
+}
+
+.stat-top{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+}
+
+.stat-title{
+
+    color:var(--muted);
+
+    font-size:12px;
+}
+
+.stat-icon{
+
+    width:38px;
+    height:38px;
+
+    border-radius:10px;
+
+    background:var(--gold-light);
+
+    color:var(--gold);
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+}
+
+.stat-number{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:29px;
+
+    font-weight:700;
+
+    margin-top:13px;
+}
+
+
+/* =========================================================
+   TABS
+========================================================= */
+
+.status-tabs{
+
+    display:flex;
+
+    gap:8px;
+
+    flex-wrap:wrap;
+
+    margin-bottom:18px;
+}
+
+.status-tab{
+
+    height:39px;
+
+    padding:0 15px;
+
+    border:1px solid var(--border);
+
+    border-radius:9px;
+
+    background:white;
+
+    color:#666;
+
+    font-size:12px;
+
+    font-weight:600;
+
+    transition:.2s;
+}
+
+.status-tab:hover{
+
+    border-color:var(--gold);
+
+    color:var(--gold);
+}
+
+.status-tab.active{
+
+    background:var(--black);
+
+    color:white;
+
+    border-color:var(--black);
+}
+
+.status-tab span{
+
+    color:#999;
+
+    margin-left:5px;
+}
+
+.status-tab.active span{
+
+    color:var(--gold);
+}
+
+
+/* =========================================================
+   FILTER
+========================================================= */
+
+.filter-card{
+
+    background:white;
+
+    border:1px solid var(--border);
+
+    border-radius:17px;
+
+    box-shadow:var(--shadow);
+
+    margin-bottom:22px;
+
+    overflow:hidden;
+}
+
+.filter-header{
+
+    padding:20px 24px;
+
+    border-bottom:1px solid #eee;
+}
+
+.filter-title{
+
+    font-size:17px;
+
+    font-weight:700;
+}
+
+.filter-subtitle{
+
+    color:var(--muted);
+
+    font-size:12px;
+
+    margin-top:3px;
+}
+
+.filter-body{
+
+    padding:22px 24px;
+}
+
+.filter-grid{
+
+    display:grid;
+
+    grid-template-columns:1.7fr 1fr 1fr 1fr 1fr auto;
+
+    gap:11px;
+
+    align-items:center;
+}
+
+.search-box{
+
+    position:relative;
+}
+
+.search-box i{
+
+    position:absolute;
+
+    left:14px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    color:#999;
+}
+
+.search-box input{
+
+    width:100%;
+
+    height:43px;
+
+    padding:0 14px 0 40px;
+
+    border:1px solid var(--border);
+
+    border-radius:10px;
+
+    background:#fafafa;
+
+    outline:none;
+
+    font-size:13px;
+}
+
+.search-box input:focus{
+
+    border-color:var(--gold);
+
+    background:white;
+}
+
+.filter-select{
+
+    height:43px;
+
+    border:1px solid var(--border);
+
+    border-radius:10px;
+
+    padding:0 12px;
+
+    background:#fafafa;
+
+    color:#555;
+
+    outline:none;
+
+    font-size:12px;
+}
+
+.filter-select:focus{
+
+    border-color:var(--gold);
+
+    background:white;
+}
+
+.reset-btn{
+
+    height:43px;
+
+    padding:0 14px;
+
+    border:1px solid var(--border);
+
+    border-radius:10px;
+
+    background:white;
+
+    color:#555;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    font-size:12px;
+
+    font-weight:600;
+}
+
+.reset-btn:hover{
+
+    border-color:var(--gold);
+
+    color:var(--gold);
+}
+
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.table-card{
+
+    background:white;
+
+    border:1px solid var(--border);
+
+    border-radius:17px;
+
+    box-shadow:var(--shadow);
+
+    overflow:hidden;
+}
+
+.table-header{
+
+    padding:21px 24px;
+
+    border-bottom:1px solid #eee;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+}
+
+.table-title{
+
+    font-size:18px;
+
+    font-weight:700;
+}
+
+.table-subtitle{
+
+    color:var(--muted);
+
+    font-size:12px;
+
+    margin-top:4px;
+}
+
+.table-count{
+
+    color:#777;
+
+    font-size:12px;
+}
+
+.table-wrapper{
+
+    overflow-x:auto;
+}
+
+.cases-table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    min-width:1200px;
+}
+
+.cases-table th{
+
+    background:var(--black);
+
+    color:white;
+
+    text-align:left;
+
+    padding:15px 17px;
+
+    font-size:11px;
+
+    font-weight:700;
+}
+
+.cases-table td{
+
+    padding:17px;
+
+    border-bottom:1px solid #eee;
+
+    font-size:13px;
+
+    color:#555;
+}
+
+.cases-table tbody tr:hover{
+
+    background:#fafafa;
+}
+
+
+/* =========================================================
+   CLIENT
+========================================================= */
+
+.client-cell{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:11px;
+}
+
+.client-avatar{
+
+    width:38px;
+    height:38px;
+
+    border-radius:10px;
+
+    background:var(--gold-light);
+
+    color:var(--gold-dark);
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    font-size:12px;
+
+    font-weight:700;
+}
+
+.client-name{
+
+    color:#222;
+
+    font-weight:700;
+}
+
+.client-contact{
+
+    color:#999;
+
+    font-size:11px;
+
+    margin-top:2px;
+}
+
+.case-id{
+
+    color:#222;
+
+    font-weight:700;
+}
+
+.case-title{
+
+    color:#333;
+
+    font-weight:600;
+}
+
+.case-type{
+
+    color:#999;
+
+    font-size:11px;
+
+    margin-top:3px;
+}
+
+.date-main{
+
+    color:#333;
+
+    font-weight:600;
+}
+
+.date-sub{
+
+    color:#999;
+
+    font-size:11px;
+
+    margin-top:3px;
+}
+
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+.status{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:6px;
+
+    padding:6px 10px;
+
+    border-radius:20px;
+
+    font-size:10px;
+
+    font-weight:700;
+}
+
+.status-dot{
+
+    width:6px;
+    height:6px;
+
+    border-radius:50%;
+}
+
+.status.active{
+
+    background:var(--green-light);
+
+    color:#28794f;
+}
+
+.status.active .status-dot{
+
+    background:var(--green);
+}
+
+.status.pending{
+
+    background:var(--orange-light);
+
+    color:#957016;
+}
+
+.status.pending .status-dot{
+
+    background:var(--orange);
+}
+
+.status.hearing{
+
+    background:var(--blue-light);
+
+    color:#466f9e;
+}
+
+.status.hearing .status-dot{
+
+    background:var(--blue);
+}
+
+.status.closed{
+
+    background:var(--gray-light);
+
+    color:#666;
+}
+
+.status.closed .status-dot{
+
+    background:#777;
+}
+
+.status.won{
+
+    background:var(--green-light);
+
+    color:#28794f;
+}
+
+.status.won .status-dot{
+
+    background:var(--green);
+}
+
+.status.lost{
+
+    background:var(--red-light);
+
+    color:#a63838;
+}
+
+.status.lost .status-dot{
+
+    background:var(--red);
+}
+
+
+/* =========================================================
+   ACTIONS
+========================================================= */
+
+.actions{
+
+    display:flex;
+
+    gap:6px;
+}
+
+.action-btn{
+
+    width:34px;
+    height:34px;
+
+    border:1px solid var(--border);
+
+    border-radius:9px;
+
+    background:white;
+
+    color:#666;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    transition:.2s;
+}
+
+.action-btn:hover{
+
+    border-color:var(--gold);
+
+    color:var(--gold);
+}
+
+.action-btn.delete:hover{
+
+    border-color:var(--red);
+
+    color:var(--red);
+
+    background:var(--red-light);
+}
+
+
+/* =========================================================
+   EMPTY
+========================================================= */
+
+.empty-state{
+
+    padding:70px 20px;
+
+    text-align:center;
+}
+
+.empty-icon{
+
+    width:65px;
+    height:65px;
+
+    margin:0 auto 16px;
+
+    border-radius:50%;
+
+    background:var(--gold-light);
+
+    color:var(--gold);
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    font-size:23px;
+}
+
+.empty-state h3{
+
+    font-size:16px;
+
+    margin-bottom:6px;
+}
+
+.empty-state p{
+
+    color:#999;
+
+    font-size:12px;
+}
+
+
+/* =========================================================
+   PAGINATION
+========================================================= */
+
+.pagination-area{
+
+    padding:18px 24px;
+
+    border-top:1px solid #eee;
+}
+
+.pagination-info{
+
+    color:#888;
+
+    font-size:12px;
+}
+
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.modal-overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.58);
+
+    display:none;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:20px;
+
+    z-index:2000;
+}
+
+.modal-overlay.active{
+
+    display:flex;
+}
+
+.modal{
+
+    width:min(850px,100%);
+
+    max-height:92vh;
+
+    overflow-y:auto;
+
+    background:white;
+
+    border-radius:18px;
+
+    box-shadow:0 25px 80px rgba(0,0,0,.22);
+}
+
+.modal-header{
+
+    padding:21px 24px;
+
+    border-bottom:1px solid var(--border);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+}
+
+.modal-title{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:24px;
+
+    font-weight:700;
+}
+
+.modal-close{
+
+    width:37px;
+    height:37px;
+
+    border:1px solid var(--border);
+
+    border-radius:9px;
+
+    background:white;
+
+    color:#666;
+}
+
+.modal-close:hover{
+
+    border-color:var(--red);
+
+    color:var(--red);
+}
+
+.modal-body{
+
+    padding:24px;
+}
+
+.modal-footer{
+
+    padding:18px 24px;
+
+    border-top:1px solid var(--border);
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    gap:9px;
+}
+
+.modal-btn{
+
+    height:40px;
+
+    padding:0 16px;
+
+    border-radius:9px;
+
+    border:1px solid var(--border);
+
+    background:white;
+
+    font-size:12px;
+
+    font-weight:700;
+}
+
+.modal-btn.primary{
+
+    background:var(--black);
+
+    color:white;
+
+    border-color:var(--black);
+}
+
+.modal-btn.primary:hover{
+
+    background:var(--gold);
+
+    color:#111;
+
+    border-color:var(--gold);
+}
+
+
+/* =========================================================
+   DETAILS
+========================================================= */
+
+.detail-section{
+
+    margin-bottom:26px;
+}
+
+.detail-section:last-child{
+
+    margin-bottom:0;
+}
+
+.detail-section-title{
+
+    color:var(--gold-dark);
+
+    font-size:12px;
+
+    font-weight:700;
+
+    text-transform:uppercase;
+
+    letter-spacing:1px;
+
+    padding-bottom:9px;
+
+    border-bottom:1px solid #eee;
+
+    margin-bottom:14px;
+}
+
+.detail-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:13px;
+}
+
+.detail-item{
+
+    padding:13px;
+
+    border:1px solid #eee;
+
+    border-radius:10px;
+
+    background:#fafafa;
+}
+
+.detail-label{
+
+    color:#999;
+
+    font-size:10px;
+
+    text-transform:uppercase;
+
+    margin-bottom:5px;
+}
+
+.detail-value{
+
+    color:#222;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    word-break:break-word;
+}
+
+.description-box{
+
+    padding:15px;
+
+    border:1px solid #eee;
+
+    border-radius:10px;
+
+    background:#fafafa;
+
+    color:#555;
+
+    font-size:13px;
+
+    line-height:1.7;
+
+    white-space:pre-wrap;
+}
+
+
+/* =========================================================
+   FORM
+========================================================= */
+
+.form-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:16px;
+}
+
+.form-group{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:6px;
+}
+
+.form-group.full{
+
+    grid-column:1/-1;
+}
+
+.form-label{
+
+    font-size:11px;
+
+    font-weight:700;
+
+    color:#555;
+}
+
+.form-control{
+
+    width:100%;
+
+    height:43px;
+
+    padding:0 12px;
+
+    border:1px solid var(--border);
+
+    border-radius:9px;
+
+    background:#fafafa;
+
+    outline:none;
+
+    font-size:12px;
+
+    transition:.2s;
+}
+
+.form-control:focus{
+
+    border-color:var(--gold);
+
+    background:white;
+
+    box-shadow:0 0 0 3px rgba(212,175,55,.08);
+}
+
+textarea.form-control{
+
+    height:105px;
+
+    padding:12px;
+
+    resize:vertical;
+}
+
+.form-control.invalid{
+
+    border-color:var(--red) !important;
+
+    background:#fff7f7 !important;
+
+    box-shadow:none !important;
+}
+
+.form-control.valid{
+
+    border-color:var(--green) !important;
+
+    background:#f8fffb !important;
+}
+
+.field-error{
+
+    min-height:15px;
+
+    color:var(--red);
+
+    font-size:10px;
+
+    line-height:1.4;
+}
+
+
+/* =========================================================
+   FORM NOTICE
+========================================================= */
+
+.form-notice{
+
+    display:none;
+
+    margin-bottom:18px;
+
+    padding:11px 13px;
+
+    border-radius:9px;
+
+    font-size:12px;
+
+    font-weight:600;
+}
+
+.form-notice.show{
+
+    display:block;
+}
+
+.form-notice.error{
+
+    background:var(--red-light);
+
+    color:#9e3737;
+
+    border:1px solid #efcccc;
+}
+
+.form-notice.success{
+
+    background:var(--green-light);
+
+    color:#28794f;
+
+    border:1px solid #c9e9d5;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:1300px){
+
+    .stats-grid{
+
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .filter-grid{
+
+        grid-template-columns:1fr 1fr 1fr;
+    }
+
+    .search-box{
+
+        grid-column:1/-1;
+    }
+}
+
+@media(max-width:950px){
+
+    .sidebar{
+
+        transform:translateX(-100%);
+
+        transition:.3s ease;
+    }
+
+    .sidebar.open{
+
+        transform:translateX(0);
+    }
+
+    .main-area{
+
+        margin-left:0;
+    }
+
+    .mobile-menu-btn{
+
+        display:flex;
+    }
+
+    .topbar{
+
+        padding:0 20px;
+    }
+
+    .stats-grid{
+
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:700px){
+
+    .content{
+
+        padding:22px 16px;
+    }
+
+    .topbar{
+
+        height:72px;
+    }
+
+    .admin-info{
+
+        display:none;
+    }
+
+    .page-heading{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:15px;
+    }
+
+    .page-title{
+
+        font-size:31px;
+    }
+
+    .stats-grid{
+
+        grid-template-columns:1fr;
+    }
+
+    .filter-grid{
+
+        grid-template-columns:1fr;
+    }
+
+    .status-tabs{
+
+        overflow-x:auto;
+
+        flex-wrap:nowrap;
+
+        padding-bottom:5px;
+    }
+
+    .status-tab{
+
+        flex-shrink:0;
+    }
+
+    .detail-grid,
+    .form-grid{
+
+        grid-template-columns:1fr;
+    }
+
+    .form-group.full{
+
+        grid-column:auto;
+    }
+
+    .notification-count{
+
+        top:-5px;
+
+        right:-5px;
+
+        min-width:19px;
+
+        height:19px;
+
+        font-size:9px;
+    }
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     SIDEBAR
+========================================================= -->
+
+<aside
+    class="sidebar"
+    id="sidebar"
+>
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            <i class="fa-solid fa-scale-balanced"></i>
+        </div>
+
+        <div class="logo-text">
+            Legal<span>Ease</span>
+        </div>
+
+    </div>
+
+
+    <!-- MAIN MENU -->
+
+    <div class="sidebar-section">
+
+        <div class="sidebar-title">
+            Main Menu
+        </div>
+
+        <ul class="nav-list">
+
+
+            <!-- DASHBOARD -->
+
+            <li class="nav-item">
+
+                <a
+                    href="{{ url_for('admin.dashboard') }}"
+                    class="nav-link"
+                >
+
+                    <i class="fa-solid fa-chart-pie"></i>
+
+                    <span>Dashboard</span>
+
+                </a>
+
+            </li>
+
+
+            <!-- APPOINTMENTS -->
+
+            <li class="nav-item">
+
+                <a
+                    href="{{ url_for('admin.admin_appointments') }}"
+                    class="nav-link"
+                >
+
+                    <i class="fa-regular fa-calendar-check"></i>
+
+                    <span>Appointments</span>
+
+                    {% if pending_appointments is defined and pending_appointments > 0 %}
+
+                        <span class="nav-badge">
+                            {{ pending_appointments }}
+                        </span>
+
+                    {% endif %}
+
+                </a>
+
+            </li>
+
+
+            <!-- CASES -->
+
+            <li class="nav-item">
+
+                <a
+                    href="{{ url_for('admin.admin_cases') }}"
+                    class="nav-link active"
+                >
+
+                    <i class="fa-solid fa-scale-balanced"></i>
+
+                    <span>Cases</span>
+
+                </a>
+
+            </li>
+
+
+            <!-- CLIENTS -->
+
+            <li class="nav-item">
+
+                <a
+                    href="{{ url_for('admin.admin_clients') }}"
+                    class="nav-link"
+                >
+
+                    <i class="fa-solid fa-users"></i>
+
+                    <span>Clients</span>
+
+                </a>
+
+            </li>
+
+
+            <!-- DOCUMENTS -->
+
+            <li class="nav-item">
+
+                <a
+                    href="{{ url_for('admin.admin_documents') }}"
+                    class="nav-link"
+                >
+
+                    <i class="fa-regular fa-folder-open"></i>
+
+                    <span>Documents</span>
+
+                </a>
+
+            </li>
+
+
+            <!-- HEARINGS -->
+
+            <li class="nav-item">
+
+                <a
+                    href="{{ url_for('admin.admin_hearings') }}"
+                    class="nav-link"
+                >
+
+                    <i class="fa-solid fa-gavel"></i>
+
+                    <span>Hearings</span>
+
+                </a>
+
+            </li>
+
+
+            <!-- AVAILABILITY -->
+
+            <li class="nav-item">
+
+                <a
+                    href="{{ url_for('admin.admin_availability') }}"
+                    class="nav-link"
+                >
+
+                    <i class="fa-regular fa-clock"></i>
+
+                    <span>Availability</span>
+
+                </a>
+
+            </li>
+
+        </ul>
+
+    </div>
+
+
+    <!-- COMMUNICATION -->
+
+    <div class="sidebar-section">
+
+        <div class="sidebar-title">
+            Communication
+        </div>
+
+        <ul class="nav-list">
+
+
+            <!-- CONTACT -->
+
+            <li class="nav-item">
+
+                <a
+                    href="{{ url_for('admin.admin_contact') }}"
+                    class="nav-link"
+                >
+
+                    <i class="fa-regular fa-envelope"></i>
+
+                    <span>Contact</span>
+
+                    {% if unread_messages is defined and unread_messages > 0 %}
+
+
+                    {% endif %}
+
+                </a>
+
+            </li>
+
+
+            <!-- NOTIFICATIONS -->
+
+            <li class="nav-item">
+
+                <a
+                    href="{{ url_for('admin.admin_notifications') }}"
+                    class="nav-link"
+                >
+
+                    <i class="fa-regular fa-bell"></i>
+
+                    <span>Notifications</span>
+
+                    {% if notification_count is defined and notification_count > 0 %}
+
+                        
+
+                    {% endif %}
+
+                </a>
+
+            </li>
+
+        </ul>
+
+    </div>
+
+
+    <!-- BOTTOM -->
+
+    <div class="sidebar-bottom">
+
+        <a
+            href="/"
+            class="nav-link"
+        >
+
+            <i class="fa-solid fa-house"></i>
+
+            <span>View Website</span>
+
+        </a>
+
+
+        <a
+            href="{{ url_for('auth.logout') }}"
+            class="nav-link logout-link"
+        >
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            <span>Logout</span>
+
+        </a>
+
+    </div>
+
+</aside>
+
+
+<div
+    class="sidebar-overlay"
+    id="sidebarOverlay"
+></div>
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main class="main-area">
+
+
+<header class="topbar">
+
+    <div class="topbar-left">
+
+        <button
+            class="mobile-menu-btn"
+            id="mobileMenuBtn"
+            type="button"
+        >
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+
+        <div class="breadcrumb">
+
+            <span class="muted">
+                Admin
+            </span>
+
+            <span class="arrow">
+                <i class="fa-solid fa-chevron-right"></i>
+            </span>
+
+            <span class="current">
+                Cases
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="topbar-right">
+
+         <button
+            class="notification-btn"
+            id="notificationButton"
+            type="button"
+            title="Notifications">
+
+            <i class="fa-regular fa-bell"></i>
+
+            {% if notification_count > 0 %}
+
+                <span class="notification-dot"></span>
+
+            {% endif %}
+
+            <span class="notification-count">
+
+                {{ notification_count }}
+
+            </span>
+
+        </button>
+
+
+        <div class="admin-profile">
+
+            <div class="admin-avatar">
+
+                <i class="fa-solid fa-user-tie"></i>
+
+            </div>
+
+            <div class="admin-info">
+
+                <span class="admin-name">
+                    Admin
+                </span>
+
+                <span class="admin-role">
+                    Advocate
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<section class="content">
+
+
+<!-- =========================================================
+     PAGE HEADING
+========================================================= -->
+
+<div class="page-heading">
+
+    <div>
+
+        <div class="heading-label">
+            Case Management
+        </div>
+
+        <h1 class="page-title">
+            Cases
+        </h1>
+
+        <p class="page-subtitle">
+            Manage client cases, hearings and case records.
+        </p>
+
+    </div>
+
+
+    <button
+        class="primary-btn"
+        id="openAddCaseBtn"
+        type="button"
+    >
+
+        <i class="fa-solid fa-plus"></i>
+
+        Add New Case
+
+    </button>
+
+</div>
+
+
+<!-- =========================================================
+     STATS
+========================================================= -->
+
+<div class="stats-grid">
+
+
+    <div class="stat-card">
+
+        <div class="stat-top">
+
+            <div class="stat-title">
+                Total Cases
+            </div>
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-scale-balanced"></i>
+            </div>
+
+        </div>
+
+        <div class="stat-number">
+            {{ total_cases }}
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-top">
+
+            <div class="stat-title">
+                Active
+            </div>
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-spinner"></i>
+            </div>
+
+        </div>
+
+        <div class="stat-number">
+            {{ active_cases }}
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-top">
+
+            <div class="stat-title">
+                Pending
+            </div>
+
+            <div class="stat-icon">
+                <i class="fa-regular fa-clock"></i>
+            </div>
+
+        </div>
+
+        <div class="stat-number">
+            {{ pending_cases }}
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-top">
+
+            <div class="stat-title">
+                Upcoming Hearing
+            </div>
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-gavel"></i>
+            </div>
+
+        </div>
+
+        <div class="stat-number">
+            {{ hearing_cases }}
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-top">
+
+            <div class="stat-title">
+                Closed
+            </div>
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+
+        </div>
+
+        <div class="stat-number">
+            {{ closed_cases }}
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     STATUS TABS
+========================================================= -->
+
+<div class="status-tabs">
+
+    <button
+        class="status-tab active"
+        type="button"
+        data-status="all"
+    >
+
+        All
+
+        <span>
+            {{ total_cases }}
+        </span>
+
+    </button>
+
+
+    <button
+        class="status-tab"
+        type="button"
+        data-status="active"
+    >
+
+        Active
+
+        <span>
+            {{ active_cases }}
+        </span>
+
+    </button>
+
+
+    <button
+        class="status-tab"
+        type="button"
+        data-status="pending"
+    >
+
+        Pending
+
+        <span>
+            {{ pending_cases }}
+        </span>
+
+    </button>
+
+
+    <button
+        class="status-tab"
+        type="button"
+        data-status="hearing"
+    >
+
+        Hearing
+
+        <span>
+            {{ hearing_cases }}
+        </span>
+
+    </button>
+
+
+    <button
+        class="status-tab"
+        type="button"
+        data-status="closed"
+    >
+
+        Closed
+
+        <span>
+            {{ closed_cases }}
+        </span>
+
+    </button>
+
+</div>
+
+
+<!-- =========================================================
+     FILTER
+========================================================= -->
+
+<div class="filter-card">
+
+    <div class="filter-header">
+
+        <div class="filter-title">
+            Search & Filters
+        </div>
+
+        <div class="filter-subtitle">
+            Find and organize cases quickly.
+        </div>
+
+    </div>
+
+
+    <div class="filter-body">
+
+        <div class="filter-grid">
+
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search case ID, case number, client or title..."
+                >
+
+            </div>
+
+
+            <select
+                class="filter-select"
+                id="caseTypeFilter"
+            >
+
+                <option value="">
+                    All Case Types
+                </option>
+
+                <option value="Civil">
+                    Civil
+                </option>
+
+                <option value="Criminal">
+                    Criminal
+                </option>
+
+                <option value="Family">
+                    Family
+                </option>
+
+                <option value="Property">
+                    Property
+                </option>
+
+                <option value="Corporate">
+                    Corporate
+                </option>
+
+                <option value="Consumer">
+                    Consumer
+                </option>
+
+                <option value="Other">
+                    Other
+                </option>
+
+            </select>
+
+
+            <select
+                class="filter-select"
+                id="statusFilter"
+            >
+
+                <option value="">
+                    All Status
+                </option>
+
+                <option value="Pending">
+                    Pending
+                </option>
+
+                <option value="Active">
+                    Active
+                </option>
+
+                <option value="Hearing">
+                    Hearing
+                </option>
+
+                <option value="Won">
+                    Won
+                </option>
+
+                <option value="Lost">
+                    Lost
+                </option>
+
+                <option value="Closed">
+                    Closed
+                </option>
+
+            </select>
+
+
+            <input
+                type="date"
+                class="filter-select"
+                id="hearingDateFilter"
+                title="Filter by hearing date"
+            >
+
+
+            <select
+                class="filter-select"
+                id="sortFilter"
+            >
+
+                <option value="newest">
+                    Newest First
+                </option>
+
+                <option value="oldest">
+                    Oldest First
+                </option>
+
+                <option value="hearingAsc">
+                    Hearing Date ↑
+                </option>
+
+                <option value="hearingDesc">
+                    Hearing Date ↓
+                </option>
+
+                <option value="clientAsc">
+                    Client A-Z
+                </option>
+
+                <option value="clientDesc">
+                    Client Z-A
+                </option>
+
+            </select>
+
+
+            <button
+                class="reset-btn"
+                id="resetBtn"
+                type="button"
+            >
+
+                <i class="fa-solid fa-rotate-left"></i>
+
+                Reset
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     TABLE
+========================================================= -->
+
+<div class="table-card">
+
+    <div class="table-header">
+
+        <div>
+
+            <div class="table-title">
+                Case List
+            </div>
+
+            <div class="table-subtitle">
+                Complete case records and current status.
+            </div>
+
+        </div>
+
+
+        <div class="table-count">
+
+            <span id="visibleCount">
+                {{ cases|length }}
+            </span>
+
+            cases
+
+        </div>
+
+    </div>
+
+
+    <div class="table-wrapper">
+
+        <table class="cases-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>CASE ID</th>
+
+                    <th>CASE NUMBER</th>
+
+                    <th>CLIENT</th>
+
+                    <th>CASE</th>
+
+                    <th>FILING DATE</th>
+
+                    <th>NEXT HEARING</th>
+
+                    <th>STATUS</th>
+
+                    <th>ACTION</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody id="casesBody">
+
+
+            {% if cases %}
+
+
+                {% for item in cases %}
+
+                <tr
+                    class="case-row"
+
+                    data-id="{{ item.case_id|default('')|e }}"
+
+                    data-client="{{ item.client_name|default('')|lower|e }}"
+
+                    data-title="{{ item.case_title|default('')|lower|e }}"
+
+                    data-case-number="{{ item.case_number|default('')|lower|e }}"
+
+                    data-type="{{ item.case_type|default('')|e }}"
+
+                    data-status="{{ item.status|default('Pending')|e }}"
+
+                    data-hearing="{{ item.next_hearing|default('')|e }}"
+
+                    data-created="{{ item.created_at|default('')|e }}"
+                >
+
+
+                    <!-- CASE ID -->
+
+                    <td>
+
+                        <span class="case-id">
+                            {{ item.case_id or "—" }}
+                        </span>
+
+                    </td>
+
+
+                    <!-- CASE NUMBER -->
+
+                    <td>
+
+                        <span class="case-id">
+                            {{ item.case_number or "—" }}
+                        </span>
+
+                    </td>
+
+
+                    <!-- CLIENT -->
+
+                    <td>
+
+                        <div class="client-cell">
+
+                            <div class="client-avatar">
+
+                                {% if item.client_name %}
+
+                                    {{ item.client_name[:2]|upper }}
+
+                                {% else %}
+
+                                    ?
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <div>
+
+                                <div class="client-name">
+
+                                    {{ item.client_name or "Unknown" }}
+
+                                </div>
+
+
+                                <div class="client-contact">
+
+                                    {{ item.client_phone or "—" }}
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+
+                    <!-- CASE -->
+
+                    <td>
+
+                        <div class="case-title">
+
+                            {{ item.case_title or "—" }}
+
+                        </div>
+
+                        <div class="case-type">
+
+                            {{ item.case_type or "—" }}
+
+                        </div>
+
+                    </td>
+
+
+                    <!-- FILING DATE -->
+
+                    <td>
+
+                        <div class="date-main">
+
+                            {{ item.filing_date or "—" }}
+
+                        </div>
+
+                        <div class="date-sub">
+                            Filing
+                        </div>
+
+                    </td>
+
+
+                    <!-- NEXT HEARING -->
+
+                    <td>
+
+                        <div class="date-main">
+
+                            {{ item.next_hearing or "—" }}
+
+                        </div>
+
+                        <div class="date-sub">
+
+                            {{ item.hearing_time or "Time not set" }}
+
+                        </div>
+
+                    </td>
+
+
+                    <!-- STATUS -->
+
+                    <td>
+
+                        <span class="status
+
+                        {% if item.status == 'Active' %}
+
+                            active
+
+                        {% elif item.status == 'Hearing' %}
+
+                            hearing
+
+                        {% elif item.status == 'Closed' %}
+
+                            closed
+
+                        {% elif item.status == 'Won' %}
+
+                            won
+
+                        {% elif item.status == 'Lost' %}
+
+                            lost
+
+                        {% else %}
+
+                            pending
+
+                        {% endif %}
+
+                        ">
+
+                            <span class="status-dot"></span>
+
+                            {{ item.status or "Pending" }}
+
+                        </span>
+
+                    </td>
+
+
+                    <!-- ACTION -->
+
+                    <td>
+
+                        <div class="actions">
+
+                            <button
+                                class="action-btn view-btn"
+                                type="button"
+                                data-id="{{ item._id }}"
+                                title="View Case"
+                            >
+
+                                <i class="fa-regular fa-eye"></i>
+
+                            </button>
+
+
+                            <button
+                                class="action-btn edit-btn"
+                                type="button"
+                                data-id="{{ item._id }}"
+                                title="Edit Case"
+                            >
+
+                                <i class="fa-solid fa-pen"></i>
+
+                            </button>
+
+
+                            <button
+                                class="action-btn delete delete-btn"
+                                type="button"
+                                data-id="{{ item._id }}"
+                                title="Delete Case"
+                            >
+
+                                <i class="fa-regular fa-trash-can"></i>
+
+                            </button>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+
+            {% else %}
+
+
+                <tr id="emptyRow">
+
+                    <td colspan="8">
+
+                        <div class="empty-state">
+
+                            <div class="empty-icon">
+
+                                <i class="fa-solid fa-folder-open"></i>
+
+                            </div>
+
+                            <h3>
+                                No cases found
+                            </h3>
+
+                            <p>
+                                Add a case to start managing case records.
+                            </p>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+
+            {% endif %}
+
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <div class="pagination-area">
+
+        <div class="pagination-info">
+
+            Showing
+
+            <strong id="showingStart">
+                {% if cases %}1{% else %}0{% endif %}
+            </strong>
+
+            -
+
+            <strong id="showingEnd">
+                {{ cases|length }}
+            </strong>
+
+            of
+
+            <strong id="totalResults">
+                {{ cases|length }}
+            </strong>
+
+            cases
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</section>
+
+</main>
+
+
+<!-- =========================================================
+     VIEW CASE MODAL
+========================================================= -->
+
+<div
+    class="modal-overlay"
+    id="viewModal"
+>
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <div class="modal-title">
+                Case Details
+            </div>
+
+            <button
+                class="modal-close"
+                type="button"
+                data-close="viewModal"
+            >
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+
+        <div class="modal-body">
+
+
+            <div class="detail-section">
+
+                <div class="detail-section-title">
+                    Case Information
+                </div>
+
+
+                <div class="detail-grid">
+
+
+                    <div class="detail-item">
+
+                        <div class="detail-label">
+                            Case ID
+                        </div>
+
+                        <div
+                            class="detail-value"
+                            id="viewCaseId"
+                        >
+                            —
+                        </div>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <div class="detail-label">
+                            Case Number
+                        </div>
+
+                        <div
+                            class="detail-value"
+                            id="viewCaseNumber"
+                        >
+                            —
+                        </div>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <div class="detail-label">
+                            Case Title
+                        </div>
+
+                        <div
+                            class="detail-value"
+                            id="viewCaseTitle"
+                        >
+                            —
+                        </div>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <div class="detail-label">
+                            Case Type
+                        </div>
+
+                        <div
+                            class="detail-value"
+                            id="viewCaseType"
+                        >
+                            —
+                        </div>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <div class="detail-label">
+                            Court
+                        </div>
+
+                        <div
+                            class="detail-value"
+                            id="viewCourt"
+                        >
+                            —
+                        </div>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <div class="detail-label">
+                            Court Number
+                        </div>
+
+                        <div
+                            class="detail-value"
+                            id="viewCourtNumber"
+                        >
+                            —
+                        </div>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <div class="detail-label">
+                            Filing Date
+                        </div>
+
+                        <div
+                            class="detail-value"
+                            id="viewFilingDate"
+                        >
+                            —
+                        </div>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <div class="detail-label">
+                            Status
+                        </div>
+
+                        <div
+                            class="detail-value"
+                            id="viewStatus"
+                        >
+                            —
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+            <div class="detail-section">
+
+                <div class="detail-section-title">
+                    Client Information
+                </div>
+
+
+                <div class="detail-grid">
+
+
+                    <div class="detail-item">
+
+                        <div class="detail-label">
+                            Client Name
+                        </div>
+
+                        <div
+                            class="detail-value"
+                            id="viewClientName"
+                        >
+                            —
+                        </div>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <div class="detail-label">
+                            Phone
+                        </div>
+
+                        <div
+                            class="detail-value"
+                            id="viewClientPhone"
+                        >
+                            —
+                        </div>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <div class="detail-label">
+                            Email
+                        </div>
+
+                        <div
+                            class="detail-value"
+                            id="viewClientEmail"
+                        >
+                            —
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="detail-section">
+
+                <div class="detail-section-title">
+                    Hearing Information
+                </div>
+
+
+                <div class="detail-grid">
+
+
+                    <div class="detail-item">
+
+                        <div class="detail-label">
+                            Next Hearing
+                        </div>
+
+                        <div
+                            class="detail-value"
+                            id="viewHearing"
+                        >
+                            —
+                        </div>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <div class="detail-label">
+                            Time
+                        </div>
+
+                        <div
+                            class="detail-value"
+                            id="viewHearingTime"
+                        >
+                            —
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+            <div class="detail-section">
+
+                <div class="detail-section-title">
+                    Opposition
+                </div>
+
+
+                <div class="detail-grid">
+
+
+                    <div class="detail-item">
+
+                        <div class="detail-label">
+                            Opponent
+                        </div>
+
+                        <div
+                            class="detail-value"
+                            id="viewOpponent"
+                        >
+                            —
+                        </div>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <div class="detail-label">
+                            Opponent Advocate
+                        </div>
+
+                        <div
+                            class="detail-value"
+                            id="viewOpponentAdvocate"
+                        >
+                            —
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="detail-section">
+
+                <div class="detail-section-title">
+                    Description
+                </div>
+
+                <div
+                    class="description-box"
+                    id="viewDescription"
+                >
+                    No description available.
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="modal-footer">
+
+            <button
+                class="modal-btn"
+                type="button"
+                data-close="viewModal"
+            >
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     ADD / EDIT CASE MODAL
+========================================================= -->
+
+<div
+    class="modal-overlay"
+    id="caseFormModal"
+>
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <div
+                class="modal-title"
+                id="caseFormTitle"
+            >
+                Add New Case
+            </div>
+
+            <button
+                class="modal-close"
+                type="button"
+                data-close="caseFormModal"
+            >
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+
+        <form id="caseForm">
+
+            <input
+                type="hidden"
+                id="editCaseId"
+            >
+
+
+            <div class="modal-body">
+
+
+                <div
+                    class="form-notice"
+                    id="formNotice"
+                ></div>
+
+
+                <!-- CLIENT -->
+
+                <div class="detail-section">
+
+                    <div class="detail-section-title">
+                        Client Information
+                    </div>
+
+
+                    <div class="form-grid">
+
+
+                        <div class="form-group">
+
+                            <label
+                                class="form-label"
+                                for="clientId"
+                            >
+                                Client *
+                            </label>
+
+
+                            <select
+                                class="form-control"
+                                id="clientId"
+                                required
+                            >
+
+                                <option value="">
+                                    Select Client
+                                </option>
+
+
+                                {% for client in clients %}
+
+                                <option
+                                    value="{{ client._id }}"
+                                >
+
+                                    {{ client.full_name
+                                        or client.name
+                                        or client.email }}
+
+                                </option>
+
+                                {% endfor %}
+
+                            </select>
+
+
+                            <small
+                                id="clientIdError"
+                                class="field-error"
+                            ></small>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label
+                                class="form-label"
+                                for="caseType"
+                            >
+                                Case Type *
+                            </label>
+
+
+                            <select
+                                class="form-control"
+                                id="caseType"
+                                required
+                            >
+
+                                <option value="">
+                                    Select Case Type
+                                </option>
+
+                                <option value="Civil">
+                                    Civil
+                                </option>
+
+                                <option value="Criminal">
+                                    Criminal
+                                </option>
+
+                                <option value="Family">
+                                    Family
+                                </option>
+
+                                <option value="Property">
+                                    Property
+                                </option>
+
+                                <option value="Corporate">
+                                    Corporate
+                                </option>
+
+                                <option value="Consumer">
+                                    Consumer
+                                </option>
+
+                                <option value="Other">
+                                    Other
+                                </option>
+
+                            </select>
+
+
+                            <small
+                                id="caseTypeError"
+                                class="field-error"
+                            ></small>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+                <!-- CASE INFORMATION -->
+
+                <div class="detail-section">
+
+                    <div class="detail-section-title">
+                        Case Information
+                    </div>
+
+
+                    <div class="form-grid">
+
+
+                        <!-- CASE TITLE -->
+
+                        <div class="form-group full">
+
+                            <label
+                                class="form-label"
+                                for="caseTitle"
+                            >
+                                Case Title *
+                            </label>
+
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="caseTitle"
+                                maxlength="150"
+                                placeholder="Enter case title"
+                                required
+                            >
+
+
+                            <small
+                                id="caseTitleError"
+                                class="field-error"
+                            ></small>
+
+                        </div>
+
+
+                        <!-- CASE NUMBER -->
+
+                        <div class="form-group">
+
+                            <label
+                                class="form-label"
+                                for="caseNumber"
+                            >
+                                Case Number
+                            </label>
+
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="caseNumber"
+                                maxlength="50"
+                                placeholder="Enter court/case number"
+                            >
+
+
+                            <small
+                                id="caseNumberError"
+                                class="field-error"
+                            ></small>
+
+                        </div>
+
+
+                        <!-- COURT -->
+
+                        <div class="form-group">
+
+                            <label
+                                class="form-label"
+                                for="court"
+                            >
+                                Court
+                            </label>
+
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="court"
+                                maxlength="150"
+                                placeholder="Enter court name"
+                            >
+
+
+                            <small
+                                id="courtError"
+                                class="field-error"
+                            ></small>
+
+                        </div>
+
+
+                        <!-- COURT NUMBER -->
+
+                        <div class="form-group">
+
+                            <label
+                                class="form-label"
+                                for="courtNumber"
+                            >
+                                Court Number
+                            </label>
+
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="courtNumber"
+                                maxlength="30"
+                                placeholder="Enter court number"
+                            >
+
+
+                            <small
+                                id="courtNumberError"
+                                class="field-error"
+                            ></small>
+
+                        </div>
+
+
+                        <!-- DESCRIPTION -->
+
+                        <div class="form-group full">
+
+                            <label
+                                class="form-label"
+                                for="description"
+                            >
+                                Description
+                            </label>
+
+
+                            <textarea
+                                class="form-control"
+                                id="description"
+                                maxlength="3000"
+                                placeholder="Enter case description"
+                            ></textarea>
+
+
+                            <small
+                                id="descriptionError"
+                                class="field-error"
+                            ></small>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+                <!-- SCHEDULE -->
+
+                <div class="detail-section">
+
+                    <div class="detail-section-title">
+                        Schedule
+                    </div>
+
+
+                    <div class="form-grid">
+
+
+                        <!-- FILING DATE -->
+
+                        <div class="form-group">
+
+                            <label
+                                class="form-label"
+                                for="filingDate"
+                            >
+                                Filing Date
+                            </label>
+
+
+                            <input
+                                type="date"
+                                class="form-control"
+                                id="filingDate"
+                            >
+
+
+                            <small
+                                id="filingDateError"
+                                class="field-error"
+                            ></small>
+
+                        </div>
+
+
+                        <!-- HEARING DATE -->
+
+                        <div class="form-group">
+
+                            <label
+                                class="form-label"
+                                for="nextHearing"
+                            >
+                                Next Hearing
+                            </label>
+
+
+                            <input
+                                type="date"
+                                class="form-control"
+                                id="nextHearing"
+                            >
+
+
+                            <small
+                                id="hearingDateError"
+                                class="field-error"
+                            ></small>
+
+                        </div>
+
+
+                        <!-- HEARING TIME -->
+
+                        <div class="form-group">
+
+                            <label
+                                class="form-label"
+                                for="hearingTime"
+                            >
+                                Hearing Time
+                            </label>
+
+
+                            <input
+                                type="time"
+                                class="form-control"
+                                id="hearingTime"
+                            >
+
+
+                            <small
+                                id="hearingTimeError"
+                                class="field-error"
+                            ></small>
+
+                        </div>
+
+
+                        <!-- STATUS -->
+
+                        <div class="form-group">
+
+                            <label
+                                class="form-label"
+                                for="status"
+                            >
+                                Status *
+                            </label>
+
+
+                            <select
+                                class="form-control"
+                                id="status"
+                            >
+
+                                <option value="Pending">
+                                    Pending
+                                </option>
+
+                                <option value="Active">
+                                    Active
+                                </option>
+
+                                <option value="Hearing">
+                                    Hearing
+                                </option>
+
+                                <option value="Won">
+                                    Won
+                                </option>
+
+                                <option value="Lost">
+                                    Lost
+                                </option>
+
+                                <option value="Closed">
+                                    Closed
+                                </option>
+
+                            </select>
+
+
+                            <small
+                                id="statusError"
+                                class="field-error"
+                            ></small>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+                <!-- OPPOSITION -->
+
+                <div class="detail-section">
+
+                    <div class="detail-section-title">
+                        Opposition
+                    </div>
+
+
+                    <div class="form-grid">
+
+
+                        <div class="form-group">
+
+                            <label
+                                class="form-label"
+                                for="opponent"
+                            >
+                                Opponent
+                            </label>
+
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="opponent"
+                                maxlength="100"
+                                placeholder="Opponent name"
+                            >
+
+
+                            <small
+                                id="opponentError"
+                                class="field-error"
+                            ></small>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label
+                                class="form-label"
+                                for="opponentAdvocate"
+                            >
+                                Opponent Advocate
+                            </label>
+
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="opponentAdvocate"
+                                maxlength="100"
+                                placeholder="Opponent advocate name"
+                            >
+
+
+                            <small
+                                id="opponentAdvocateError"
+                                class="field-error"
+                            ></small>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="modal-btn"
+                    data-close="caseFormModal"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="modal-btn primary"
+                    id="saveCaseBtn"
+                >
+
+                    <i class="fa-solid fa-check"></i>
+
+                    Save Case
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   ELEMENTS
+========================================================= */
+
+const sidebar =
+    document.getElementById("sidebar");
+
+const sidebarOverlay =
+    document.getElementById("sidebarOverlay");
+
+const mobileMenuBtn =
+    document.getElementById("mobileMenuBtn");
+
+
+/* =========================================================
+   MOBILE SIDEBAR
+========================================================= */
+
+if(mobileMenuBtn){
+
+    mobileMenuBtn.addEventListener(
+        "click",
+        function(){
+
+            sidebar.classList.toggle("open");
+
+            sidebarOverlay.classList.toggle("active");
+
+        }
+    );
+
+}
+
+if(sidebarOverlay){
+
+    sidebarOverlay.addEventListener(
+        "click",
+        function(){
+
+            sidebar.classList.remove("open");
+
+            sidebarOverlay.classList.remove("active");
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   NOTIFICATION
+========================================================= */
+
+const notificationButton =
+    document.getElementById("notificationButton");
+
+if(notificationButton){
+
+    notificationButton.addEventListener(
+        "click",
+        function(){
+
+            window.location.href =
+                "{{ url_for('admin.admin_notifications') }}";
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   MODALS
+========================================================= */
+
+function openModal(id){
+
+    const modal =
+        document.getElementById(id);
+
+    if(modal){
+        modal.classList.add("active");
+        document.body.style.overflow = "hidden";
+    }
+
+}
+
+function closeModal(id){
+
+    const modal =
+        document.getElementById(id);
+
+    if(modal){
+
+        modal.classList.remove("active");
+
+        document.body.style.overflow = "";
+
+    }
+
+}
+
+
+document
+    .querySelectorAll("[data-close]")
+    .forEach(function(button){
+
+        button.addEventListener(
+            "click",
+            function(){
+
+                closeModal(
+                    this.dataset.close
+                );
+
+            }
+        );
+
+    });
+
+
+document
+    .querySelectorAll(".modal-overlay")
+    .forEach(function(modal){
+
+        modal.addEventListener(
+            "click",
+            function(event){
+
+                if(event.target === this){
+
+                    this.classList.remove("active");
+
+                    document.body.style.overflow = "";
+
+                }
+
+            }
+        );
+
+    });
+
+
+document.addEventListener(
+    "keydown",
+    function(event){
+
+        if(event.key === "Escape"){
+
+            document
+                .querySelectorAll(".modal-overlay.active")
+                .forEach(function(modal){
+
+                    modal.classList.remove("active");
+
+                });
+
+            document.body.style.overflow = "";
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   ADD CASE
+========================================================= */
+
+const openAddCaseBtn =
+    document.getElementById("openAddCaseBtn");
+
+if(openAddCaseBtn){
+
+    openAddCaseBtn.addEventListener(
+        "click",
+        function(){
+
+            document
+                .getElementById("caseForm")
+                .reset();
+
+            document
+                .getElementById("editCaseId")
+                .value = "";
+
+            document
+                .getElementById("caseFormTitle")
+                .textContent = "Add New Case";
+
+            document
+                .getElementById("saveCaseBtn")
+                .innerHTML =
+                    '<i class="fa-solid fa-check"></i> Save Case';
+
+            clearValidation();
+
+            hideFormNotice();
+
+            setDateLimits();
+
+            openModal("caseFormModal");
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   VALIDATION HELPERS
+========================================================= */
+
+function clearValidation(){
+
+    document
+        .querySelectorAll(".field-error")
+        .forEach(function(error){
+
+            error.textContent = "";
+
+        });
+
+    document
+        .querySelectorAll(".form-control")
+        .forEach(function(input){
+
+            input.classList.remove("invalid");
+            input.classList.remove("valid");
+
+        });
+
+}
+
+
+function showError(
+    inputId,
+    errorId,
+    message
+){
+
+    const input =
+        document.getElementById(inputId);
+
+    const error =
+        document.getElementById(errorId);
+
+    if(input){
+
+        input.classList.add("invalid");
+
+        input.classList.remove("valid");
+
+    }
+
+    if(error){
+
+        error.textContent = message;
+
+    }
+
+}
+
+
+function markValid(inputId){
+
+    const input =
+        document.getElementById(inputId);
+
+    if(input){
+
+        input.classList.remove("invalid");
+
+        input.classList.add("valid");
+
+    }
+
+}
+
+
+function showFormNotice(
+    message,
+    type="error"
+){
+
+    const notice =
+        document.getElementById("formNotice");
+
+    notice.textContent = message;
+
+    notice.className =
+        "form-notice show " + type;
+
+}
+
+
+function hideFormNotice(){
+
+    const notice =
+        document.getElementById("formNotice");
+
+    notice.textContent = "";
+
+    notice.className =
+        "form-notice";
+
+}
+
+
+/* =========================================================
+   DATE LIMITS
+========================================================= */
+
+function getTodayString(){
+
+    const now =
+        new Date();
+
+    const year =
+        now.getFullYear();
+
+    const month =
+        String(
+            now.getMonth() + 1
+        ).padStart(2,"0");
+
+    const day =
+        String(
+            now.getDate()
+        ).padStart(2,"0");
+
+    return `${year}-${month}-${day}`;
+
+}
+
+
+function setDateLimits(){
+
+    const today =
+        getTodayString();
+
+    const filingDate =
+        document.getElementById("filingDate");
+
+    const nextHearing =
+        document.getElementById("nextHearing");
+
+    if(filingDate){
+
+        filingDate.max = today;
+
+    }
+
+    if(nextHearing){
+
+        nextHearing.min = today;
+
+    }
+
+}
+
+
+/* =========================================================
+   FIELD LIVE VALIDATION
+========================================================= */
+
+document
+    .getElementById("caseTitle")
+    .addEventListener(
+        "input",
+        function(){
+
+            const value =
+                this.value.trim();
+
+            if(!value){
+
+                showError(
+                    "caseTitle",
+                    "caseTitleError",
+                    "Case title is required."
+                );
+
+            }
+            else if(value.length < 5){
+
+                showError(
+                    "caseTitle",
+                    "caseTitleError",
+                    "Case title must contain at least 5 characters."
+                );
+
+            }
+            else{
+
+                markValid("caseTitle");
+
+                document
+                    .getElementById("caseTitleError")
+                    .textContent = "";
+
+            }
+
+        }
+    );
+
+
+document
+    .getElementById("caseNumber")
+    .addEventListener(
+        "input",
+        function(){
+
+            this.value =
+                this.value.replace(
+                    /[^A-Za-z0-9\/\-\.\s]/g,
+                    ""
+                );
+
+        }
+    );
+
+
+document
+    .getElementById("filingDate")
+    .addEventListener(
+        "change",
+        function(){
+
+            validateDates();
+
+        }
+    );
+
+
+document
+    .getElementById("nextHearing")
+    .addEventListener(
+        "change",
+        function(){
+
+            validateDates();
+
+        }
+    );
+
+
+document
+    .getElementById("hearingTime")
+    .addEventListener(
+        "change",
+        function(){
+
+            const hearingDate =
+                document
+                    .getElementById("nextHearing")
+                    .value;
+
+            if(this.value && !hearingDate){
+
+                showError(
+                    "hearingTime",
+                    "hearingTimeError",
+                    "Select hearing date before entering hearing time."
+                );
+
+            }
+            else{
+
+                this.classList.remove("invalid");
+
+                document
+                    .getElementById("hearingTimeError")
+                    .textContent = "";
+
+            }
+
+        }
+    );
+
+
+/* =========================================================
+   DATE VALIDATION
+========================================================= */
+
+function validateDates(){
+
+    const filingDate =
+        document
+            .getElementById("filingDate")
+            .value;
+
+    const hearingDate =
+        document
+            .getElementById("nextHearing")
+            .value;
+
+    const today =
+        getTodayString();
+
+
+    let valid = true;
+
+
+    /* Filing cannot be future */
+
+    if(filingDate && filingDate > today){
+
+        showError(
+            "filingDate",
+            "filingDateError",
+            "Filing date cannot be in the future."
+        );
+
+        valid = false;
+
+    }
+    else if(filingDate){
+
+        markValid("filingDate");
+
+    }
+
+
+    /* Hearing cannot be past */
+
+    if(hearingDate && hearingDate < today){
+
+        showError(
+            "nextHearing",
+            "hearingDateError",
+            "Hearing date cannot be in the past."
+        );
+
+        valid = false;
+
+    }
+    else if(hearingDate){
+
+        markValid("nextHearing");
+
+    }
+
+
+    /* Hearing cannot be before filing */
+
+    if(
+        filingDate &&
+        hearingDate &&
+        hearingDate < filingDate
+    ){
+
+        showError(
+            "nextHearing",
+            "hearingDateError",
+            "Hearing date cannot be before filing date."
+        );
+
+        valid = false;
+
+    }
+
+
+    return valid;
+
+}
+
+
+/* =========================================================
+   FULL CLIENT-SIDE VALIDATION
+========================================================= */
+
+async function validateCaseForm(){
+
+    clearValidation();
+
+    hideFormNotice();
+
+    let valid = true;
+
+
+    const clientId =
+        document
+            .getElementById("clientId")
+            .value
+            .trim();
+
+
+    const caseType =
+        document
+            .getElementById("caseType")
+            .value
+            .trim();
+
+
+    const caseTitle =
+        document
+            .getElementById("caseTitle")
+            .value
+            .trim();
+
+
+    const caseNumber =
+        document
+            .getElementById("caseNumber")
+            .value
+            .trim();
+
+
+    const court =
+        document
+            .getElementById("court")
+            .value
+            .trim();
+
+
+    const courtNumber =
+        document
+            .getElementById("courtNumber")
+            .value
+            .trim();
+
+
+    const filingDate =
+        document
+            .getElementById("filingDate")
+            .value
+            .trim();
+
+
+    const nextHearing =
+        document
+            .getElementById("nextHearing")
+            .value
+            .trim();
+
+
+    const hearingTime =
+        document
+            .getElementById("hearingTime")
+            .value
+            .trim();
+
+
+    const status =
+        document
+            .getElementById("status")
+            .value
+            .trim();
+
+
+    const opponent =
+        document
+            .getElementById("opponent")
+            .value
+            .trim();
+
+
+    const opponentAdvocate =
+        document
+            .getElementById("opponentAdvocate")
+            .value
+            .trim();
+
+
+    const description =
+        document
+            .getElementById("description")
+            .value
+            .trim();
+
+
+    /* -----------------------------------------------------
+       CLIENT
+    ----------------------------------------------------- */
+
+    if(!clientId){
+
+        showError(
+            "clientId",
+            "clientIdError",
+            "Please select a client."
+        );
+
+        valid = false;
+
+    }
+    else{
+
+        markValid("clientId");
+
+    }
+
+
+    /* -----------------------------------------------------
+       CASE TYPE
+    ----------------------------------------------------- */
+
+    const allowedTypes = [
+        "Civil",
+        "Criminal",
+        "Family",
+        "Property",
+        "Corporate",
+        "Consumer",
+        "Other"
+    ];
+
+    if(!caseType){
+
+        showError(
+            "caseType",
+            "caseTypeError",
+            "Please select a case type."
+        );
+
+        valid = false;
+
+    }
+    else if(!allowedTypes.includes(caseType)){
+
+        showError(
+            "caseType",
+            "caseTypeError",
+            "Invalid case type."
+        );
+
+        valid = false;
+
+    }
+    else{
+
+        markValid("caseType");
+
+    }
+
+
+    /* -----------------------------------------------------
+       CASE TITLE
+    ----------------------------------------------------- */
+
+    if(!caseTitle){
+
+        showError(
+            "caseTitle",
+            "caseTitleError",
+            "Case title is required."
+        );
+
+        valid = false;
+
+    }
+    else if(caseTitle.length < 5){
+
+        showError(
+            "caseTitle",
+            "caseTitleError",
+            "Case title must contain at least 5 characters."
+        );
+
+        valid = false;
+
+    }
+    else if(caseTitle.length > 150){
+
+        showError(
+            "caseTitle",
+            "caseTitleError",
+            "Case title is too long."
+        );
+
+        valid = false;
+
+    }
+    else{
+
+        markValid("caseTitle");
+
+    }
+
+
+    /* -----------------------------------------------------
+       CASE NUMBER
+    ----------------------------------------------------- */
+
+    if(caseNumber){
+
+        if(caseNumber.length < 2){
+
+            showError(
+                "caseNumber",
+                "caseNumberError",
+                "Case number is too short."
+            );
+
+            valid = false;
+
+        }
+        else if(
+            !/^[A-Za-z0-9\/\-\.\s]+$/.test(caseNumber)
+        ){
+
+            showError(
+                "caseNumber",
+                "caseNumberError",
+                "Case number contains invalid characters."
+            );
+
+            valid = false;
+
+        }
+        else{
+
+            markValid("caseNumber");
+
+        }
+
+    }
+
+
+    /* -----------------------------------------------------
+       COURT
+    ----------------------------------------------------- */
+
+    if(court){
+
+        if(court.length < 2){
+
+            showError(
+                "court",
+                "courtError",
+                "Court name is too short."
+            );
+
+            valid = false;
+
+        }
+        else{
+
+            markValid("court");
+
+        }
+
+    }
+
+
+    /* -----------------------------------------------------
+       COURT NUMBER
+    ----------------------------------------------------- */
+
+    if(courtNumber){
+
+        if(courtNumber.length > 30){
+
+            showError(
+                "courtNumber",
+                "courtNumberError",
+                "Court number is too long."
+            );
+
+            valid = false;
+
+        }
+        else{
+
+            markValid("courtNumber");
+
+        }
+
+    }
+
+
+    /* -----------------------------------------------------
+       DATE
+    ----------------------------------------------------- */
+
+    if(!validateDates()){
+
+        valid = false;
+
+    }
+
+
+    /* -----------------------------------------------------
+       HEARING TIME
+    ----------------------------------------------------- */
+
+    if(hearingTime && !nextHearing){
+
+        showError(
+            "hearingTime",
+            "hearingTimeError",
+            "Select hearing date before entering hearing time."
+        );
+
+        valid = false;
+
+    }
+
+
+    /* -----------------------------------------------------
+       STATUS
+    ----------------------------------------------------- */
+
+    const allowedStatuses = [
+        "Pending",
+        "Active",
+        "Hearing",
+        "Won",
+        "Lost",
+        "Closed"
+    ];
+
+    if(!allowedStatuses.includes(status)){
+
+        showError(
+            "status",
+            "statusError",
+            "Invalid case status."
+        );
+
+        valid = false;
+
+    }
+    else{
+
+        markValid("status");
+
+    }
+
+
+    /* -----------------------------------------------------
+       HEARING STATUS REQUIRES DATE
+    ----------------------------------------------------- */
+
+    if(
+        status === "Hearing" &&
+        !nextHearing
+    ){
+
+        showError(
+            "nextHearing",
+            "hearingDateError",
+            "Hearing date is required when status is Hearing."
+        );
+
+        valid = false;
+
+    }
+
+
+    /* -----------------------------------------------------
+       CLOSED/WON/LOST CANNOT HAVE UPCOMING HEARING
+    ----------------------------------------------------- */
+
+    if(
+        ["Closed","Won","Lost"].includes(status) &&
+        nextHearing
+    ){
+
+        showError(
+            "nextHearing",
+            "hearingDateError",
+            "Closed, Won or Lost cases cannot have an upcoming hearing."
+        );
+
+        valid = false;
+
+    }
+
+
+    /* -----------------------------------------------------
+       OPPONENT
+    ----------------------------------------------------- */
+
+    const namePattern =
+        /^[A-Za-z .'-]+$/;
+
+
+    if(opponent){
+
+        if(opponent.length < 2){
+
+            showError(
+                "opponent",
+                "opponentError",
+                "Opponent name is too short."
+            );
+
+            valid = false;
+
+        }
+        else if(!namePattern.test(opponent)){
+
+            showError(
+                "opponent",
+                "opponentError",
+                "Opponent name contains invalid characters."
+            );
+
+            valid = false;
+
+        }
+        else{
+
+            markValid("opponent");
+
+        }
+
+    }
+
+
+    /* -----------------------------------------------------
+       OPPONENT ADVOCATE
+    ----------------------------------------------------- */
+
+    if(opponentAdvocate){
+
+        if(opponentAdvocate.length < 2){
+
+            showError(
+                "opponentAdvocate",
+                "opponentAdvocateError",
+                "Opponent advocate name is too short."
+            );
+
+            valid = false;
+
+        }
+        else if(
+            !namePattern.test(opponentAdvocate)
+        ){
+
+            showError(
+                "opponentAdvocate",
+                "opponentAdvocateError",
+                "Opponent advocate name contains invalid characters."
+            );
+
+            valid = false;
+
+        }
+        else{
+
+            markValid("opponentAdvocate");
+
+        }
+
+    }
+
+
+    /* -----------------------------------------------------
+       DESCRIPTION
+    ----------------------------------------------------- */
+
+    if(description){
+
+        if(description.length < 10){
+
+            showError(
+                "description",
+                "descriptionError",
+                "Description should contain at least 10 characters."
+            );
+
+            valid = false;
+
+        }
+        else{
+
+            markValid("description");
+
+        }
+
+    }
+
+
+    /* -----------------------------------------------------
+       DUPLICATE CASE NUMBER
+    ----------------------------------------------------- */
+
+    if(
+        valid &&
+        clientId &&
+        caseNumber
+    ){
+
+        try{
+
+            const editId =
+                document
+                    .getElementById("editCaseId")
+                    .value
+                    .trim();
+
+
+            const response =
+                await fetch(
+                    `/admin/api/cases/check-duplicate` +
+                    `?client_id=${encodeURIComponent(clientId)}` +
+                    `&case_number=${encodeURIComponent(caseNumber)}` +
+                    `&exclude_id=${encodeURIComponent(editId)}`
+                );
+
+
+            if(response.ok){
+
+                const result =
+                    await response.json();
+
+
+                if(result.exists){
+
+                    showError(
+                        "caseNumber",
+                        "caseNumberError",
+                        "This case number already exists for the selected client."
+                    );
+
+                    valid = false;
+
+                }
+
+            }
+
+        }
+        catch(error){
+
+            console.error(
+                "Duplicate check error:",
+                error
+            );
+
+        }
+
+    }
+
+
+    return valid;
+
+}
+
+
+/* =========================================================
+   APPLY FILTERS
+========================================================= */
+
+let currentStatus = "all";
+
+
+function applyFilters(){
+
+    const search =
+        document
+            .getElementById("searchInput")
+            .value
+            .toLowerCase()
+            .trim();
+
+
+    const caseType =
+        document
+            .getElementById("caseTypeFilter")
+            .value;
+
+
+    const status =
+        document
+            .getElementById("statusFilter")
+            .value;
+
+
+    const hearing =
+        document
+            .getElementById("hearingDateFilter")
+            .value;
+
+
+    const sort =
+        document
+            .getElementById("sortFilter")
+            .value;
+
+
+    const rows =
+        Array.from(
+            document.querySelectorAll(".case-row")
+        );
+
+
+    let visible = [];
+
+
+    rows.forEach(function(row){
+
+        const client =
+            row.dataset.client || "";
+
+        const title =
+            row.dataset.title || "";
+
+        const id =
+            row.dataset.id || "";
+
+        const caseNumber =
+            row.dataset.caseNumber || "";
+
+        const type =
+            row.dataset.type || "";
+
+        const rowStatus =
+            row.dataset.status || "";
+
+        const rowHearing =
+            row.dataset.hearing || "";
+
+
+        const searchMatch =
+            !search ||
+            client.includes(search) ||
+            title.includes(search) ||
+            id.toLowerCase().includes(search) ||
+            caseNumber.includes(search);
+
+
+        const typeMatch =
+            !caseType ||
+            type === caseType;
+
+
+        const statusMatch =
+            !status ||
+            rowStatus === status;
+
+
+        const hearingMatch =
+            !hearing ||
+            rowHearing === hearing;
+
+
+        let tabMatch = true;
+
+
+        if(currentStatus !== "all"){
+
+            tabMatch =
+                rowStatus.toLowerCase() ===
+                currentStatus;
+
+        }
+
+
+        const show =
+            searchMatch &&
+            typeMatch &&
+            statusMatch &&
+            hearingMatch &&
+            tabMatch;
+
+
+        row.style.display =
+            show
+                ? "table-row"
+                : "none";
+
+
+        if(show){
+
+            visible.push(row);
+
+        }
+
+    });
+
+
+    /* SORT */
+
+    visible.sort(function(a,b){
+
+        const createdA =
+            a.dataset.created || "";
+
+        const createdB =
+            b.dataset.created || "";
+
+        const hearingA =
+            a.dataset.hearing || "9999-12-31";
+
+        const hearingB =
+            b.dataset.hearing || "9999-12-31";
+
+        const clientA =
+            a.dataset.client || "";
+
+        const clientB =
+            b.dataset.client || "";
+
+
+        if(sort === "newest"){
+
+            return createdB.localeCompare(
+                createdA
+            );
+
+        }
+
+
+        if(sort === "oldest"){
+
+            return createdA.localeCompare(
+                createdB
+            );
+
+        }
+
+
+        if(sort === "hearingAsc"){
+
+            return hearingA.localeCompare(
+                hearingB
+            );
+
+        }
+
+
+        if(sort === "hearingDesc"){
+
+            return hearingB.localeCompare(
+                hearingA
+            );
+
+        }
+
+
+        if(sort === "clientAsc"){
+
+            return clientA.localeCompare(
+                clientB
+            );
+
+        }
+
+
+        if(sort === "clientDesc"){
+
+            return clientB.localeCompare(
+                clientA
+            );
+
+        }
+
+
+        return 0;
+
+    });
+
+
+    const tbody =
+        document.getElementById("casesBody");
+
+
+    visible.forEach(function(row){
+
+        tbody.appendChild(row);
+
+    });
+
+
+    const emptyRow =
+        document.getElementById("emptyRow");
+
+
+    if(emptyRow){
+
+        emptyRow.style.display =
+            visible.length
+                ? "none"
+                : "table-row";
+
+    }
+
+
+    document
+        .getElementById("visibleCount")
+        .textContent =
+        visible.length;
+
+
+    document
+        .getElementById("showingStart")
+        .textContent =
+        visible.length
+            ? 1
+            : 0;
+
+
+    document
+        .getElementById("showingEnd")
+        .textContent =
+        visible.length;
+
+
+    document
+        .getElementById("totalResults")
+        .textContent =
+        visible.length;
+
+}
+
+
+/* =========================================================
+   FILTER EVENTS
+========================================================= */
+
+document
+    .getElementById("searchInput")
+    .addEventListener(
+        "input",
+        applyFilters
+    );
+
+
+document
+    .getElementById("caseTypeFilter")
+    .addEventListener(
+        "change",
+        applyFilters
+    );
+
+
+document
+    .getElementById("statusFilter")
+    .addEventListener(
+        "change",
+        applyFilters
+    );
+
+
+document
+    .getElementById("hearingDateFilter")
+    .addEventListener(
+        "change",
+        applyFilters
+    );
+
+
+document
+    .getElementById("sortFilter")
+    .addEventListener(
+        "change",
+        applyFilters
+    );
+
+
+/* =========================================================
+   STATUS TABS
+========================================================= */
+
+document
+    .querySelectorAll(".status-tab")
+    .forEach(function(button){
+
+        button.addEventListener(
+            "click",
+            function(){
+
+                document
+                    .querySelectorAll(".status-tab")
+                    .forEach(function(tab){
+
+                        tab.classList.remove("active");
+
+                    });
+
+
+                this.classList.add("active");
+
+
+                currentStatus =
+                    this.dataset.status;
+
+
+                applyFilters();
+
+            }
+        );
+
+    });
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+document
+    .getElementById("resetBtn")
+    .addEventListener(
+        "click",
+        function(){
+
+            document
+                .getElementById("searchInput")
+                .value = "";
+
+            document
+                .getElementById("caseTypeFilter")
+                .value = "";
+
+            document
+                .getElementById("statusFilter")
+                .value = "";
+
+            document
+                .getElementById("hearingDateFilter")
+                .value = "";
+
+            document
+                .getElementById("sortFilter")
+                .value = "newest";
+
+
+            currentStatus =
+                "all";
+
+
+            document
+                .querySelectorAll(".status-tab")
+                .forEach(function(tab){
+
+                    tab.classList.remove("active");
+
+                });
+
+
+            const allTab =
+                document.querySelector(
+                    '[data-status="all"]'
+                );
+
+            if(allTab){
+                allTab.classList.add("active");
+            }
+
+
+            applyFilters();
+
+        }
+    );
+
+
+/* =========================================================
+   VIEW CASE
+========================================================= */
+
+document
+    .querySelectorAll(".view-btn")
+    .forEach(function(button){
+
+        button.addEventListener(
+            "click",
+            async function(){
+
+                const id =
+                    this.dataset.id;
+
+
+                try{
+
+                    const response =
+                        await fetch(
+                            `/admin/api/cases/${id}`
+                        );
+
+
+                    const data =
+                        await response.json();
+
+
+                    if(!response.ok){
+
+                        alert(
+                            data.message ||
+                            "Unable to load case."
+                        );
+
+                        return;
+
+                    }
+
+
+                    const c =
+                        data.case;
+
+
+                    document
+                        .getElementById("viewCaseId")
+                        .textContent =
+                        c.case_id || "—";
+
+
+                    document
+                        .getElementById("viewCaseNumber")
+                        .textContent =
+                        c.case_number || "—";
+
+
+                    document
+                        .getElementById("viewCaseTitle")
+                        .textContent =
+                        c.case_title || "—";
+
+
+                    document
+                        .getElementById("viewCaseType")
+                        .textContent =
+                        c.case_type || "—";
+
+
+                    document
+                        .getElementById("viewCourt")
+                        .textContent =
+                        c.court || "—";
+
+
+                    document
+                        .getElementById("viewCourtNumber")
+                        .textContent =
+                        c.court_number || "—";
+
+
+                    document
+                        .getElementById("viewFilingDate")
+                        .textContent =
+                        c.filing_date || "—";
+
+
+                    document
+                        .getElementById("viewStatus")
+                        .textContent =
+                        c.status || "—";
+
+
+                    document
+                        .getElementById("viewClientName")
+                        .textContent =
+                        c.client_name || "—";
+
+
+                    document
+                        .getElementById("viewClientPhone")
+                        .textContent =
+                        c.client_phone || "—";
+
+
+                    document
+                        .getElementById("viewClientEmail")
+                        .textContent =
+                        c.client_email || "—";
+
+
+                    document
+                        .getElementById("viewHearing")
+                        .textContent =
+                        c.next_hearing || "—";
+
+
+                    document
+                        .getElementById("viewHearingTime")
+                        .textContent =
+                        c.hearing_time || "—";
+
+
+                    document
+                        .getElementById("viewOpponent")
+                        .textContent =
+                        c.opponent || "—";
+
+
+                    document
+                        .getElementById("viewOpponentAdvocate")
+                        .textContent =
+                        c.opponent_advocate || "—";
+
+
+                    document
+                        .getElementById("viewDescription")
+                        .textContent =
+                        c.description ||
+                        "No description available.";
+
+
+                    openModal("viewModal");
+
+                }
+                catch(error){
+
+                    console.error(error);
+
+                    alert(
+                        "Server error."
+                    );
+
+                }
+
+            }
+        );
+
+    });
+
+
+/* =========================================================
+   DELETE CASE
+========================================================= */
+
+document
+    .querySelectorAll(".delete-btn")
+    .forEach(function(button){
+
+        button.addEventListener(
+            "click",
+            async function(){
+
+                const id =
+                    this.dataset.id;
+
+
+                if(
+                    !confirm(
+                        "Are you sure you want to delete this case?"
+                    )
+                ){
+
+                    return;
+
+                }
+
+
+                try{
+
+                    const response =
+                        await fetch(
+                            `/admin/api/cases/${id}`,
+                            {
+                                method:"DELETE"
+                            }
+                        );
+
+
+                    const data =
+                        await response.json();
+
+
+                    if(!response.ok){
+
+                        alert(
+                            data.message ||
+                            "Unable to delete case."
+                        );
+
+                        return;
+
+                    }
+
+
+                    alert(
+                        data.message ||
+                        "Case deleted successfully."
+                    );
+
+
+                    location.reload();
+
+                }
+                catch(error){
+
+                    console.error(error);
+
+                    alert(
+                        "Server error."
+                    );
+
+                }
+
+            }
+        );
+
+    });
+
+
+/* =========================================================
+   EDIT CASE
+========================================================= */
+
+document
+    .querySelectorAll(".edit-btn")
+    .forEach(function(button){
+
+        button.addEventListener(
+            "click",
+            async function(){
+
+                const id =
+                    this.dataset.id;
+
+
+                try{
+
+                    const response =
+                        await fetch(
+                            `/admin/api/cases/${id}`
+                        );
+
+
+                    const data =
+                        await response.json();
+
+
+                    if(!response.ok){
+
+                        alert(
+                            data.message ||
+                            "Unable to load case."
+                        );
+
+                        return;
+
+                    }
+
+
+                    const c =
+                        data.case;
+
+
+                    document
+                        .getElementById("editCaseId")
+                        .value =
+                        c._id || "";
+
+
+                    document
+                        .getElementById("caseFormTitle")
+                        .textContent =
+                        "Edit Case";
+
+
+                    document
+                        .getElementById("saveCaseBtn")
+                        .innerHTML =
+                        '<i class="fa-solid fa-check"></i> Update Case';
+
+
+                    document
+                        .getElementById("clientId")
+                        .value =
+                        c.client_id || "";
+
+
+                    document
+                        .getElementById("caseType")
+                        .value =
+                        c.case_type || "";
+
+
+                    document
+                        .getElementById("caseTitle")
+                        .value =
+                        c.case_title || "";
+
+
+                    document
+                        .getElementById("caseNumber")
+                        .value =
+                        c.case_number || "";
+
+
+                    document
+                        .getElementById("court")
+                        .value =
+                        c.court || "";
+
+
+                    document
+                        .getElementById("courtNumber")
+                        .value =
+                        c.court_number || "";
+
+
+                    document
+                        .getElementById("description")
+                        .value =
+                        c.description || "";
+
+
+                    document
+                        .getElementById("filingDate")
+                        .value =
+                        c.filing_date || "";
+
+
+                    document
+                        .getElementById("nextHearing")
+                        .value =
+                        c.next_hearing || "";
+
+
+                    document
+                        .getElementById("hearingTime")
+                        .value =
+                        c.hearing_time || "";
+
+
+                    document
+                        .getElementById("status")
+                        .value =
+                        c.status || "Pending";
+
+
+                    document
+                        .getElementById("opponent")
+                        .value =
+                        c.opponent || "";
+
+
+                    document
+                        .getElementById("opponentAdvocate")
+                        .value =
+                        c.opponent_advocate || "";
+
+
+                    clearValidation();
+
+                    hideFormNotice();
+
+                    setDateLimits();
+
+                    openModal("caseFormModal");
+
+                }
+                catch(error){
+
+                    console.error(error);
+
+                    alert(
+                        "Server error."
+                    );
+
+                }
+
+            }
+        );
+
+    });
+
+
+/* =========================================================
+   SAVE CASE
+========================================================= */
+
+document
+    .getElementById("caseForm")
+    .addEventListener(
+        "submit",
+        async function(event){
+
+            event.preventDefault();
+
+
+            const saveButton =
+                document.getElementById("saveCaseBtn");
+
+
+            const isValid =
+                await validateCaseForm();
+
+
+            if(!isValid){
+
+                showFormNotice(
+                    "Please correct the highlighted fields before saving."
+                );
+
+                return;
+
+            }
+
+
+            const editId =
+                document
+                    .getElementById("editCaseId")
+                    .value
+                    .trim();
+
+
+            const payload = {
+
+                client_id:
+                    document
+                        .getElementById("clientId")
+                        .value
+                        .trim(),
+
+                case_title:
+                    document
+                        .getElementById("caseTitle")
+                        .value
+                        .trim(),
+
+                case_number:
+                    document
+                        .getElementById("caseNumber")
+                        .value
+                        .trim(),
+
+                case_type:
+                    document
+                        .getElementById("caseType")
+                        .value
+                        .trim(),
+
+                court:
+                    document
+                        .getElementById("court")
+                        .value
+                        .trim(),
+
+                court_number:
+                    document
+                        .getElementById("courtNumber")
+                        .value
+                        .trim(),
+
+                description:
+                    document
+                        .getElementById("description")
+                        .value
+                        .trim(),
+
+                filing_date:
+                    document
+                        .getElementById("filingDate")
+                        .value
+                        .trim(),
+
+                next_hearing:
+                    document
+                        .getElementById("nextHearing")
+                        .value
+                        .trim(),
+
+                hearing_time:
+                    document
+                        .getElementById("hearingTime")
+                        .value
+                        .trim(),
+
+                status:
+                    document
+                        .getElementById("status")
+                        .value
+                        .trim(),
+
+                opponent:
+                    document
+                        .getElementById("opponent")
+                        .value
+                        .trim(),
+
+                opponent_advocate:
+                    document
+                        .getElementById("opponentAdvocate")
+                        .value
+                        .trim()
+
+            };
+
+
+            let url =
+                "/admin/api/cases";
+
+
+            let method =
+                "POST";
+
+
+            if(editId){
+
+                url =
+                    `/admin/api/cases/${editId}`;
+
+                method =
+                    "PUT";
+
+            }
+
+
+            saveButton.disabled = true;
+
+            saveButton.style.opacity = "0.6";
+
+            saveButton.innerHTML =
+                '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+
+
+            try{
+
+                const response =
+                    await fetch(
+                        url,
+                        {
+                            method:method,
+
+                            headers:{
+                                "Content-Type":
+                                    "application/json"
+                            },
+
+                            body:
+                                JSON.stringify(payload)
+                        }
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                if(!response.ok){
+
+                    showFormNotice(
+                        data.message ||
+                        "Unable to save case."
+                    );
+
+                    saveButton.disabled = false;
+
+                    saveButton.style.opacity = "1";
+
+                    saveButton.innerHTML =
+                        editId
+                            ? '<i class="fa-solid fa-check"></i> Update Case'
+                            : '<i class="fa-solid fa-check"></i> Save Case';
+
+                    return;
+
+                }
+
+
+                showFormNotice(
+                    data.message ||
+                    "Case saved successfully.",
+                    "success"
+                );
+
+
+                setTimeout(
+                    function(){
+
+                        closeModal("caseFormModal");
+
+                        location.reload();
+
+                    },
+                    500
+                );
+
+            }
+            catch(error){
+
+                console.error(error);
+
+                showFormNotice(
+                    "Server error. Please try again."
+                );
+
+                saveButton.disabled = false;
+
+                saveButton.style.opacity = "1";
+
+                saveButton.innerHTML =
+                    editId
+                        ? '<i class="fa-solid fa-check"></i> Update Case'
+                        : '<i class="fa-solid fa-check"></i> Save Case';
+
+            }
+
+        }
+    );
+
+
+/* =========================================================
+   INITIAL
+========================================================= */
+
+setDateLimits();
+
+applyFilters();
+
+</script>
+
+</body>
+
+</html>

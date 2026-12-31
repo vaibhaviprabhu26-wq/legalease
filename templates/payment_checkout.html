@@ -1,0 +1,103 @@
+ 
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width:650px;margin:40px auto;padding:25px;border:1px solid #ddd;border-radius:12px;font-family:Arial,sans-serif;">
+    <h1>Online Payment</h1>
+
+    {% set amount = appointment.get('payment_amount', 0)|float %}
+
+    <p><strong>Appointment:</strong> {{ appointment.get('appointment_id', '—') }}</p>
+    <p><strong>Date:</strong> {{ appointment.get('appointment_date', '—') }}</p>
+    <p><strong>Amount to Pay:</strong> ₹{{ "%.2f"|format(amount) }}</p>
+
+    <hr>
+
+    <p><strong>Payment Method:</strong>
+        {% if payment_mode == 'UPI' %}
+            UPI
+        {% elif payment_mode == 'CARD' %}
+            Debit / Credit Card
+        {% else %}
+            Net Banking
+        {% endif %}
+    </p>
+
+    <p>Enter your payment details in the secure Razorpay checkout window.</p>
+
+    <button id="payButton" type="button" style="padding:12px 22px;background:#222;color:white;border:0;border-radius:6px;cursor:pointer;">
+        Pay ₹{{ "%.2f"|format(amount) }}
+    </button>
+
+    <p style="margin-top:20px;">
+        <a href="{{ url_for('auth.payments_page') }}">Cancel and return to My Payments</a>
+    </p>
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+const payButton = document.getElementById("payButton");
+
+payButton.addEventListener("click", function () {
+    if (typeof Razorpay === "undefined") {
+        alert("Payment service could not load. Check your internet connection.");
+        return;
+    }
+
+    const options = {
+        key: {{ razorpay_key_id|tojson }},
+        amount: {{ razorpay_order.amount|int }},
+        currency: {{ razorpay_order.currency|tojson }},
+        name: "LegalEase",
+        description: "Advocate Appointment Payment",
+        order_id: {{ razorpay_order.id|tojson }},
+        prefill: {
+            contact: {{ payment_contact|tojson }}
+        },
+        theme: {
+            color: "#222222"
+        },
+        handler: async function (response) {
+            try {
+                const result = await fetch("{{ url_for('auth.verify_payment') }}", {
+                    method: "POST",
+                    headers: {"Content-Type": "application/json"},
+                    body: JSON.stringify({
+                        appointment_id: {{ appointment._id|string|tojson }},
+                        razorpay_payment_id: response.razorpay_payment_id,
+                        razorpay_order_id: response.razorpay_order_id,
+                        razorpay_signature: response.razorpay_signature
+                    })
+                });
+
+                const data = await result.json();
+
+                if (result.ok && data.success) {
+                    alert("Payment successful!");
+                    window.location.href = "{{ url_for('auth.payments_page') }}";
+                } else {
+                    alert(data.message || "Payment verification failed. Please contact the admin.");
+                }
+            } catch (error) {
+                alert("Unable to verify payment right now. Please contact the admin before trying again.");
+            }
+        },
+        modal: {
+            ondismiss: function () {
+                payButton.disabled = false;
+                payButton.textContent = "Pay ₹{{ '%.2f'|format(amount) }}";
+            }
+        }
+    };
+
+    payButton.disabled = true;
+    payButton.textContent = "Opening secure checkout...";
+    const checkout = new Razorpay(options);
+    checkout.on("payment.failed", function () {
+        alert("Payment failed. Please try again.");
+        payButton.disabled = false;
+        payButton.textContent = "Pay ₹{{ '%.2f'|format(amount) }}";
+    });
+    checkout.open();
+});
+</script>
+{% endblock %}

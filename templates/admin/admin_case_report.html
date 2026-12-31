@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+>
+
+<title>
+Case Report | LegalEase
+</title>
+
+<link
+rel="preconnect"
+href="https://fonts.googleapis.com"
+>
+
+<link
+rel="preconnect"
+href="https://fonts.googleapis.com"
+crossorigin
+>
+
+<link
+href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+rel="stylesheet"
+>
+
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+
+    font-family:"DM Sans",sans-serif;
+
+    background:#f4f4f4;
+
+    color:#151515;
+}
+
+
+/* =========================================================
+   TOP
+========================================================= */
+
+.report-top{
+
+    background:#111;
+
+    color:white;
+
+    padding:20px 38px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+}
+
+.brand{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+}
+
+.brand-icon{
+
+    width:42px;
+    height:42px;
+
+    border:1px solid #d4af37;
+
+    border-radius:10px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    color:#d4af37;
+}
+
+.brand-name{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:22px;
+
+    font-weight:700;
+}
+
+.brand-name span{
+    color:#d4af37;
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.report-actions{
+
+    display:flex;
+
+    gap:10px;
+}
+
+.action-btn{
+
+    height:42px;
+
+    padding:0 16px;
+
+    border-radius:9px;
+
+    border:1px solid #444;
+
+    background:#191919;
+
+    color:white;
+
+    cursor:pointer;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    font-weight:600;
+}
+
+.action-btn:hover{
+
+    background:#d4af37;
+
+    color:#111;
+
+    border-color:#d4af37;
+}
+
+.action-btn.back{
+
+    background:white;
+
+    color:#111;
+}
+
+
+/* =========================================================
+   REPORT
+========================================================= */
+
+.report-wrapper{
+
+    max-width:1180px;
+
+    margin:30px auto;
+
+    padding:0 20px;
+}
+
+.report-paper{
+
+    background:white;
+
+    border:1px solid #e2e2e2;
+
+    border-radius:16px;
+
+    box-shadow:
+        0 10px 35px rgba(0,0,0,.07);
+
+    overflow:hidden;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.report-header{
+
+    padding:35px;
+
+    border-bottom:1px solid #eee;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    gap:30px;
+}
+
+.report-label{
+
+    color:#d4af37;
+
+    font-size:11px;
+
+    font-weight:700;
+
+    letter-spacing:2px;
+
+    text-transform:uppercase;
+
+    margin-bottom:8px;
+}
+
+.report-title{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:34px;
+
+    margin-bottom:8px;
+}
+
+.report-number{
+
+    color:#777;
+
+    font-size:14px;
+}
+
+.report-date{
+
+    text-align:right;
+
+    color:#888;
+
+    font-size:12px;
+}
+
+.report-date strong{
+
+    display:block;
+
+    color:#111;
+
+    font-size:14px;
+
+    margin-top:4px;
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.report-content{
+    padding:35px;
+}
+
+
+/* =========================================================
+   SECTION
+========================================================= */
+
+.report-section{
+
+    margin-bottom:32px;
+}
+
+.section-title{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    font-size:17px;
+
+    font-weight:700;
+
+    padding-bottom:13px;
+
+    border-bottom:2px solid #111;
+
+    margin-bottom:18px;
+}
+
+.section-title i{
+    color:#d4af37;
+}
+
+
+/* =========================================================
+   GRID
+========================================================= */
+
+.info-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:12px;
+}
+
+.info-item{
+
+    border:1px solid #eee;
+
+    border-radius:10px;
+
+    padding:15px 16px;
+
+    background:#fafafa;
+}
+
+.info-label{
+
+    color:#999;
+
+    font-size:10px;
+
+    text-transform:uppercase;
+
+    letter-spacing:.7px;
+
+    margin-bottom:5px;
+}
+
+.info-value{
+
+    font-size:14px;
+
+    font-weight:600;
+
+    word-break:break-word;
+}
+
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+.status{
+
+    display:inline-flex;
+
+    padding:6px 11px;
+
+    border-radius:20px;
+
+    background:#f7efd5;
+
+    color:#9a7815;
+
+    font-size:11px;
+
+    font-weight:700;
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.description{
+
+    border:1px solid #eee;
+
+    background:#fafafa;
+
+    border-radius:10px;
+
+    padding:18px;
+
+    font-size:13px;
+
+    line-height:1.7;
+
+    color:#555;
+
+}
+
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.table-wrapper{
+
+    overflow-x:auto;
+}
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    min-width:700px;
+}
+
+th{
+
+    background:#111;
+
+    color:white;
+
+    text-align:left;
+
+    padding:13px 15px;
+
+    font-size:11px;
+
+    font-weight:700;
+}
+
+td{
+
+    padding:14px 15px;
+
+    border-bottom:1px solid #eee;
+
+    font-size:12px;
+
+    color:#555;
+
+    vertical-align:middle;
+}
+
+tr:last-child td{
+    border-bottom:none;
+}
+
+
+/* =========================================================
+   DOCUMENT STATUS
+========================================================= */
+
+.document-status{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:6px;
+
+    padding:5px 10px;
+
+    border-radius:20px;
+
+    background:#e5f5eb;
+
+    color:#28794f;
+
+    font-size:10px;
+
+    font-weight:700;
+}
+
+.document-status-dot{
+
+    width:6px;
+
+    height:6px;
+
+    border-radius:50%;
+
+    background:#2d9460;
+}
+
+.document-status.unavailable{
+
+    background:#fae5e5;
+
+    color:#a63838;
+}
+
+.document-status.unavailable
+.document-status-dot{
+
+    background:#d14a4a;
+}
+
+
+/* =========================================================
+   EMPTY
+========================================================= */
+
+.empty{
+
+    padding:25px;
+
+    text-align:center;
+
+    border:1px dashed #ddd;
+
+    border-radius:10px;
+
+    color:#999;
+
+    font-size:12px;
+}
+
+
+/* =========================================================
+   SUMMARY
+========================================================= */
+
+.summary-box{
+
+    background:#111;
+
+    color:white;
+
+    border-radius:13px;
+
+    padding:23px;
+
+    line-height:1.7;
+
+    font-size:13px;
+}
+
+.summary-box strong{
+    color:#d4af37;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.report-footer{
+
+    border-top:1px solid #eee;
+
+    padding:22px 35px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    color:#999;
+
+    font-size:11px;
+}
+
+
+/* =========================================================
+   PRINT
+========================================================= */
+
+@media print{
+
+    body{
+        background:white;
+    }
+
+    .report-top{
+        display:none;
+    }
+
+    .report-wrapper{
+
+        max-width:none;
+
+        margin:0;
+
+        padding:0;
+    }
+
+    .report-paper{
+
+        box-shadow:none;
+
+        border:none;
+
+        border-radius:0;
+    }
+
+    .report-section{
+        break-inside:avoid;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:700px){
+
+    .report-top{
+
+        padding:15px;
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:15px;
+    }
+
+    .report-actions{
+        width:100%;
+    }
+
+    .action-btn{
+
+        flex:1;
+
+        justify-content:center;
+    }
+
+    .report-header{
+
+        padding:24px;
+
+        flex-direction:column;
+    }
+
+    .report-date{
+        text-align:left;
+    }
+
+    .report-content{
+        padding:24px;
+    }
+
+    .info-grid{
+        grid-template-columns:1fr;
+    }
+
+    .report-title{
+        font-size:28px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     TOP BAR
+========================================================= -->
+
+<div class="report-top">
+
+
+    <div class="brand">
+
+        <div class="brand-icon">
+
+            <i class="fa-solid fa-scale-balanced"></i>
+
+        </div>
+
+        <div class="brand-name">
+            Legal<span>Ease</span>
+        </div>
+
+    </div>
+
+
+    <div class="report-actions">
+
+
+        <button
+            class="action-btn back"
+            onclick="history.back()"
+            type="button"
+        >
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Back
+
+        </button>
+
+
+        <button
+            class="action-btn"
+            onclick="window.print()"
+            type="button"
+        >
+
+            <i class="fa-solid fa-print"></i>
+
+            Print Report
+
+        </button>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- =========================================================
+     REPORT
+========================================================= -->
+
+<div class="report-wrapper">
+
+
+<div class="report-paper">
+
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <div class="report-header">
+
+
+        <div>
+
+
+            <div class="report-label">
+                LegalEase • Advocate Report
+            </div>
+
+
+            <h1 class="report-title">
+                Complete Case Report
+            </h1>
+
+
+            <div class="report-number">
+
+                Case ID:
+
+                <strong>
+                    {{ case.case_id or '—' }}
+                </strong>
+
+                &nbsp; | &nbsp;
+
+                Case Number:
+
+                <strong>
+                    {{ case.case_number or '—' }}
+                </strong>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="report-date">
+
+            Report Generated
+
+            <strong>
+
+                {{ report.generated_at.strftime('%d %b %Y, %I:%M %p') }}
+
+            </strong>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="report-content">
+
+
+        <!-- =================================================
+             CASE INFORMATION
+        ================================================== -->
+
+        <section class="report-section">
+
+
+            <div class="section-title">
+
+                <i class="fa-solid fa-scale-balanced"></i>
+
+                Case Information
+
+            </div>
+
+
+            <div class="info-grid">
+
+
+                <div class="info-item">
+
+                    <div class="info-label">
+                        Case Title
+                    </div>
+
+                    <div class="info-value">
+                        {{ case.case_title or '—' }}
+                    </div>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <div class="info-label">
+                        Case Number
+                    </div>
+
+                    <div class="info-value">
+                        {{ case.case_number or '—' }}
+                    </div>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <div class="info-label">
+                        Case Type
+                    </div>
+
+                    <div class="info-value">
+                        {{ case.case_type or '—' }}
+                    </div>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <div class="info-label">
+                        Status
+                    </div>
+
+                    <div class="info-value">
+
+                        <span class="status">
+                            {{ case.status or 'Active' }}
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <div class="info-label">
+                        Court
+                    </div>
+
+                    <div class="info-value">
+                        {{ case.court or '—' }}
+                    </div>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <div class="info-label">
+                        Court Number
+                    </div>
+
+                    <div class="info-value">
+                        {{ case.court_number or '—' }}
+                    </div>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <div class="info-label">
+                        Filing Date
+                    </div>
+
+                    <div class="info-value">
+                        {{ case.filing_date or '—' }}
+                    </div>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <div class="info-label">
+                        Next Hearing
+                    </div>
+
+                    <div class="info-value">
+
+                        {% if case.next_hearing %}
+
+                            {{ case.next_hearing }}
+
+                            {% if case.hearing_time %}
+
+                                &nbsp; • &nbsp;
+
+                                {{ case.hearing_time }}
+
+                            {% endif %}
+
+                        {% else %}
+
+                            No upcoming hearing scheduled
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <div class="info-label">
+                        Opponent
+                    </div>
+
+                    <div class="info-value">
+                        {{ case.opponent or 'Not specified' }}
+                    </div>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <div class="info-label">
+                        Opponent Advocate
+                    </div>
+
+                    <div class="info-value">
+                        {{ case.opponent_advocate or 'Not specified' }}
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =================================================
+             CLIENT INFORMATION
+        ================================================== -->
+
+        <section class="report-section">
+
+
+            <div class="section-title">
+
+                <i class="fa-solid fa-user"></i>
+
+                Client Information
+
+            </div>
+
+
+            <div class="info-grid">
+
+
+                <div class="info-item">
+
+                    <div class="info-label">
+                        Client Name
+                    </div>
+
+                    <div class="info-value">
+                        {{ report.client.name or 'Not available' }}
+                    </div>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <div class="info-label">
+                        Phone
+                    </div>
+
+                    <div class="info-value">
+                        {{ report.client.phone or 'Not available' }}
+                    </div>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <div class="info-label">
+                        Email
+                    </div>
+
+                    <div class="info-value">
+                        {{ report.client.email or 'Not available' }}
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =================================================
+             DESCRIPTION
+        ================================================== -->
+
+        <section class="report-section">
+
+
+            <div class="section-title">
+
+                <i class="fa-solid fa-align-left"></i>
+
+                Case Description
+
+            </div>
+
+
+            <div class="description">
+
+                {{ case.description or 'No case description available.' }}
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =================================================
+             HEARING HISTORY
+        ================================================== -->
+
+        <section class="report-section">
+
+
+            <div class="section-title">
+
+                <i class="fa-solid fa-gavel"></i>
+
+                Complete Hearing History
+
+            </div>
+
+
+            {% if case_hearings %}
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Date
+                            </th>
+
+                            <th>
+                                Time
+                            </th>
+
+                            <th>
+                                Court
+                            </th>
+
+                            <th>
+                                Purpose
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Notes
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+
+                    {% for hearing in case_hearings %}
+
+
+                        <tr>
+
+
+                            <td>
+                                {{ hearing.hearing_date or 'Date not recorded' }}
+                            </td>
+
+
+                            <td>
+                                {{ hearing.hearing_time or 'Time not recorded' }}
+                            </td>
+
+
+                            <td>
+                                {{ hearing.court or case.court or 'Court not specified' }}
+                            </td>
+
+
+                            <td>
+                                {{ hearing.purpose or 'Hearing' }}
+                            </td>
+
+
+                            <td>
+                                {{ hearing.status or 'Scheduled' }}
+                            </td>
+
+
+                            <td>
+                                {{ hearing.notes or 'No notes added' }}
+                            </td>
+
+
+                        </tr>
+
+
+                    {% endfor %}
+
+
+                    </tbody>
+
+
+                </table>
+
+            </div>
+
+
+            {% else %}
+
+
+                <div class="empty">
+
+                    <i class="fa-solid fa-gavel"></i>
+
+                    &nbsp;
+
+                    No hearing history available.
+
+                </div>
+
+
+            {% endif %}
+
+
+        </section>
+
+
+        <!-- =================================================
+             DOCUMENTS
+        ================================================== -->
+
+        <section class="report-section">
+
+
+            <div class="section-title">
+
+                <i class="fa-regular fa-folder-open"></i>
+
+                Case Documents
+
+            </div>
+
+
+            {% if case_documents %}
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Document
+                            </th>
+
+                            <th>
+                                Type
+                            </th>
+
+                            <th>
+                                Added On
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+
+                    {% for document in case_documents %}
+
+
+                        <tr>
+
+
+                            <!-- DOCUMENT -->
+
+                            <td>
+
+                                {{ document.file_name or
+                                   document.filename or
+                                   document.name or
+                                   'Document' }}
+
+                            </td>
+
+
+                            <!-- TYPE -->
+
+                            <td>
+
+                                {{ document.document_type or
+                                   document.file_type or
+                                   document.type or
+                                   'Legal Document' }}
+
+                            </td>
+
+
+                            <!-- ADDED ON -->
+
+                            <td>
+
+
+                                {% if document.uploaded_at %}
+
+                                    {{ document.uploaded_at }}
+
+                                {% elif document.created_at %}
+
+                                    {{ document.created_at }}
+
+                                {% elif document.added_at %}
+
+                                    {{ document.added_at }}
+
+                                {% elif document.upload_date %}
+
+                                    {{ document.upload_date }}
+
+                                {% elif document.uploaded_date %}
+
+                                    {{ document.uploaded_date }}
+
+                                {% else %}
+
+                                    Date not recorded
+
+                                {% endif %}
+
+
+                            </td>
+
+
+                            <!-- STATUS -->
+
+                            <td>
+
+
+                                {% if document.available is defined %}
+
+
+                                    {% if document.available %}
+
+                                        <span class="document-status">
+
+                                            <span class="document-status-dot"></span>
+
+                                            Available
+
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="document-status unavailable">
+
+                                            <span class="document-status-dot"></span>
+
+                                            File unavailable
+
+                                        </span>
+
+                                    {% endif %}
+
+
+                                {% else %}
+
+
+                                    <span class="document-status">
+
+                                        <span class="document-status-dot"></span>
+
+                                        Available
+
+                                    </span>
+
+
+                                {% endif %}
+
+
+                            </td>
+
+
+                        </tr>
+
+
+                    {% endfor %}
+
+
+                    </tbody>
+
+
+                </table>
+
+            </div>
+
+
+            {% else %}
+
+
+                <div class="empty">
+
+                    <i class="fa-regular fa-folder-open"></i>
+
+                    &nbsp;
+
+                    No documents uploaded for this case.
+
+                </div>
+
+
+            {% endif %}
+
+
+        </section>
+
+
+        <!-- =================================================
+             RELATED APPOINTMENTS
+        ================================================== -->
+
+        <section class="report-section">
+
+
+            <div class="section-title">
+
+                <i class="fa-regular fa-calendar-check"></i>
+
+                Related Appointments
+
+            </div>
+
+
+            {% if case_appointments %}
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Appointment ID
+                            </th>
+
+                            <th>
+                                Date
+                            </th>
+
+                            <th>
+                                Time
+                            </th>
+
+                            <th>
+                                Type
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+
+                    {% for appointment in case_appointments %}
+
+
+                        <tr>
+
+
+                            <td>
+
+                                {{ appointment.appointment_id
+                                   or appointment._id
+                                   or 'Appointment' }}
+
+                            </td>
+
+
+                            <td>
+
+                                {{ appointment.appointment_date
+                                   or 'Date not recorded' }}
+
+                            </td>
+
+
+                            <td>
+
+                                {{ appointment.appointment_time
+                                   or 'Time not recorded' }}
+
+                            </td>
+
+
+                            <td>
+
+                                {{ appointment.case_type
+                                   or appointment.case_category
+                                   or 'Appointment' }}
+
+                            </td>
+
+
+                            <td>
+
+                                {{ appointment.status
+                                   or 'Booked' }}
+
+                            </td>
+
+
+                        </tr>
+
+
+                    {% endfor %}
+
+
+                    </tbody>
+
+
+                </table>
+
+            </div>
+
+
+            {% else %}
+
+
+                <div class="empty">
+
+                    <i class="fa-regular fa-calendar"></i>
+
+                    &nbsp;
+
+                    No related appointments available.
+
+                </div>
+
+
+            {% endif %}
+
+
+        </section>
+
+
+        <!-- =================================================
+             SUMMARY
+        ================================================== -->
+
+        <section class="report-section">
+
+
+            <div class="section-title">
+
+                <i class="fa-solid fa-file-lines"></i>
+
+                Case Summary
+
+            </div>
+
+
+            <div class="summary-box">
+
+
+                <strong>
+                    {{ case.case_title or 'This case' }}
+                </strong>
+
+
+                is currently recorded with status
+
+
+                <strong>
+                    {{ case.status or 'Active' }}
+                </strong>.
+
+
+                The case was filed on
+
+
+                <strong>
+                    {{ case.filing_date or 'Date not recorded' }}
+                </strong>
+
+
+                {% if case.next_hearing %}
+
+
+                    and the next hearing is scheduled for
+
+
+                    <strong>
+                        {{ case.next_hearing }}
+                    </strong>
+
+
+                    {% if case.hearing_time %}
+
+                        at
+
+                        <strong>
+                            {{ case.hearing_time }}
+                        </strong>
+
+                    {% endif %}
+
+
+                {% else %}
+
+
+                    and no upcoming hearing is currently scheduled.
+
+
+                {% endif %}
+
+
+                The complete hearing history, available case documents
+                and related appointments are included above.
+
+
+            </div>
+
+
+        </section>
+
+
+    </div>
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <div class="report-footer">
+
+
+        <span>
+            LegalEase • Advocate Case Management System
+        </span>
+
+
+        <span>
+            Confidential Case Report
+        </span>
+
+
+    </div>
+
+
+</div>
+
+
+</div>
+
+
+</body>
+
+</html>

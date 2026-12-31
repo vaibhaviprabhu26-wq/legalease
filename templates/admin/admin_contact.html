@@ -1,0 +1,4187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Messages | LegalEase Admin</title>
+
+    <!-- =====================================================
+         GOOGLE FONTS
+    ====================================================== -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+
+
+    <!-- =====================================================
+         FONT AWESOME
+    ====================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+<style>
+
+/* =========================================================
+   ROOT
+========================================================= */
+
+:root {
+
+    --black: #111111;
+    --black-soft: #1b1b1b;
+
+    --gold: #d4af37;
+    --gold-dark: #a9851e;
+    --gold-light: #faf5e3;
+
+    --white: #ffffff;
+    --background: #f5f5f5;
+
+    --border: #e7e7e7;
+
+    --text: #171717;
+    --muted: #8b8b8b;
+
+    --green: #2d9460;
+    --green-light: #e5f5eb;
+
+    --red: #d34d4d;
+    --red-light: #fae5e5;
+
+    --blue: #4d79a8;
+    --blue-light: #e8f0fa;
+
+    --shadow: 0 8px 30px rgba(0, 0, 0, 0.055);
+
+    --sidebar-width: 285px;
+}
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+}
+
+html {
+
+    scroll-behavior: smooth;
+}
+
+body {
+
+    font-family:
+        "DM Sans",
+        sans-serif;
+
+    background:
+        var(--background);
+
+    color:
+        var(--text);
+
+    min-height: 100vh;
+}
+
+a {
+
+    text-decoration: none;
+
+    color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+
+    font-family: inherit;
+}
+
+button {
+
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.sidebar {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width:
+        var(--sidebar-width);
+
+    height: 100vh;
+
+    background:
+        var(--black);
+
+    color: white;
+
+    display: flex;
+
+    flex-direction: column;
+
+    z-index: 1000;
+
+    padding:
+        28px 16px 20px;
+
+    overflow-y: auto;
+}
+
+.sidebar::-webkit-scrollbar {
+
+    width: 0;
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.logo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    padding:
+        0 13px 35px;
+}
+
+.logo-icon {
+
+    width: 46px;
+    height: 46px;
+
+    border:
+        1px solid
+        var(--gold);
+
+    border-radius: 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color:
+        var(--gold);
+
+    font-size: 22px;
+}
+
+.logo-text {
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    font-size: 24px;
+
+    font-weight: 700;
+
+    color: white;
+}
+
+.logo-text span {
+
+    color:
+        var(--gold);
+}
+
+
+/* =========================================================
+   SIDEBAR SECTION
+========================================================= */
+
+.sidebar-section {
+
+    margin-bottom: 28px;
+}
+
+.sidebar-title {
+
+    color: #777;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.7px;
+
+    padding:
+        0 14px 10px;
+
+    text-transform: uppercase;
+}
+
+
+/* =========================================================
+   NAV
+========================================================= */
+
+.nav-list {
+
+    list-style: none;
+}
+
+.nav-item {
+
+    margin-bottom: 5px;
+}
+
+.nav-link {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    min-height: 48px;
+
+    padding:
+        0 15px;
+
+    border-radius: 11px;
+
+    color: #dddddd;
+
+    font-size: 15px;
+
+    font-weight: 500;
+
+    transition:
+        0.25s ease;
+}
+
+.nav-link i {
+
+    width: 22px;
+
+    text-align: center;
+
+    font-size: 16px;
+
+    color: #d7d7d7;
+
+    transition:
+        0.25s ease;
+}
+
+.nav-link:hover {
+
+    background:
+        rgba(255,255,255,.07);
+
+    color: white;
+}
+
+.nav-link:hover i {
+
+    color:
+        var(--gold);
+}
+
+.nav-link.active {
+
+    background:
+        var(--gold);
+
+    color:
+        #111111;
+
+    font-weight: 700;
+
+    box-shadow:
+        0 8px 20px
+        rgba(212,175,55,.20);
+}
+
+.nav-link.active i {
+
+    color:
+        #111111;
+}
+
+
+/* =========================================================
+   BADGE
+========================================================= */
+
+.nav-badge {
+
+    margin-left: auto;
+
+    min-width: 23px;
+    height: 23px;
+
+    padding:
+        0 7px;
+
+    border-radius: 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+        var(--gold);
+
+    color:
+        #111111;
+
+    font-size: 11px;
+
+    font-weight: 700;
+}
+
+.nav-link.active .nav-badge {
+
+    background:
+        #111111;
+
+    color:
+        var(--gold);
+}
+
+
+/* =========================================================
+   SIDEBAR BOTTOM
+========================================================= */
+
+.sidebar-bottom {
+
+    margin-top: auto;
+
+    padding-top: 20px;
+
+    border-top:
+        1px solid #303030;
+}
+
+.logout-link:hover {
+
+    background:
+        rgba(217,76,76,.10);
+
+    color:
+        #ff8585;
+}
+
+.logout-link:hover i {
+
+    color:
+        #ff8585;
+}
+
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+.main-area {
+
+    margin-left:
+        var(--sidebar-width);
+
+    min-height: 100vh;
+}
+
+
+/* =========================================================
+   TOPBAR
+========================================================= */
+
+.topbar {
+
+    height: 90px;
+
+    background: white;
+
+    border-bottom:
+        1px solid
+        var(--border);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding:
+        0 38px;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 500;
+}
+
+.topbar-left {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+}
+
+.breadcrumb {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    font-size: 14px;
+}
+
+.breadcrumb .muted {
+
+    color:
+        #929292;
+}
+
+.breadcrumb .arrow {
+
+    color:
+        #b7b7b7;
+}
+
+.breadcrumb .current {
+
+    font-weight:
+        700;
+}
+
+
+/* =========================================================
+   TOPBAR RIGHT
+========================================================= */
+
+.topbar-right {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 22px;
+}
+
+
+/* =========================================================
+   NOTIFICATION
+========================================================= */
+
+.notification-btn {
+
+    position: relative;
+
+    width: 44px;
+    height: 44px;
+
+    border:
+        1px solid
+        var(--border);
+
+    background: white;
+
+    border-radius: 13px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 17px;
+
+    color:
+        #222;
+
+    transition:
+        .2s;
+}
+
+.notification-btn:hover {
+
+    color:
+        var(--gold);
+
+    border-color:
+        var(--gold);
+}
+
+.notification-dot {
+
+    position: absolute;
+
+    top: 8px;
+    right: 8px;
+
+    width: 7px;
+    height: 7px;
+
+    background:
+        var(--gold);
+
+    border-radius: 50%;
+
+    border:
+        2px solid white;
+}
+
+.notification-count {
+
+    position: absolute;
+
+    top: -7px;
+    right: -7px;
+
+    min-width: 21px;
+    height: 21px;
+
+    padding:
+        0 5px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+        var(--gold);
+
+    color:
+        #111;
+
+    border-radius: 50%;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    border:
+        2px solid white;
+}
+
+
+/* =========================================================
+   ADMIN PROFILE
+========================================================= */
+
+.admin-profile {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+.admin-avatar {
+
+    width: 44px;
+    height: 44px;
+
+    background:
+        var(--black);
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color:
+        var(--gold);
+}
+
+.admin-info {
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+.admin-name {
+
+    font-size: 14px;
+
+    font-weight: 700;
+}
+
+.admin-role {
+
+    font-size: 12px;
+
+    color:
+        var(--muted);
+
+    margin-top: 2px;
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.content {
+
+    padding: 38px;
+}
+
+
+/* =========================================================
+   PAGE HEADING
+========================================================= */
+
+.page-heading {
+
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: space-between;
+
+    margin-bottom: 28px;
+}
+
+.heading-label {
+
+    color:
+        var(--gold);
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.7px;
+
+    text-transform: uppercase;
+
+    margin-bottom: 6px;
+}
+
+.page-title {
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    font-size: 38px;
+
+    line-height: 1.15;
+}
+
+.page-subtitle {
+
+    color:
+        var(--muted);
+
+    font-size: 14px;
+
+    margin-top: 8px;
+}
+
+
+/* =========================================================
+   STATISTICS
+========================================================= */
+
+.stats-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 16px;
+
+    margin-bottom: 22px;
+}
+
+.stat-card {
+
+    background:
+        white;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 15px;
+
+    padding: 20px;
+
+    box-shadow:
+        var(--shadow);
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+.stat-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 4px;
+    height: 100%;
+
+    background:
+        var(--gold);
+}
+
+.stat-card.blue::before {
+
+    background:
+        var(--blue);
+}
+
+.stat-card.green::before {
+
+    background:
+        var(--green);
+}
+
+.stat-top {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+}
+
+.stat-title {
+
+    color:
+        var(--muted);
+
+    font-size: 12px;
+}
+
+.stat-icon {
+
+    width: 40px;
+    height: 40px;
+
+    border-radius: 10px;
+
+    background:
+        var(--gold-light);
+
+    color:
+        var(--gold);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+.stat-card.blue .stat-icon {
+
+    background:
+        var(--blue-light);
+
+    color:
+        var(--blue);
+}
+
+.stat-card.green .stat-icon {
+
+    background:
+        var(--green-light);
+
+    color:
+        var(--green);
+}
+
+.stat-number {
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    font-size: 30px;
+
+    font-weight: 700;
+
+    margin-top: 13px;
+}
+
+
+/* =========================================================
+   MESSAGE CARD
+========================================================= */
+
+.message-card {
+
+    background:
+        white;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 17px;
+
+    box-shadow:
+        var(--shadow);
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   FILTER
+========================================================= */
+
+.filter-bar {
+
+    padding:
+        19px 22px;
+
+    border-bottom:
+        1px solid
+        var(--border);
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+}
+
+.search-box {
+
+    position: relative;
+
+    flex: 1;
+
+    min-width: 250px;
+}
+
+.search-box i {
+
+    position: absolute;
+
+    left: 14px;
+    top: 50%;
+
+    transform:
+        translateY(-50%);
+
+    color:
+        #aaa;
+
+    font-size: 13px;
+}
+
+.search-input {
+
+    width: 100%;
+
+    height: 43px;
+
+    padding:
+        0 13px 0 39px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 10px;
+
+    outline: none;
+
+    background:
+        #fafafa;
+
+    font-size: 12px;
+
+    transition:
+        .2s;
+}
+
+.search-input:focus {
+
+    border-color:
+        var(--gold);
+
+    background:
+        white;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(212,175,55,.07);
+}
+
+.filter-select {
+
+    height: 43px;
+
+    min-width: 145px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 10px;
+
+    padding:
+        0 12px;
+
+    background:
+        #fafafa;
+
+    outline: none;
+
+    color:
+        #555;
+
+    font-size: 11px;
+}
+
+.filter-select:focus {
+
+    border-color:
+        var(--gold);
+
+    background:
+        white;
+}
+
+.reset-btn {
+
+    width: 43px;
+    height: 43px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 10px;
+
+    background:
+        white;
+
+    color:
+        #777;
+
+    transition:
+        .2s;
+}
+
+.reset-btn:hover {
+
+    color:
+        var(--gold);
+
+    border-color:
+        var(--gold);
+
+    background:
+        var(--gold-light);
+}
+
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.table-wrapper {
+
+    overflow-x:
+        auto;
+}
+
+.contact-table {
+
+    width: 100%;
+
+    border-collapse:
+        collapse;
+
+    min-width:
+        1000px;
+}
+
+.contact-table th {
+
+    background:
+        var(--black);
+
+    color:
+        white;
+
+    text-align:
+        left;
+
+    padding:
+        14px 17px;
+
+    font-size:
+        9px;
+
+    font-weight:
+        700;
+
+    letter-spacing:
+        .8px;
+}
+
+.contact-table td {
+
+    padding:
+        15px 17px;
+
+    border-bottom:
+        1px solid #eeeeee;
+
+    font-size:
+        12px;
+
+    color:
+        #555;
+
+    vertical-align:
+        middle;
+}
+
+.contact-table tbody tr {
+
+    transition:
+        .2s;
+}
+
+.contact-table tbody tr:hover {
+
+    background:
+        #fcfcfc;
+}
+
+.contact-table tbody tr:last-child td {
+
+    border-bottom:
+        none;
+}
+
+
+/* =========================================================
+   SENDER
+========================================================= */
+
+.sender-info {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        10px;
+}
+
+.sender-avatar {
+
+    width:
+        37px;
+
+    height:
+        37px;
+
+    border-radius:
+        50%;
+
+    background:
+        var(--black);
+
+    color:
+        var(--gold);
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    font-size:
+        11px;
+
+    font-weight:
+        700;
+
+    flex-shrink:
+        0;
+}
+
+.sender-name {
+
+    font-size:
+        12px;
+
+    font-weight:
+        700;
+
+    color:
+        #222;
+}
+
+.sender-phone {
+
+    color:
+        #999;
+
+    font-size:
+        9px;
+
+    margin-top:
+        3px;
+}
+
+
+/* =========================================================
+   EMAIL
+========================================================= */
+
+.email-text {
+
+    color:
+        #555;
+
+    font-size:
+        11px;
+
+    max-width:
+        180px;
+
+    overflow:
+        hidden;
+
+    text-overflow:
+        ellipsis;
+
+    white-space:
+        nowrap;
+}
+
+
+/* =========================================================
+   SUBJECT
+========================================================= */
+
+.subject-text {
+
+    color:
+        #222;
+
+    font-size:
+        11px;
+
+    font-weight:
+        700;
+
+    max-width:
+        180px;
+
+    white-space:
+        nowrap;
+
+    overflow:
+        hidden;
+
+    text-overflow:
+        ellipsis;
+}
+
+
+/* =========================================================
+   MESSAGE
+========================================================= */
+
+.message-preview {
+
+    max-width:
+        250px;
+
+    color:
+        #888;
+
+    font-size:
+        10px;
+
+    line-height:
+        1.5;
+
+    white-space:
+        nowrap;
+
+    overflow:
+        hidden;
+
+    text-overflow:
+        ellipsis;
+}
+
+
+/* =========================================================
+   DATE
+========================================================= */
+
+.date-info {
+
+    white-space:
+        nowrap;
+}
+
+.date-main {
+
+    color:
+        #444;
+
+    font-size:
+        10px;
+
+    font-weight:
+        600;
+}
+
+.date-time {
+
+    color:
+        #aaa;
+
+    font-size:
+        9px;
+
+    margin-top:
+        3px;
+}
+
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+.status-badge {
+
+    display:
+        inline-flex;
+
+    align-items:
+        center;
+
+    gap:
+        6px;
+
+    padding:
+        6px 10px;
+
+    border-radius:
+        20px;
+
+    font-size:
+        9px;
+
+    font-weight:
+        700;
+}
+
+.status-badge.unread {
+
+    background:
+        var(--gold-light);
+
+    color:
+        var(--gold-dark);
+}
+
+.status-badge.read {
+
+    background:
+        var(--green-light);
+
+    color:
+        var(--green);
+}
+
+.status-dot {
+
+    width:
+        6px;
+
+    height:
+        6px;
+
+    border-radius:
+        50%;
+}
+
+.status-badge.unread .status-dot {
+
+    background:
+        var(--gold);
+}
+
+.status-badge.read .status-dot {
+
+    background:
+        var(--green);
+}
+
+
+/* =========================================================
+   ACTIONS
+========================================================= */
+
+.table-actions {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        6px;
+}
+
+.action-btn {
+
+    width:
+        34px;
+
+    height:
+        34px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius:
+        8px;
+
+    background:
+        white;
+
+    color:
+        #777;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    transition:
+        .2s;
+}
+
+.action-btn:hover {
+
+    color:
+        var(--gold);
+
+    border-color:
+        var(--gold);
+
+    background:
+        var(--gold-light);
+}
+
+.action-btn.read:hover {
+
+    color:
+        var(--green);
+
+    border-color:
+        var(--green);
+
+    background:
+        var(--green-light);
+}
+
+.action-btn.delete:hover {
+
+    color:
+        var(--red);
+
+    border-color:
+        var(--red);
+
+    background:
+        var(--red-light);
+}
+
+
+/* =========================================================
+   EMPTY
+========================================================= */
+
+.empty-state {
+
+    padding:
+        70px 20px;
+
+    text-align:
+        center;
+}
+
+.empty-icon {
+
+    width:
+        66px;
+
+    height:
+        66px;
+
+    margin:
+        0 auto 16px;
+
+    border-radius:
+        50%;
+
+    background:
+        var(--gold-light);
+
+    color:
+        var(--gold);
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    font-size:
+        24px;
+}
+
+.empty-state h3 {
+
+    font-size:
+        16px;
+
+    margin-bottom:
+        6px;
+}
+
+.empty-state p {
+
+    color:
+        #999;
+
+    font-size:
+        11px;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.table-footer {
+
+    padding:
+        16px 20px;
+
+    border-top:
+        1px solid
+        var(--border);
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-between;
+
+    color:
+        #999;
+
+    font-size:
+        11px;
+}
+
+.pagination {
+
+    display:
+        flex;
+
+    gap:
+        5px;
+}
+
+.page-btn {
+
+    width:
+        32px;
+
+    height:
+        32px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius:
+        8px;
+
+    background:
+        white;
+
+    color:
+        #666;
+
+    font-size:
+        11px;
+}
+
+.page-btn.active {
+
+    background:
+        var(--black);
+
+    color:
+        white;
+
+    border-color:
+        var(--black);
+}
+
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.modal-overlay {
+
+    position:
+        fixed;
+
+    inset:
+        0;
+
+    background:
+        rgba(0,0,0,.58);
+
+    display:
+        none;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    padding:
+        20px;
+
+    z-index:
+        2000;
+}
+
+.modal-overlay.active {
+
+    display:
+        flex;
+}
+
+.modal {
+
+    width:
+        min(650px,100%);
+
+    max-height:
+        90vh;
+
+    overflow-y:
+        auto;
+
+    background:
+        white;
+
+    border-radius:
+        18px;
+
+    box-shadow:
+        0 25px 80px
+        rgba(0,0,0,.25);
+}
+
+.modal-header {
+
+    padding:
+        21px 24px;
+
+    border-bottom:
+        1px solid
+        var(--border);
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-between;
+}
+
+.modal-title {
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    font-size:
+        24px;
+
+    font-weight:
+        700;
+}
+
+.modal-subtitle {
+
+    color:
+        #999;
+
+    font-size:
+        11px;
+
+    margin-top:
+        4px;
+}
+
+.modal-close {
+
+    width:
+        37px;
+
+    height:
+        37px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius:
+        9px;
+
+    background:
+        white;
+
+    color:
+        #666;
+
+    transition:
+        .2s;
+}
+
+.modal-close:hover {
+
+    color:
+        var(--red);
+
+    border-color:
+        var(--red);
+
+    background:
+        var(--red-light);
+}
+
+.modal-body {
+
+    padding:
+        24px;
+}
+
+
+/* =========================================================
+   DETAILS
+========================================================= */
+
+.detail-grid {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap:
+        15px;
+
+    margin-bottom:
+        22px;
+}
+
+.detail-item {
+
+    padding:
+        13px;
+
+    background:
+        #fafafa;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius:
+        10px;
+}
+
+.detail-label {
+
+    color:
+        #999;
+
+    font-size:
+        9px;
+
+    font-weight:
+        700;
+
+    letter-spacing:
+        .7px;
+
+    text-transform:
+        uppercase;
+
+    margin-bottom:
+        6px;
+}
+
+.detail-value {
+
+    color:
+        #222;
+
+    font-size:
+        12px;
+
+    font-weight:
+        600;
+
+    word-break:
+        break-word;
+}
+
+
+/* =========================================================
+   FULL MESSAGE
+========================================================= */
+
+.full-message-box {
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius:
+        12px;
+
+    padding:
+        18px;
+
+    background:
+        white;
+}
+
+.full-message-label {
+
+    color:
+        var(--gold-dark);
+
+    font-size:
+        10px;
+
+    font-weight:
+        700;
+
+    letter-spacing:
+        1px;
+
+    text-transform:
+        uppercase;
+
+    margin-bottom:
+        10px;
+}
+
+.full-message {
+
+    color:
+        #555;
+
+    font-size:
+        13px;
+
+    line-height:
+        1.8;
+
+    white-space:
+        pre-wrap;
+
+    word-break:
+        break-word;
+}
+
+
+/* =========================================================
+   MODAL FOOTER
+========================================================= */
+
+.modal-footer {
+
+    padding:
+        18px 24px;
+
+    border-top:
+        1px solid
+        var(--border);
+
+    display:
+        flex;
+
+    justify-content:
+        flex-end;
+
+    gap:
+        9px;
+}
+
+.secondary-btn {
+
+    height:
+        42px;
+
+    padding:
+        0 17px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius:
+        9px;
+
+    background:
+        white;
+
+    color:
+        #555;
+
+    font-size:
+        11px;
+
+    font-weight:
+        700;
+}
+
+.secondary-btn:hover {
+
+    border-color:
+        var(--gold);
+
+    color:
+        var(--gold);
+}
+
+.gold-btn {
+
+    height:
+        42px;
+
+    padding:
+        0 17px;
+
+    border:
+        none;
+
+    border-radius:
+        9px;
+
+    background:
+        var(--black);
+
+    color:
+        white;
+
+    font-size:
+        11px;
+
+    font-weight:
+        700;
+
+    display:
+        inline-flex;
+
+    align-items:
+        center;
+
+    gap:
+        7px;
+}
+
+.gold-btn:hover {
+
+    background:
+        var(--gold);
+
+    color:
+        #111;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+.mobile-menu-btn {
+
+    display:
+        none;
+
+    width:
+        42px;
+
+    height:
+        42px;
+
+    border:
+        1px solid
+        var(--border);
+
+    background:
+        white;
+
+    border-radius:
+        10px;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+}
+
+.sidebar-overlay {
+
+    display:
+        none;
+
+    position:
+        fixed;
+
+    inset:
+        0;
+
+    background:
+        rgba(0,0,0,.45);
+
+    z-index:
+        900;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:1100px){
+
+    .stats-grid{
+
+        grid-template-columns:
+            repeat(3,1fr);
+    }
+
+}
+
+
+@media(max-width:950px){
+
+    .sidebar{
+
+        transform:
+            translateX(-100%);
+
+        transition:
+            .3s;
+    }
+
+    .sidebar.open{
+
+        transform:
+            translateX(0);
+    }
+
+    .sidebar-overlay.active{
+
+        display:
+            block;
+    }
+
+    .main-area{
+
+        margin-left:
+            0;
+    }
+
+    .mobile-menu-btn{
+
+        display:
+            flex;
+    }
+
+    .topbar{
+
+        padding:
+            0 20px;
+    }
+
+}
+
+
+@media(max-width:700px){
+
+    .content{
+
+        padding:
+            22px 16px;
+    }
+
+    .topbar{
+
+        height:
+            72px;
+    }
+
+    .admin-info{
+
+        display:
+            none;
+    }
+
+    .page-heading{
+
+        flex-direction:
+            column;
+
+        align-items:
+            flex-start;
+
+        gap:
+            10px;
+    }
+
+    .page-title{
+
+        font-size:
+            31px;
+    }
+
+    .stats-grid{
+
+        grid-template-columns:
+            1fr;
+    }
+
+    .filter-bar{
+
+        flex-direction:
+            column;
+
+        align-items:
+            stretch;
+    }
+
+    .search-box{
+
+        min-width:
+            0;
+    }
+
+    .filter-select{
+
+        width:
+            100%;
+    }
+
+    .reset-btn{
+
+        width:
+            100%;
+    }
+
+    .detail-grid{
+
+        grid-template-columns:
+            1fr;
+    }
+
+    .table-footer{
+
+        flex-direction:
+            column;
+
+        gap:
+            12px;
+    }
+
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+.toast{
+
+    position:
+        fixed;
+
+    right:
+        25px;
+
+    bottom:
+        25px;
+
+    min-width:
+        280px;
+
+    padding:
+        14px 17px;
+
+    border-radius:
+        11px;
+
+    background:
+        var(--black);
+
+    color:
+        white;
+
+    box-shadow:
+        0 15px 40px
+        rgba(0,0,0,.2);
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        10px;
+
+    font-size:
+        12px;
+
+    transform:
+        translateY(100px);
+
+    opacity:
+        0;
+
+    transition:
+        .3s;
+
+    z-index:
+        5000;
+}
+
+.toast.show{
+
+    transform:
+        translateY(0);
+
+    opacity:
+        1;
+}
+
+.toast i{
+
+    color:
+        var(--gold);
+}
+
+</style>
+
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     SIDEBAR
+========================================================= -->
+
+<aside
+    class="sidebar"
+    id="sidebar">
+
+
+    <!-- LOGO -->
+
+    <div class="logo">
+
+        <div class="logo-icon">
+
+            <i
+                class="fa-solid fa-scale-balanced">
+            </i>
+
+        </div>
+
+        <div class="logo-text">
+
+            Legal<span>Ease</span>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN MENU -->
+
+    <div class="sidebar-section">
+
+        <div class="sidebar-title">
+            Main Menu
+        </div>
+
+        <ul class="nav-list">
+
+
+            <!-- DASHBOARD -->
+
+            <li class="nav-item">
+
+                <a
+                    href="{{ url_for('admin.dashboard') }}"
+                    class="nav-link">
+
+                    <i
+                        class="fa-solid fa-chart-pie">
+                    </i>
+
+                    <span>
+                        Dashboard
+                    </span>
+
+                </a>
+
+            </li>
+
+
+            <!-- APPOINTMENTS -->
+
+            <li class="nav-item">
+
+                <a
+                    href="{{ url_for('admin.admin_appointments') }}"
+                    class="nav-link">
+
+                    <i
+                        class="fa-regular fa-calendar-check">
+                    </i>
+
+                    <span>
+                        Appointments
+                    </span>
+
+
+                    {% if pending_appointments > 0 %}
+
+                    <span class="nav-badge">
+
+                        {{ pending_appointments }}
+
+                    </span>
+
+                    {% endif %}
+
+
+                </a>
+
+            </li>
+
+
+            <!-- CASES -->
+
+            <li class="nav-item">
+
+                <a
+                    href="{{ url_for('admin.admin_cases') }}"
+                    class="nav-link">
+
+                    <i
+                        class="fa-solid fa-scale-balanced">
+                    </i>
+
+                    <span>
+                        Cases
+                    </span>
+
+                </a>
+
+            </li>
+
+
+            <!-- CLIENTS -->
+
+            <li class="nav-item">
+
+                <a
+                    href="{{ url_for('admin.admin_clients') }}"
+                    class="nav-link">
+
+                    <i
+                        class="fa-solid fa-users">
+                    </i>
+
+                    <span>
+                        Clients
+                    </span>
+
+                </a>
+
+            </li>
+
+
+            <!-- DOCUMENTS -->
+
+            <li class="nav-item">
+
+                <a
+                    href="{{ url_for('admin.admin_documents') }}"
+                    class="nav-link">
+
+                    <i
+                        class="fa-regular fa-folder-open">
+                    </i>
+
+                    <span>
+                        Documents
+                    </span>
+
+                </a>
+
+            </li>
+
+
+            <!-- HEARINGS -->
+
+            <li class="nav-item">
+
+                <a
+                    href="{{ url_for('admin.admin_hearings') }}"
+                    class="nav-link">
+
+                    <i
+                        class="fa-solid fa-gavel">
+                    </i>
+
+                    <span>
+                        Hearings
+                    </span>
+
+                </a>
+
+            </li>
+
+
+            <!-- AVAILABILITY -->
+
+            <li class="nav-item">
+
+                <a
+                    href="{{ url_for('admin.admin_availability') }}"
+                    class="nav-link">
+
+                    <i
+                        class="fa-regular fa-clock">
+                    </i>
+
+                    <span>
+                        Availability
+                    </span>
+
+                </a>
+
+            </li>
+            <li class="nav-item">
+
+                <a
+                    href="/admin/reports"
+                    class="nav-link"
+                >
+
+                    <i class="fa-solid fa-file-lines"></i>
+
+                    <span>Reports</span>
+
+                </a>
+
+            </li>
+
+
+
+        </ul>
+
+    </div>
+
+
+    <!-- COMMUNICATION -->
+
+    <div class="sidebar-section">
+
+        <div class="sidebar-title">
+            Communication
+        </div>
+
+
+        <ul class="nav-list">
+
+
+            <!-- CONTACT -->
+
+            <li class="nav-item">
+
+                <a
+                    href="{{ url_for('admin.admin_contact') }}"
+                    class="nav-link active">
+
+                    <i
+                        class="fa-regular fa-envelope">
+                    </i>
+
+                    <span>
+                        Contact
+                    </span>
+
+
+                    {% if unread_messages > 0 %}
+
+
+                    {% endif %}
+
+
+                </a>
+
+            </li>
+
+
+            <!-- NOTIFICATIONS -->
+
+            <li class="nav-item">
+
+                <a
+                    href="{{ url_for('admin.admin_notifications') }}"
+                    class="nav-link">
+
+                    <i
+                        class="fa-regular fa-bell">
+                    </i>
+
+                    <span>
+                        Notifications
+                    </span>
+
+
+                    {% if notification_count > 0 %}
+
+
+
+                    {% endif %}
+
+
+                </a>
+
+            </li>
+
+
+        </ul>
+
+    </div>
+
+
+    <!-- LOGOUT -->
+
+    <div class="sidebar-bottom">
+
+        <a
+            href="{{ url_for('auth.logout') }}"
+            class="nav-link logout-link">
+
+            <i
+                class="fa-solid fa-right-from-bracket">
+            </i>
+
+            <span>
+                Logout
+            </span>
+
+        </a>
+
+    </div>
+
+
+</aside>
+
+
+<!-- SIDEBAR OVERLAY -->
+
+<div
+    class="sidebar-overlay"
+    id="sidebarOverlay">
+</div>
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main class="main-area">
+
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+
+        <div class="topbar-left">
+
+
+            <button
+                class="mobile-menu-btn"
+                id="mobileMenuBtn"
+                type="button">
+
+                <i
+                    class="fa-solid fa-bars">
+                </i>
+
+            </button>
+
+
+            <div class="breadcrumb">
+
+                <span class="muted">
+
+                    Admin
+
+                </span>
+
+
+                <span class="arrow">
+
+                    <i
+                        class="fa-solid fa-chevron-right">
+                    </i>
+
+                </span>
+
+
+                <span class="current">
+
+                    Contact
+
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- TOPBAR RIGHT -->
+
+        <div class="topbar-right">
+
+
+            <button
+                class="notification-btn"
+                id="notificationButton"
+                type="button"
+                title="Notifications">
+
+                <i class="fa-regular fa-bell"></i>
+
+                {% if notification_count > 0 %}
+                <span class="notification-dot"></span>
+                {% endif %}
+
+                <span class="notification-count">
+                    {{ notification_count }}
+                </span>
+
+            </button>
+
+            <div class="admin-profile">
+
+
+                <div class="admin-avatar">
+
+                    <i
+                        class="fa-solid fa-user-tie">
+                    </i>
+
+                </div>
+
+
+                <div class="admin-info">
+
+
+                    <span class="admin-name">
+
+                        Admin
+
+                    </span>
+
+
+                    <span class="admin-role">
+
+                        Advocate
+
+                    </span>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </header>
+
+
+    <!-- CONTENT -->
+
+    <section class="content">
+
+
+        <!-- PAGE HEADER -->
+
+        <div class="page-heading">
+
+
+            <div>
+
+
+                <div class="heading-label">
+
+                    Communication
+
+                </div>
+
+
+                <h1 class="page-title">
+
+                    Contact Messages
+
+                </h1>
+
+
+                <p class="page-subtitle">
+
+                    Manage and review messages submitted through your website.
+
+                </p>
+
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =================================================
+             STATISTICS
+        ================================================== -->
+
+        <div class="stats-grid">
+
+
+            <!-- TOTAL -->
+
+            <div class="stat-card">
+
+
+                <div class="stat-top">
+
+
+                    <div class="stat-title">
+
+                        Total Messages
+
+                    </div>
+
+
+                    <div class="stat-icon">
+
+                        <i
+                            class="fa-regular fa-envelope">
+                        </i>
+
+                    </div>
+
+
+                </div>
+
+
+                <div
+                    class="stat-number"
+                    id="totalMessages">
+
+                    {{ total_messages }}
+
+                </div>
+
+
+            </div>
+
+
+            <!-- UNREAD -->
+
+            <div class="stat-card blue">
+
+
+                <div class="stat-top">
+
+
+                    <div class="stat-title">
+
+                        Unread Messages
+
+                    </div>
+
+
+                    <div class="stat-icon">
+
+                        <i
+                            class="fa-regular fa-envelope-open">
+                        </i>
+
+                    </div>
+
+
+                </div>
+
+
+                <div
+                    class="stat-number"
+                    id="unreadMessages">
+
+                    {{ unread_messages }}
+
+                </div>
+
+
+            </div>
+
+
+            <!-- READ -->
+
+            <div class="stat-card green">
+
+
+                <div class="stat-top">
+
+
+                    <div class="stat-title">
+
+                        Read Messages
+
+                    </div>
+
+
+                    <div class="stat-icon">
+
+                        <i
+                            class="fa-solid fa-check-double">
+                        </i>
+
+                    </div>
+
+
+                </div>
+
+
+                <div
+                    class="stat-number"
+                    id="readMessages">
+
+                    {{ read_messages }}
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =================================================
+             MESSAGE CARD
+        ================================================== -->
+
+        <div class="message-card">
+
+
+            <!-- FILTER BAR -->
+
+            <div class="filter-bar">
+
+
+                <div class="search-box">
+
+
+                    <i
+                        class="fa-solid fa-magnifying-glass">
+                    </i>
+
+
+                    <input
+                        type="text"
+                        class="search-input"
+                        id="searchInput"
+                        placeholder="Search name, email, subject or message...">
+
+
+                </div>
+
+
+                <select
+                    class="filter-select"
+                    id="statusFilter">
+
+
+                    <option value="">
+
+                        All Messages
+
+                    </option>
+
+
+                    <option value="Unread">
+
+                        Unread
+
+                    </option>
+
+
+                    <option value="Read">
+
+                        Read
+
+                    </option>
+
+
+                </select>
+
+
+                <button
+                    class="reset-btn"
+                    id="resetBtn"
+                    type="button"
+                    title="Reset Filters">
+
+                    <i
+                        class="fa-solid fa-rotate-left">
+                    </i>
+
+                </button>
+
+
+            </div>
+
+
+            <!-- TABLE -->
+
+            <div class="table-wrapper">
+
+
+                <table class="contact-table">
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                SENDER
+                            </th>
+
+                            <th>
+                                EMAIL
+                            </th>
+
+                            <th>
+                                SUBJECT
+                            </th>
+
+                            <th>
+                                MESSAGE
+                            </th>
+
+                            <th>
+                                DATE & TIME
+                            </th>
+
+                            <th>
+                                STATUS
+                            </th>
+
+                            <th>
+                                ACTIONS
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="contactBody">
+
+                        {% for message in contacts %}
+
+                        {% set message_id = message.get("_id") %}
+                        {% set sender_name = message.get("name") or message.get("full_name") or message.get("client_name") or message.get("username") or "Unknown" %}
+                        {% set sender_phone = message.get("phone") or message.get("mobile") or message.get("phone_number") or "" %}
+                        {% set sender_email = message.get("email") or "" %}
+                        {% set sender_subject = message.get("subject") or message.get("title") or "No Subject" %}
+                        {% set sender_message = message.get("message") or message.get("content") or "" %}
+                        {% set sender_date = message.get("date") or message.get("created_at") or "" %}
+                        {% set sender_time = message.get("time") or "" %}
+                        {% set sender_status = (message.get("status") or "Unread")|string|lower %}
+
+                        <tr
+                            class="message-row"
+                            data-id="{{ message_id }}"
+                            data-name="{{ sender_name|e }}"
+                            data-phone="{{ sender_phone|e }}"
+                            data-email="{{ sender_email|e }}"
+                            data-subject="{{ sender_subject|e }}"
+                            data-message="{{ sender_message|e }}"
+                            data-date="{{ sender_date|e }}"
+                            data-time="{{ sender_time|e }}"
+                            data-status="{{ sender_status }}">
+
+                            <td>
+                                <div class="sender-info">
+                                    <div class="sender-avatar">
+                                        {{ sender_name[:2]|upper }}
+                                    </div>
+                                    <div>
+                                        <div class="sender-name">
+                                            {{ sender_name }}
+                                        </div>
+                                        <div class="sender-phone">
+                                            {{ sender_phone or "No phone" }}
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td>
+                                <div class="email-text" title="{{ sender_email }}">
+                                    {{ sender_email or "—" }}
+                                </div>
+                            </td>
+
+                            <td>
+                                <div class="subject-text" title="{{ sender_subject }}">
+                                    {{ sender_subject }}
+                                </div>
+                            </td>
+
+                            <td>
+                                <div class="message-preview" title="{{ sender_message }}">
+                                    {{ sender_message or "—" }}
+                                </div>
+                            </td>
+
+                            <td>
+                                <div class="date-info">
+                                    <div class="date-main">
+                                        {{ sender_date }}
+                                    </div>
+                                    {% if sender_time %}
+                                    <div class="date-time">
+                                        {{ sender_time }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </td>
+
+                            <td>
+                                {% if sender_status == "unread" %}
+                                <span class="status-badge unread">
+                                    <span class="status-dot"></span>
+                                    Unread
+                                </span>
+                                {% else %}
+                                <span class="status-badge read">
+                                    <span class="status-dot"></span>
+                                    Read
+                                </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <div class="table-actions">
+                                    <button
+                                        class="action-btn view-btn"
+                                        type="button"
+                                        data-id="{{ message_id }}"
+                                        title="View Message">
+                                        <i class="fa-regular fa-eye"></i>
+                                    </button>
+
+                                    {% if sender_status == "unread" %}
+                                    <button
+                                        class="action-btn read read-btn"
+                                        type="button"
+                                        data-id="{{ message_id }}"
+                                        title="Mark as Read">
+                                        <i class="fa-solid fa-check"></i>
+                                    </button>
+                                    {% endif %}
+
+                                    <button
+                                        class="action-btn delete delete-btn"
+                                        type="button"
+                                        data-id="{{ message_id }}"
+                                        data-name="{{ sender_name|e }}"
+                                        title="Delete Message">
+                                        <i class="fa-regular fa-trash-can"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        {% else %}
+                        <tr id="emptyRow">
+                            <td colspan="7">
+                                <div class="empty-state">
+                                    <div class="empty-icon">
+                                        <i class="fa-regular fa-envelope"></i>
+                                    </div>
+                                    <h3>No contact messages</h3>
+                                    <p>Messages submitted from the contact form will appear here.</p>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+
+
+                </table>
+
+
+            </div>
+
+
+            <!-- FOOTER -->
+
+            <div class="table-footer">
+
+
+                <div id="tableInfo">
+
+                    Showing
+                    {{ contacts|length }}
+                    message{% if contacts|length != 1 %}s{% endif %}
+
+                </div>
+
+
+                <div class="pagination">
+
+
+                    <button
+                        class="page-btn"
+                        type="button"
+                        disabled>
+
+                        <i
+                            class="fa-solid fa-chevron-left">
+                        </i>
+
+                    </button>
+
+
+                    <button
+                        class="page-btn active"
+                        type="button">
+
+                        1
+
+                    </button>
+
+
+                    <button
+                        class="page-btn"
+                        type="button"
+                        disabled>
+
+                        <i
+                            class="fa-solid fa-chevron-right">
+                        </i>
+
+                    </button>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+</main>
+
+
+<!-- =========================================================
+     VIEW MESSAGE MODAL
+========================================================= -->
+
+<div
+    class="modal-overlay"
+    id="viewModal">
+
+
+    <div class="modal">
+
+
+        <!-- HEADER -->
+
+        <div class="modal-header">
+
+
+            <div>
+
+
+                <div class="modal-title">
+
+                    Message Details
+
+                </div>
+
+
+                <div class="modal-subtitle">
+
+                    Contact form submission
+
+                </div>
+
+
+            </div>
+
+
+            <button
+                class="modal-close"
+                id="closeModal"
+                type="button">
+
+                <i
+                    class="fa-solid fa-xmark">
+                </i>
+
+            </button>
+
+
+        </div>
+
+
+        <!-- BODY -->
+
+        <div class="modal-body">
+
+
+            <div class="detail-grid">
+
+
+                <!-- NAME -->
+
+                <div class="detail-item">
+
+
+                    <div class="detail-label">
+
+                        Name
+
+                    </div>
+
+
+                    <div
+                        class="detail-value"
+                        id="detailName">
+
+                        —
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- PHONE -->
+
+                <div class="detail-item">
+
+
+                    <div class="detail-label">
+
+                        Phone
+
+                    </div>
+
+
+                    <div
+                        class="detail-value"
+                        id="detailPhone">
+
+                        —
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="detail-item">
+
+
+                    <div class="detail-label">
+
+                        Email
+
+                    </div>
+
+
+                    <div
+                        class="detail-value"
+                        id="detailEmail">
+
+                        —
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- DATE -->
+
+                <div class="detail-item">
+
+
+                    <div class="detail-label">
+
+                        Date & Time
+
+                    </div>
+
+
+                    <div
+                        class="detail-value"
+                        id="detailDate">
+
+                        —
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- SUBJECT -->
+
+                <div
+                    class="detail-item"
+                    style="grid-column:1/-1;">
+
+
+                    <div class="detail-label">
+
+                        Subject
+
+                    </div>
+
+
+                    <div
+                        class="detail-value"
+                        id="detailSubject">
+
+                        —
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+            <!-- FULL MESSAGE -->
+
+            <div
+                class="full-message-box">
+
+
+                <div
+                    class="full-message-label">
+
+                    Message
+
+                </div>
+
+
+                <div
+                    class="full-message"
+                    id="detailMessage">
+
+                    —
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <div class="modal-footer">
+
+
+            <button
+                class="secondary-btn"
+                id="modalCloseBtn"
+                type="button">
+
+                Close
+
+            </button>
+
+
+            <button
+                class="gold-btn"
+                id="modalReadBtn"
+                type="button">
+
+                <i
+                    class="fa-solid fa-check">
+                </i>
+
+                Mark as Read
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- =========================================================
+     TOAST
+========================================================= -->
+
+<div
+    class="toast"
+    id="toast">
+
+    <i
+        class="fa-solid fa-circle-check">
+    </i>
+
+    <span id="toastText">
+
+        Done
+
+    </span>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   MOBILE SIDEBAR
+========================================================= */
+
+const mobileMenuBtn =
+    document.getElementById(
+        "mobileMenuBtn"
+    );
+
+const sidebar =
+    document.getElementById(
+        "sidebar"
+    );
+
+const sidebarOverlay =
+    document.getElementById(
+        "sidebarOverlay"
+    );
+
+
+mobileMenuBtn.addEventListener(
+    "click",
+    function(){
+
+        sidebar.classList.toggle(
+            "open"
+        );
+
+        sidebarOverlay.classList.toggle(
+            "active"
+        );
+
+    }
+);
+
+
+sidebarOverlay.addEventListener(
+    "click",
+    function(){
+
+        sidebar.classList.remove(
+            "open"
+        );
+
+        sidebarOverlay.classList.remove(
+            "active"
+        );
+
+    }
+);
+const notificationButton =
+    document.getElementById(
+        "notificationButton"
+    );
+
+if(notificationButton){
+
+    notificationButton.addEventListener(
+        "click",
+        function(){
+
+            window.location.href =
+                "{{ url_for('admin.bell') }}";
+
+        }
+    );
+
+}
+
+
+
+/* =========================================================
+   FILTER
+========================================================= */
+
+const searchInput =
+    document.getElementById(
+        "searchInput"
+    );
+
+const statusFilter =
+    document.getElementById(
+        "statusFilter"
+    );
+
+const tableInfo =
+    document.getElementById(
+        "tableInfo"
+    );
+
+const emptyRow =
+    document.getElementById(
+        "emptyRow"
+    );
+
+
+searchInput.addEventListener(
+    "input",
+    filterMessages
+);
+
+
+statusFilter.addEventListener(
+    "change",
+    filterMessages
+);
+
+
+document
+    .getElementById("resetBtn")
+    .addEventListener(
+        "click",
+        function(){
+
+            searchInput.value = "";
+
+            statusFilter.value = "";
+
+            filterMessages();
+
+        }
+    );
+
+
+/* =========================================================
+   FILTER MESSAGES
+========================================================= */
+
+function filterMessages(){
+
+    const search =
+        searchInput.value
+            .toLowerCase()
+            .trim();
+
+
+    const status =
+        statusFilter.value.toLowerCase();
+
+
+    const rows =
+        Array.from(
+            document.querySelectorAll(
+                ".message-row"
+            )
+        );
+
+
+    let visibleCount = 0;
+
+
+    rows.forEach(
+        row => {
+
+            const rowText =
+                row.innerText
+                    .toLowerCase();
+
+
+            const badge =
+                row.querySelector(
+                    ".status-badge"
+                );
+
+
+            const rowStatus =
+                badge
+                    ? badge.innerText.trim().toLowerCase()
+                    : "";
+
+
+            const searchMatch =
+                !search ||
+                rowText.includes(
+                    search
+                );
+
+
+            const statusMatch =
+                !status ||
+                rowStatus === status;
+
+
+            if(
+                searchMatch &&
+                statusMatch
+            ){
+
+                row.style.display =
+                    "";
+
+                visibleCount++;
+
+            }
+            else{
+
+                row.style.display =
+                    "none";
+
+            }
+
+        }
+    );
+
+
+    if(emptyRow){
+
+        emptyRow.style.display =
+            visibleCount === 0
+                ? "table-row"
+                : "none";
+
+    }
+
+
+    tableInfo.textContent =
+
+        `Showing ${visibleCount} message${
+            visibleCount === 1
+                ? ""
+                : "s"
+        }`;
+
+}
+
+
+/* =========================================================
+   VIEW MESSAGE
+========================================================= */
+
+document
+    .querySelectorAll(
+        ".view-btn"
+    )
+    .forEach(
+        button => {
+
+            button.addEventListener(
+                "click",
+                function(){
+
+                    viewMessage(
+                        this.dataset.id
+                    );
+
+                }
+            );
+
+        }
+    );
+
+
+function viewMessage(id){
+
+    const row = document.querySelector(`.message-row[data-id="${CSS.escape(String(id))}"]`);
+
+    if(!row){
+        showToast("Unable to load message.");
+        return;
+    }
+
+    const get = (name) => row.dataset[name] || "";
+
+    document.getElementById("detailName").textContent = get("name") || "—";
+    document.getElementById("detailPhone").textContent = get("phone") || "Not provided";
+    document.getElementById("detailEmail").textContent = get("email") || "—";
+    document.getElementById("detailDate").textContent = `${formatDate(get("date"))} ${get("time")}`.trim();
+    document.getElementById("detailSubject").textContent = get("subject") || "No Subject";
+    document.getElementById("detailMessage").textContent = get("message") || "—";
+
+    const modalReadButton = document.getElementById("modalReadBtn");
+    if(get("status").toLowerCase() === "unread"){
+        modalReadButton.style.display = "inline-flex";
+        modalReadButton.dataset.id = id;
+    } else {
+        modalReadButton.style.display = "none";
+        modalReadButton.dataset.id = "";
+    }
+
+    document.getElementById("viewModal").classList.add("active");
+
+}
+
+
+/* =========================================================
+   CLOSE MODAL
+========================================================= */
+
+function closeViewModal(){
+
+    document
+        .getElementById(
+            "viewModal"
+        )
+        .classList.remove(
+            "active"
+        );
+
+}
+
+
+document
+    .getElementById(
+        "closeModal"
+    )
+    .addEventListener(
+        "click",
+        closeViewModal
+    );
+
+
+document
+    .getElementById(
+        "modalCloseBtn"
+    )
+    .addEventListener(
+        "click",
+        closeViewModal
+    );
+
+
+document
+    .getElementById(
+        "viewModal"
+    )
+    .addEventListener(
+        "click",
+        function(event){
+
+            if(
+                event.target === this
+            ){
+
+                closeViewModal();
+
+            }
+
+        }
+    );
+
+
+/* =========================================================
+   MARK AS READ - TABLE
+========================================================= */
+
+document
+    .querySelectorAll(
+        ".read-btn"
+    )
+    .forEach(
+        button => {
+
+            button.addEventListener(
+                "click",
+                function(){
+
+                    markAsRead(
+                        this.dataset.id,
+                        false
+                    );
+
+                }
+            );
+
+        }
+    );
+
+
+/* =========================================================
+   MARK AS READ - MODAL
+========================================================= */
+
+document
+    .getElementById(
+        "modalReadBtn"
+    )
+    .addEventListener(
+        "click",
+        function(){
+
+            const id =
+                this.dataset.id;
+
+
+            if(!id){
+
+                return;
+
+            }
+
+
+            markAsRead(
+                id,
+                true
+            );
+
+        }
+    );
+
+
+/* =========================================================
+   MARK AS READ FUNCTION
+========================================================= */
+
+async function markAsRead(
+    id,
+    closeModalAfter = false
+){
+
+    try{
+
+        const response =
+            await fetch(
+                `/admin/contact/read/${encodeURIComponent(id)}`,
+                {
+                    method:
+                        "POST",
+                    headers: {
+                        "X-Requested-With": "XMLHttpRequest"
+                    }
+                }
+            );
+
+
+        if(!response.ok){
+            showToast("Unable to mark message as read.");
+            return;
+        }
+
+
+        showToast(
+            "Message marked as read."
+        );
+
+
+        if(closeModalAfter){
+
+            closeViewModal();
+
+        }
+
+
+        setTimeout(
+            function(){
+
+                window.location.reload();
+
+            },
+            500
+        );
+
+    }
+    catch(error){
+
+        console.error(
+            error
+        );
+
+        showToast(
+            "Server error. Please try again."
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   DELETE MESSAGE
+========================================================= */
+
+document
+    .querySelectorAll(
+        ".delete-btn"
+    )
+    .forEach(
+        button => {
+
+            button.addEventListener(
+                "click",
+                function(){
+
+                    deleteMessage(
+                        this.dataset.id,
+                        this.dataset.name
+                    );
+
+                }
+            );
+
+        }
+    );
+
+
+async function deleteMessage(
+    id,
+    name
+){
+
+    const confirmed =
+        confirm(
+            `Delete message from ${name}?`
+        );
+
+
+    if(!confirmed){
+
+        return;
+
+    }
+
+
+    try{
+
+        const response =
+            await fetch(
+                `/admin/api/contact/${encodeURIComponent(id)}`,
+                {
+                    method:
+                        "DELETE"
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if(
+            !response.ok ||
+            !data.success
+        ){
+
+            showToast(
+                data.message ||
+                "Unable to delete message."
+            );
+
+            return;
+
+        }
+
+
+        showToast(
+            "Message deleted successfully."
+        );
+
+
+        setTimeout(
+            function(){
+
+                window.location.reload();
+
+            },
+            500
+        );
+
+    }
+    catch(error){
+
+        console.error(
+            error
+        );
+
+        showToast(
+            "Server error. Please try again."
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   DATE FORMAT
+========================================================= */
+
+function formatDate(value){
+
+    if(!value){
+
+        return "—";
+
+    }
+
+
+    const date =
+        new Date(
+            value + "T00:00:00"
+        );
+
+
+    if(
+        Number.isNaN(
+            date.getTime()
+        )
+    ){
+
+        return value;
+
+    }
+
+
+    return date.toLocaleDateString(
+        "en-IN",
+        {
+
+            day:
+                "2-digit",
+
+            month:
+                "short",
+
+            year:
+                "numeric"
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+let toastTimer = null;
+
+
+function showToast(
+    message
+){
+
+    const toast =
+        document.getElementById(
+            "toast"
+        );
+
+
+    const toastText =
+        document.getElementById(
+            "toastText"
+        );
+
+
+    toastText.textContent =
+        message;
+
+
+    toast.classList.add(
+        "show"
+    );
+
+
+    clearTimeout(
+        toastTimer
+    );
+
+
+    toastTimer =
+        setTimeout(
+            function(){
+
+                toast.classList.remove(
+                    "show"
+                );
+
+            },
+            2500
+        );
+
+}
+
+
+/* =========================================================
+   INITIAL FILTER
+========================================================= */
+
+filterMessages();
+
+</script>
+
+
+</body>
+
+</html>

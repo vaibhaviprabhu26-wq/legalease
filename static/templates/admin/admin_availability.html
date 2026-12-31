@@ -1,0 +1,6418 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Availability | LegalEase Admin</title>
+
+
+    <!-- GOOGLE FONTS -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com"
+          crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- FONT AWESOME -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+
+    <style>
+
+        /* =========================================================
+           RESET
+        ========================================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        /* =========================================================
+           ROOT
+        ========================================================= */
+
+        :root {
+
+            --black: #111111;
+
+            --gold: #d4af37;
+
+            --gold-dark: #a9851e;
+
+            --gold-light: #faf5e3;
+
+            --white: #ffffff;
+
+            --background: #f5f5f5;
+
+            --border: #e7e7e7;
+
+            --text: #171717;
+
+            --muted: #8b8b8b;
+
+            --green: #2d9460;
+
+            --green-light: #e5f5eb;
+
+            --red: #d34d4d;
+
+            --red-light: #fae5e5;
+
+            --orange: #c8792d;
+
+            --orange-light: #faeddf;
+
+            --blue: #4d79a8;
+
+            --blue-light: #e8f0fa;
+
+            --sidebar-width: 285px;
+
+            --shadow:
+                0 8px 30px rgba(0,0,0,.055);
+        }
+
+
+        /* =========================================================
+           BODY
+        ========================================================= */
+
+        body {
+
+            font-family:
+                "DM Sans",
+                sans-serif;
+
+            background:
+                var(--background);
+
+            color:
+                var(--text);
+
+            min-height:
+                100vh;
+        }
+
+
+        button,
+        input,
+        select,
+        textarea {
+
+            font-family:
+                inherit;
+        }
+
+
+        button {
+
+            cursor:
+                pointer;
+        }
+
+
+        a {
+
+            text-decoration:
+                none;
+
+            color:
+                inherit;
+        }
+
+
+        /* =========================================================
+           SIDEBAR
+        ========================================================= */
+
+        .sidebar {
+
+            position:
+                fixed;
+
+            top:
+                0;
+
+            left:
+                0;
+
+            width:
+                var(--sidebar-width);
+
+            height:
+                100vh;
+
+            background:
+                var(--black);
+
+            color:
+                white;
+
+            display:
+                flex;
+
+            flex-direction:
+                column;
+
+            z-index:
+                1000;
+
+            padding:
+                28px 16px 20px;
+
+            overflow-y:
+                auto;
+        }
+
+
+        .sidebar::-webkit-scrollbar {
+
+            width:
+                0;
+        }
+
+
+        .logo {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                13px;
+
+            padding:
+                0 13px 35px;
+        }
+
+
+        .logo-icon {
+
+            width:
+                46px;
+
+            height:
+                46px;
+
+            border:
+                1px solid var(--gold);
+
+            border-radius:
+                12px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            color:
+                var(--gold);
+
+            font-size:
+                22px;
+        }
+
+
+        .logo-text {
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            font-size:
+                24px;
+
+            font-weight:
+                700;
+
+            color:
+                white;
+        }
+
+
+        .logo-text span {
+
+            color:
+                var(--gold);
+        }
+
+
+        .sidebar-section {
+
+            margin-bottom:
+                28px;
+        }
+
+
+        .sidebar-title {
+
+            color:
+                #777;
+
+            font-size:
+                10px;
+
+            font-weight:
+                700;
+
+            letter-spacing:
+                1.7px;
+
+            padding:
+                0 14px 10px;
+
+            text-transform:
+                uppercase;
+        }
+
+
+        .nav-list {
+
+            list-style:
+                none;
+        }
+
+
+        .nav-item {
+
+            margin-bottom:
+                5px;
+        }
+
+
+        .nav-link {
+
+            position:
+                relative;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                15px;
+
+            min-height:
+                48px;
+
+            padding:
+                0 15px;
+
+            border-radius:
+                11px;
+
+            color:
+                #ddd;
+
+            font-size:
+                15px;
+
+            font-weight:
+                500;
+
+            transition:
+                .25s;
+        }
+
+
+        .nav-link i {
+
+            width:
+                22px;
+
+            text-align:
+                center;
+
+            font-size:
+                16px;
+
+            color:
+                #d7d7d7;
+        }
+
+
+        .nav-link:hover {
+
+            background:
+                rgba(255,255,255,.07);
+
+            color:
+                white;
+        }
+
+
+        .nav-link:hover i {
+
+            color:
+                var(--gold);
+        }
+
+
+        .nav-link.active {
+
+            background:
+                var(--gold);
+
+            color:
+                #111;
+
+            font-weight:
+                700;
+
+            box-shadow:
+                0 8px 20px
+                rgba(212,175,55,.20);
+        }
+
+
+        .nav-link.active i {
+
+            color:
+                #111;
+        }
+
+
+        .nav-badge {
+
+            margin-left:
+                auto;
+
+            min-width:
+                23px;
+
+            height:
+                23px;
+
+            padding:
+                0 7px;
+
+            border-radius:
+                20px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            background:
+                var(--gold);
+
+            color:
+                #111;
+
+            font-size:
+                11px;
+
+            font-weight:
+                700;
+        }
+
+
+        .nav-link.active .nav-badge {
+
+            background:
+                #111;
+
+            color:
+                var(--gold);
+        }
+
+
+        .sidebar-bottom {
+
+            margin-top:
+                auto;
+
+            padding-top:
+                20px;
+
+            border-top:
+                1px solid #303030;
+        }
+
+
+        .logout-link:hover {
+
+            background:
+                rgba(217,76,76,.10);
+
+            color:
+                #ff8585;
+        }
+
+
+        .logout-link:hover i {
+
+            color:
+                #ff8585;
+        }
+
+
+        /* =========================================================
+           MAIN
+        ========================================================= */
+
+        .main-area {
+
+            margin-left:
+                var(--sidebar-width);
+
+            min-height:
+                100vh;
+        }
+
+
+        /* =========================================================
+           TOPBAR
+        ========================================================= */
+
+        .topbar {
+
+            height:
+                90px;
+
+            background:
+                white;
+
+            border-bottom:
+                1px solid var(--border);
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+
+            padding:
+                0 38px;
+
+            position:
+                sticky;
+
+            top:
+                0;
+
+            z-index:
+                500;
+        }
+
+
+        .breadcrumb {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                10px;
+
+            font-size:
+                14px;
+        }
+
+
+        .breadcrumb .muted {
+
+            color:
+                #929292;
+        }
+
+
+        .breadcrumb .arrow {
+
+            color:
+                #b7b7b7;
+        }
+
+
+        .breadcrumb .current {
+
+            font-weight:
+                700;
+        }
+
+
+        .topbar-right {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                22px;
+        }
+
+
+        .notification-btn {
+
+            position:
+                relative;
+
+            width:
+                44px;
+
+            height:
+                44px;
+
+            border:
+                1px solid var(--border);
+
+            background:
+                white;
+
+            border-radius:
+                13px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            color:
+                #222;
+
+            font-size:
+                17px;
+        }
+
+
+        .notification-btn:hover {
+
+            color:
+                var(--gold);
+
+            border-color:
+                var(--gold);
+        }
+
+
+        .notification-dot {
+
+            position:
+                absolute;
+
+            top:
+                8px;
+
+            right:
+                8px;
+
+            width:
+                7px;
+
+            height:
+                7px;
+
+            background:
+                var(--gold);
+
+            border-radius:
+                50%;
+
+            border:
+                2px solid white;
+        }
+
+
+        .notification-count {
+
+            position:
+                absolute;
+
+            top:
+                -7px;
+
+            right:
+                -7px;
+
+            min-width:
+                21px;
+
+            height:
+                21px;
+
+            padding:
+                0 5px;
+
+            background:
+                var(--gold);
+
+            color:
+                #111;
+
+            border-radius:
+                50%;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            font-size:
+                10px;
+
+            font-weight:
+                700;
+
+            border:
+                2px solid white;
+        }
+
+
+        .admin-profile {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                12px;
+        }
+
+
+        .admin-avatar {
+
+            width:
+                44px;
+
+            height:
+                44px;
+
+            background:
+                var(--black);
+
+            border-radius:
+                50%;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            color:
+                var(--gold);
+        }
+
+
+        .admin-info {
+
+            display:
+                flex;
+
+            flex-direction:
+                column;
+        }
+
+
+        .admin-name {
+
+            font-size:
+                14px;
+
+            font-weight:
+                700;
+        }
+
+
+        .admin-role {
+
+            font-size:
+                12px;
+
+            color:
+                var(--muted);
+
+            margin-top:
+                2px;
+        }
+
+
+        /* =========================================================
+           CONTENT
+        ========================================================= */
+
+        .content {
+
+            padding:
+                38px;
+        }
+
+
+        .page-heading {
+
+            display:
+                flex;
+
+            align-items:
+                flex-end;
+
+            justify-content:
+                space-between;
+
+            margin-bottom:
+                28px;
+        }
+
+
+        .heading-label {
+
+            color:
+                var(--gold);
+
+            font-size:
+                11px;
+
+            font-weight:
+                700;
+
+            letter-spacing:
+                1.7px;
+
+            text-transform:
+                uppercase;
+
+            margin-bottom:
+                6px;
+        }
+
+
+        .page-title {
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            font-size:
+                38px;
+
+            line-height:
+                1.15;
+        }
+
+
+        .page-subtitle {
+
+            color:
+                var(--muted);
+
+            font-size:
+                14px;
+
+            margin-top:
+                8px;
+        }
+
+
+        .primary-btn {
+
+            height:
+                45px;
+
+            padding:
+                0 19px;
+
+            border:
+                none;
+
+            border-radius:
+                11px;
+
+            background:
+                var(--black);
+
+            color:
+                white;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                9px;
+
+            font-size:
+                13px;
+
+            font-weight:
+                700;
+        }
+
+
+        .primary-btn:hover {
+
+            background:
+                var(--gold);
+
+            color:
+                #111;
+        }
+
+
+        /* =========================================================
+           STATS
+        ========================================================= */
+
+        .stats-grid {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap:
+                16px;
+
+            margin-bottom:
+                22px;
+        }
+
+
+        .stat-card {
+
+            background:
+                white;
+
+            border:
+                1px solid var(--border);
+
+            border-radius:
+                15px;
+
+            padding:
+                19px;
+
+            box-shadow:
+                var(--shadow);
+
+            position:
+                relative;
+
+            overflow:
+                hidden;
+        }
+
+
+        .stat-card::before {
+
+            content:
+                "";
+
+            position:
+                absolute;
+
+            left:
+                0;
+
+            top:
+                0;
+
+            width:
+                4px;
+
+            height:
+                100%;
+
+            background:
+                var(--gold);
+        }
+
+
+        .stat-card.green::before {
+
+            background:
+                var(--green);
+        }
+
+
+        .stat-card.red::before {
+
+            background:
+                var(--red);
+        }
+
+
+        .stat-card.orange::before {
+
+            background:
+                var(--orange);
+        }
+
+
+        .stat-top {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+        }
+
+
+        .stat-title {
+
+            color:
+                var(--muted);
+
+            font-size:
+                12px;
+        }
+
+
+        .stat-icon {
+
+            width:
+                38px;
+
+            height:
+                38px;
+
+            border-radius:
+                10px;
+
+            background:
+                var(--gold-light);
+
+            color:
+                var(--gold);
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+        }
+
+
+        .stat-card.green .stat-icon {
+
+            background:
+                var(--green-light);
+
+            color:
+                var(--green);
+        }
+
+
+        .stat-card.red .stat-icon {
+
+            background:
+                var(--red-light);
+
+            color:
+                var(--red);
+        }
+
+
+        .stat-card.orange .stat-icon {
+
+            background:
+                var(--orange-light);
+
+            color:
+                var(--orange);
+        }
+
+
+        .stat-number {
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            font-size:
+                29px;
+
+            font-weight:
+                700;
+
+            margin-top:
+                13px;
+        }
+
+
+        /* =========================================================
+           SECTION CARD
+        ========================================================= */
+
+        .section-card {
+
+            background:
+                white;
+
+            border:
+                1px solid var(--border);
+
+            border-radius:
+                17px;
+
+            box-shadow:
+                var(--shadow);
+
+            margin-bottom:
+                22px;
+
+            overflow:
+                hidden;
+        }
+
+
+        .section-header {
+
+            padding:
+                21px 24px;
+
+            border-bottom:
+                1px solid var(--border);
+
+            display:
+                flex;
+
+            justify-content:
+                space-between;
+
+            align-items:
+                center;
+        }
+
+
+        .section-title {
+
+            font-size:
+                18px;
+
+            font-weight:
+                700;
+        }
+
+
+        .section-subtitle {
+
+            color:
+                var(--muted);
+
+            font-size:
+                12px;
+
+            margin-top:
+                4px;
+        }
+
+
+        /* =========================================================
+           BUTTON
+        ========================================================= */
+
+        .small-btn {
+
+            height:
+                38px;
+
+            padding:
+                0 14px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius:
+                9px;
+
+            background:
+                white;
+
+            color:
+                #555;
+
+            font-size:
+                11px;
+
+            font-weight:
+                700;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                7px;
+
+            transition:
+                .2s;
+        }
+
+
+        .small-btn:hover {
+
+            border-color:
+                var(--gold);
+
+            color:
+                var(--gold);
+        }
+
+
+        /* =========================================================
+           WEEKLY
+        ========================================================= */
+
+        .day-row {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                180px
+                120px
+                1fr
+                120px;
+
+            align-items:
+                center;
+
+            min-height:
+                78px;
+
+            padding:
+                0 24px;
+
+            border-bottom:
+                1px solid #eee;
+        }
+
+
+        .day-row:last-child {
+
+            border-bottom:
+                none;
+        }
+
+
+        .day-row:hover {
+
+            background:
+                #fcfcfc;
+        }
+
+
+        .day-name {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                12px;
+        }
+
+
+        .day-icon {
+
+            width:
+                37px;
+
+            height:
+                37px;
+
+            border-radius:
+                10px;
+
+            background:
+                var(--gold-light);
+
+            color:
+                var(--gold-dark);
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+        }
+
+
+        .day-title {
+
+            font-size:
+                13px;
+
+            font-weight:
+                700;
+        }
+
+
+        .day-subtitle {
+
+            font-size:
+                10px;
+
+            color:
+                #999;
+
+            margin-top:
+                2px;
+        }
+
+
+        /* =========================================================
+           TOGGLE
+        ========================================================= */
+
+        .toggle-wrap {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                9px;
+        }
+
+
+        .toggle {
+
+            position:
+                relative;
+
+            width:
+                40px;
+
+            height:
+                22px;
+
+            display:
+                inline-block;
+        }
+
+
+        .toggle input {
+
+            display:
+                none;
+        }
+
+
+        .slider {
+
+            position:
+                absolute;
+
+            inset:
+                0;
+
+            background:
+                #ddd;
+
+            border-radius:
+                20px;
+
+            transition:
+                .25s;
+        }
+
+
+        .slider::before {
+
+            content:
+                "";
+
+            position:
+                absolute;
+
+            width:
+                16px;
+
+            height:
+                16px;
+
+            left:
+                3px;
+
+            top:
+                3px;
+
+            background:
+                white;
+
+            border-radius:
+                50%;
+
+            transition:
+                .25s;
+        }
+
+
+        .toggle input:checked + .slider {
+
+            background:
+                var(--green);
+        }
+
+
+        .toggle input:checked + .slider::before {
+
+            transform:
+                translateX(18px);
+        }
+
+
+        .open-text {
+
+            font-size:
+                11px;
+
+            color:
+                var(--green);
+
+            font-weight:
+                700;
+        }
+
+
+        .closed-text {
+
+            font-size:
+                11px;
+
+            color:
+                var(--red);
+
+            font-weight:
+                700;
+        }
+
+
+        /* =========================================================
+           TIME
+        ========================================================= */
+
+        .time-range {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                8px;
+        }
+
+
+        .time-input {
+
+            width:
+                100px;
+
+            height:
+                37px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius:
+                9px;
+
+            padding:
+                0 9px;
+
+            background:
+                #fafafa;
+
+            font-size:
+                11px;
+
+            outline:
+                none;
+        }
+
+
+        .time-input:focus {
+
+            border-color:
+                var(--gold);
+
+            background:
+                white;
+        }
+
+
+        .time-input:disabled {
+
+            background:
+                #f1f1f1;
+
+            color:
+                #aaa;
+
+            cursor:
+                not-allowed;
+        }
+
+
+        .time-separator {
+
+            color:
+                #aaa;
+
+            font-size:
+                11px;
+        }
+
+
+        .break-text {
+
+            color:
+                #777;
+
+            font-size:
+                11px;
+        }
+
+
+        /* =========================================================
+           SETTINGS
+        ========================================================= */
+
+        .settings-grid {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap:
+                16px;
+
+            padding:
+                22px 24px;
+        }
+
+
+        .setting-box {
+
+            border:
+                1px solid var(--border);
+
+            border-radius:
+                13px;
+
+            padding:
+                18px;
+
+            background:
+                #fafafa;
+        }
+
+
+        .setting-heading {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                11px;
+
+            margin-bottom:
+                15px;
+        }
+
+
+        .setting-icon {
+
+            width:
+                38px;
+
+            height:
+                38px;
+
+            border-radius:
+                10px;
+
+            background:
+                var(--gold-light);
+
+            color:
+                var(--gold-dark);
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+        }
+
+
+        .setting-title {
+
+            font-size:
+                13px;
+
+            font-weight:
+                700;
+        }
+
+
+        .setting-desc {
+
+            color:
+                #999;
+
+            font-size:
+                10px;
+
+            margin-top:
+                2px;
+        }
+
+
+        .setting-control {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+
+            gap:
+                15px;
+        }
+
+
+        .setting-label {
+
+            font-size:
+                11px;
+
+            color:
+                #666;
+        }
+
+
+        .setting-select {
+
+            height:
+                38px;
+
+            min-width:
+                130px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius:
+                8px;
+
+            background:
+                white;
+
+            padding:
+                0 10px;
+
+            outline:
+                none;
+
+            font-size:
+                11px;
+
+            cursor:
+                pointer;
+        }
+
+
+        .setting-select:focus {
+
+            border-color:
+                var(--gold);
+        }
+
+
+        /* =========================================================
+           BLOCKED TABLE
+        ========================================================= */
+
+        .blocked-header-right {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                9px;
+        }
+
+
+        .blocked-table-wrap {
+
+            overflow-x:
+                auto;
+        }
+
+
+        .blocked-table {
+
+            width:
+                100%;
+
+            border-collapse:
+                collapse;
+
+            min-width:
+                750px;
+        }
+
+
+        .blocked-table th {
+
+            background:
+                var(--black);
+
+            color:
+                white;
+
+            padding:
+                14px 17px;
+
+            text-align:
+                left;
+
+            font-size:
+                10px;
+        }
+
+
+        .blocked-table td {
+
+            padding:
+                16px 17px;
+
+            border-bottom:
+                1px solid #eee;
+
+            font-size:
+                12px;
+
+            color:
+                #555;
+        }
+
+
+        .blocked-table tbody tr:hover {
+
+            background:
+                #fafafa;
+        }
+
+
+        .blocked-date {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                10px;
+        }
+
+
+        .blocked-date-box {
+
+            width:
+                40px;
+
+            height:
+                43px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius:
+                9px;
+
+            display:
+                flex;
+
+            flex-direction:
+                column;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+        }
+
+
+        .blocked-month {
+
+            font-size:
+                8px;
+
+            color:
+                var(--red);
+
+            font-weight:
+                700;
+
+            text-transform:
+                uppercase;
+        }
+
+
+        .blocked-day {
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            font-size:
+                17px;
+
+            font-weight:
+                700;
+        }
+
+
+        .reason {
+
+            color:
+                #333;
+
+            font-weight:
+                600;
+        }
+
+
+        .type-badge {
+
+            display:
+                inline-flex;
+
+            padding:
+                6px 10px;
+
+            border-radius:
+                20px;
+
+            font-size:
+                9px;
+
+            font-weight:
+                700;
+        }
+
+
+        .type-badge.holiday {
+
+            color:
+                var(--orange);
+
+            background:
+                var(--orange-light);
+        }
+
+
+        .type-badge.leave {
+
+            color:
+                var(--red);
+
+            background:
+                var(--red-light);
+        }
+
+
+        .type-badge.personal {
+
+            color:
+                var(--blue);
+
+            background:
+                var(--blue-light);
+        }
+
+
+        .table-actions {
+
+            display:
+                flex;
+
+            gap:
+                6px;
+        }
+
+
+        .action-btn {
+
+            width:
+                33px;
+
+            height:
+                33px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius:
+                8px;
+
+            background:
+                white;
+
+            color:
+                #777;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+        }
+
+
+        .action-btn:hover {
+
+            color:
+                var(--gold);
+
+            border-color:
+                var(--gold);
+        }
+
+
+        .action-btn.delete:hover {
+
+            color:
+                var(--red);
+
+            border-color:
+                var(--red);
+
+            background:
+                var(--red-light);
+        }
+
+
+        /* =========================================================
+           EMPTY STATE
+        ========================================================= */
+
+        .empty-state {
+
+            padding:
+                55px 20px;
+
+            text-align:
+                center;
+        }
+
+
+        .empty-icon {
+
+            width:
+                58px;
+
+            height:
+                58px;
+
+            margin:
+                0 auto 14px;
+
+            border-radius:
+                50%;
+
+            background:
+                var(--gold-light);
+
+            color:
+                var(--gold);
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            font-size:
+                21px;
+        }
+
+
+        .empty-state h3 {
+
+            font-size:
+                15px;
+
+            margin-bottom:
+                5px;
+        }
+
+
+        .empty-state p {
+
+            color:
+                #999;
+
+            font-size:
+                11px;
+        }
+
+
+        /* =========================================================
+           MODAL
+        ========================================================= */
+
+        .modal-overlay {
+
+            position:
+                fixed;
+
+            inset:
+                0;
+
+            background:
+                rgba(0,0,0,.58);
+
+            display:
+                none;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            padding:
+                20px;
+
+            z-index:
+                2000;
+        }
+
+
+        .modal-overlay.active {
+
+            display:
+                flex;
+        }
+
+
+        .modal {
+
+            width:
+                min(600px, 100%);
+
+            max-height:
+                92vh;
+
+            overflow-y:
+                auto;
+
+            background:
+                white;
+
+            border-radius:
+                18px;
+
+            box-shadow:
+                0 25px 80px
+                rgba(0,0,0,.22);
+        }
+
+
+        .modal-header {
+
+            padding:
+                21px 24px;
+
+            border-bottom:
+                1px solid var(--border);
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+        }
+
+
+        .modal-title {
+
+            font-family:
+                "Playfair Display",
+                serif;
+
+            font-size:
+                24px;
+
+            font-weight:
+                700;
+        }
+
+
+        .modal-subtitle {
+
+            color:
+                #999;
+
+            font-size:
+                11px;
+
+            margin-top:
+                4px;
+        }
+
+
+        .modal-close {
+
+            width:
+                37px;
+
+            height:
+                37px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius:
+                9px;
+
+            background:
+                white;
+
+            color:
+                #666;
+        }
+
+
+        .modal-close:hover {
+
+            color:
+                var(--red);
+
+            border-color:
+                var(--red);
+        }
+
+
+        .modal-body {
+
+            padding:
+                24px;
+        }
+
+
+        .modal-footer {
+
+            padding:
+                18px 24px;
+
+            border-top:
+                1px solid var(--border);
+
+            display:
+                flex;
+
+            justify-content:
+                flex-end;
+
+            gap:
+                9px;
+        }
+
+
+        .modal-btn {
+
+            height:
+                40px;
+
+            padding:
+                0 16px;
+
+            border-radius:
+                9px;
+
+            border:
+                1px solid var(--border);
+
+            background:
+                white;
+
+            font-size:
+                12px;
+
+            font-weight:
+                700;
+        }
+
+
+        .modal-btn.primary {
+
+            background:
+                var(--black);
+
+            color:
+                white;
+
+            border-color:
+                var(--black);
+        }
+
+
+        .modal-btn.primary:hover {
+
+            background:
+                var(--gold);
+
+            color:
+                #111;
+
+            border-color:
+                var(--gold);
+        }
+
+
+        .modal-btn:disabled {
+
+            opacity:
+                .6;
+
+            cursor:
+                not-allowed;
+        }
+
+
+        /* =========================================================
+           FORM
+        ========================================================= */
+
+        .form-grid {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap:
+                15px;
+        }
+
+
+        .form-group {
+
+            display:
+                flex;
+
+            flex-direction:
+                column;
+
+            gap:
+                7px;
+        }
+
+
+        .form-group.full {
+
+            grid-column:
+                1/-1;
+        }
+
+
+        .form-label {
+
+            font-size:
+                11px;
+
+            font-weight:
+                700;
+
+            color:
+                #555;
+        }
+
+
+        .required {
+
+            color:
+                var(--red);
+        }
+
+
+        .form-control {
+
+            width:
+                100%;
+
+            height:
+                43px;
+
+            padding:
+                0 12px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius:
+                9px;
+
+            background:
+                #fafafa;
+
+            outline:
+                none;
+
+            font-size:
+                12px;
+        }
+
+
+        .form-control:focus {
+
+            border-color:
+                var(--gold);
+
+            background:
+                white;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(212,175,55,.08);
+        }
+
+
+        textarea.form-control {
+
+            height:
+                90px;
+
+            padding-top:
+                11px;
+
+            resize:
+                vertical;
+        }
+
+
+        /* =========================================================
+           VALIDATION
+        ========================================================= */
+
+        .field-error {
+
+            color:
+                var(--red);
+
+            font-size:
+                10px;
+
+            margin-top:
+                2px;
+
+            display:
+                none;
+        }
+
+
+        .form-control.invalid {
+
+            border-color:
+                var(--red);
+        }
+
+
+        .form-control.valid {
+
+            border-color:
+                var(--green);
+        }
+
+
+        /* =========================================================
+           TOAST
+        ========================================================= */
+
+        .toast {
+
+            position:
+                fixed;
+
+            right:
+                25px;
+
+            bottom:
+                25px;
+
+            min-width:
+                280px;
+
+            max-width:
+                380px;
+
+            padding:
+                14px 17px;
+
+            border-radius:
+                11px;
+
+            background:
+                var(--black);
+
+            color:
+                white;
+
+            box-shadow:
+                0 15px 35px
+                rgba(0,0,0,.22);
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                11px;
+
+            transform:
+                translateY(30px);
+
+            opacity:
+                0;
+
+            pointer-events:
+                none;
+
+            transition:
+                .3s;
+
+            z-index:
+                5000;
+
+            font-size:
+                12px;
+        }
+
+
+        .toast.show {
+
+            opacity:
+                1;
+
+            transform:
+                translateY(0);
+        }
+
+
+        .toast.success i {
+
+            color:
+                var(--gold);
+        }
+
+
+        .toast.error i {
+
+            color:
+                #ff7676;
+        }
+
+
+        /* =========================================================
+           MOBILE
+        ========================================================= */
+
+        .mobile-menu-btn {
+
+            display:
+                none;
+
+            width:
+                42px;
+
+            height:
+                42px;
+
+            border:
+                1px solid var(--border);
+
+            background:
+                white;
+
+            border-radius:
+                10px;
+        }
+
+
+        .sidebar-overlay {
+
+            display:
+                none;
+
+            position:
+                fixed;
+
+            inset:
+                0;
+
+            background:
+                rgba(0,0,0,.45);
+
+            z-index:
+                900;
+        }
+
+
+        @media(max-width:1200px) {
+
+            .stats-grid {
+
+                grid-template-columns:
+                    repeat(2,1fr);
+            }
+
+
+            .day-row {
+
+                grid-template-columns:
+                    160px
+                    110px
+                    1fr
+                    100px;
+            }
+        }
+
+
+        @media(max-width:950px) {
+
+            .sidebar {
+
+                transform:
+                    translateX(-100%);
+
+                transition:
+                    .3s;
+            }
+
+
+            .sidebar.open {
+
+                transform:
+                    translateX(0);
+            }
+
+
+            .sidebar-overlay.active {
+
+                display:
+                    block;
+            }
+
+
+            .main-area {
+
+                margin-left:
+                    0;
+            }
+
+
+            .mobile-menu-btn {
+
+                display:
+                    flex;
+
+                align-items:
+                    center;
+
+                justify-content:
+                    center;
+            }
+
+
+            .topbar {
+
+                padding:
+                    0 20px;
+            }
+
+
+            .day-row {
+
+                grid-template-columns:
+                    1fr 110px;
+
+                gap:
+                    12px;
+
+                padding:
+                    15px 20px;
+            }
+
+
+            .time-range {
+
+                grid-column:
+                    1/-1;
+            }
+
+
+            .break-text {
+
+                display:
+                    none;
+            }
+
+
+            .settings-grid {
+
+                grid-template-columns:
+                    1fr;
+            }
+        }
+
+
+        @media(max-width:700px) {
+
+            .content {
+
+                padding:
+                    22px 16px;
+            }
+
+
+            .topbar {
+
+                height:
+                    72px;
+            }
+
+
+            .admin-info {
+
+                display:
+                    none;
+            }
+
+
+            .page-heading {
+
+                flex-direction:
+                    column;
+
+                align-items:
+                    flex-start;
+
+                gap:
+                    15px;
+            }
+
+
+            .page-title {
+
+                font-size:
+                    31px;
+            }
+
+
+            .stats-grid {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+
+            .day-row {
+
+                grid-template-columns:
+                    1fr;
+
+                padding:
+                    17px;
+            }
+
+
+            .settings-grid {
+
+                padding:
+                    16px;
+            }
+
+
+            .setting-control {
+
+                align-items:
+                    flex-start;
+
+                flex-direction:
+                    column;
+            }
+
+
+            .form-grid {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+
+            .form-group.full {
+
+                grid-column:
+                    auto;
+            }
+
+
+            .toast {
+
+                left:
+                    15px;
+
+                right:
+                    15px;
+
+                bottom:
+                    15px;
+
+                min-width:
+                    0;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     SIDEBAR
+========================================================= -->
+
+<aside
+    class="sidebar"
+    id="sidebar">
+
+
+    <!-- LOGO -->
+
+    <div class="logo">
+
+        <div class="logo-icon">
+
+            <i class="fa-solid fa-scale-balanced"></i>
+
+        </div>
+
+        <div class="logo-text">
+
+            Legal<span>Ease</span>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN MENU -->
+
+    <div class="sidebar-section">
+
+        <div class="sidebar-title">
+            Main Menu
+        </div>
+
+
+        <ul class="nav-list">
+
+
+            <li class="nav-item">
+
+                <a
+                    href="{{ url_for('admin.dashboard') }}"
+                    class="nav-link">
+
+                    <i class="fa-solid fa-chart-pie"></i>
+
+                    <span>Dashboard</span>
+
+                </a>
+
+            </li>
+
+
+            <li class="nav-item">
+
+                <a
+                    href="{{ url_for('admin.admin_appointments') }}"
+                    class="nav-link">
+
+                    <i class="fa-regular fa-calendar-check"></i>
+
+                    <span>Appointments</span>
+
+
+                    {% if pending_appointments > 0 %}
+
+                    <span class="nav-badge">
+
+                        {{ pending_appointments }}
+
+                    </span>
+
+                    {% endif %}
+
+                </a>
+
+            </li>
+
+
+            <li class="nav-item">
+
+                <a
+                    href="{{ url_for('admin.admin_cases') }}"
+                    class="nav-link">
+
+                    <i class="fa-solid fa-scale-balanced"></i>
+
+                    <span>Cases</span>
+
+                </a>
+
+            </li>
+
+
+            <li class="nav-item">
+
+                <a
+                    href="{{ url_for('admin.admin_clients') }}"
+                    class="nav-link">
+
+                    <i class="fa-solid fa-users"></i>
+
+                    <span>Clients</span>
+
+                </a>
+
+            </li>
+
+
+            <li class="nav-item">
+
+                <a
+                    href="{{ url_for('admin.admin_documents') }}"
+                    class="nav-link">
+
+                    <i class="fa-regular fa-folder-open"></i>
+
+                    <span>Documents</span>
+
+                </a>
+
+            </li>
+
+
+            <li class="nav-item">
+
+                <a
+                    href="{{ url_for('admin.admin_hearings') }}"
+                    class="nav-link">
+
+                    <i class="fa-solid fa-gavel"></i>
+
+                    <span>Hearings</span>
+
+                </a>
+
+            </li>
+
+
+            <li class="nav-item">
+
+                <a
+                    href="{{ url_for('admin.admin_availability') }}"
+                    class="nav-link active">
+
+                    <i class="fa-regular fa-clock"></i>
+
+                    <span>Availability</span>
+
+                </a>
+
+            </li>
+
+
+        </ul>
+
+    </div>
+
+
+    <!-- COMMUNICATION -->
+
+    <div class="sidebar-section">
+
+        <div class="sidebar-title">
+            Communication
+        </div>
+
+
+        <ul class="nav-list">
+
+
+            <li class="nav-item">
+
+                <a
+                    href="{{ url_for('admin.admin_contact') }}"
+                    class="nav-link">
+
+                    <i class="fa-regular fa-envelope"></i>
+
+                    <span>Contact</span>
+
+
+                    {% if unread_messages > 0 %}
+
+
+
+                    {% endif %}
+
+                </a>
+
+            </li>
+
+
+            <li class="nav-item">
+
+                <a
+                    href="{{ url_for('admin.admin_notifications') }}"
+                    class="nav-link">
+
+                    <i class="fa-regular fa-bell"></i>
+
+                    <span>Notifications</span>
+
+
+                    {% if notification_count > 0 %}
+
+
+                    {% endif %}
+
+                </a>
+
+            </li>
+
+
+        </ul>
+
+    </div>
+
+
+    <!-- LOGOUT -->
+
+    <div class="sidebar-bottom">
+
+        <a
+            href="{{ url_for('admin.admin_logout') }}"
+            class="nav-link logout-link">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            <span>Logout</span>
+
+        </a>
+
+    </div>
+
+
+</aside>
+
+
+<div
+    class="sidebar-overlay"
+    id="sidebarOverlay">
+</div>
+
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main class="main-area">
+
+
+    <!-- =====================================================
+         TOPBAR
+    ====================================================== -->
+
+    <header class="topbar">
+
+
+        <div
+            style="
+                display:flex;
+                align-items:center;
+                gap:15px;
+            ">
+
+
+            <button
+                class="mobile-menu-btn"
+                id="mobileMenuBtn"
+                type="button">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+
+            <div class="breadcrumb">
+
+                <span class="muted">
+                    Admin
+                </span>
+
+                <span class="arrow">
+
+                    <i class="fa-solid fa-chevron-right"></i>
+
+                </span>
+
+                <span class="current">
+                    Availability
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="topbar-right">
+
+
+            <button
+            class="notification-btn"
+            id="notificationButton"
+            type="button"
+            title="Notifications">
+
+            <i class="fa-regular fa-bell"></i>
+
+            {% if notification_count > 0 %}
+
+                <span class="notification-dot"></span>
+
+            {% endif %}
+
+            <span class="notification-count">
+
+                {{ notification_count }}
+
+            </span>
+
+        </button>
+
+
+            <div class="admin-profile">
+
+
+                <div class="admin-avatar">
+
+                    <i class="fa-solid fa-user-tie"></i>
+
+                </div>
+
+
+                <div class="admin-info">
+
+                    <span class="admin-name">
+                        Admin
+                    </span>
+
+                    <span class="admin-role">
+                        Advocate
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </header>
+
+
+
+    <!-- =====================================================
+         CONTENT
+    ====================================================== -->
+
+    <section class="content">
+
+
+        <!-- PAGE HEADING -->
+
+        <div class="page-heading">
+
+
+            <div>
+
+
+                <div class="heading-label">
+                    Appointment Management
+                </div>
+
+
+                <h1 class="page-title">
+                    Availability
+                </h1>
+
+
+                <p class="page-subtitle">
+
+                    Manage your working hours,
+                    appointment slots and unavailable dates.
+
+                </p>
+
+
+            </div>
+
+
+            <button
+                class="primary-btn"
+                id="openBlockButton"
+                type="button">
+
+                <i class="fa-solid fa-calendar-xmark"></i>
+
+                Block Date
+
+            </button>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             STATS
+        ================================================== -->
+
+        <div class="stats-grid">
+
+
+            <!-- WORKING DAYS -->
+
+            <div class="stat-card">
+
+
+                <div class="stat-top">
+
+
+                    <div class="stat-title">
+                        Working Days
+                    </div>
+
+
+                    <div class="stat-icon">
+
+                        <i class="fa-regular fa-calendar-check"></i>
+
+                    </div>
+
+
+                </div>
+
+
+                <div
+                    class="stat-number"
+                    id="workingDays">
+
+                    {{ working_days }}
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- DAILY HOURS -->
+
+            <div class="stat-card green">
+
+
+                <div class="stat-top">
+
+
+                    <div class="stat-title">
+                        Daily Hours
+                    </div>
+
+
+                    <div class="stat-icon">
+
+                        <i class="fa-regular fa-clock"></i>
+
+                    </div>
+
+
+                </div>
+
+
+                <div
+                    class="stat-number"
+                    id="dailyHours">
+
+                    {{ daily_hours }}
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- SLOT -->
+
+            <div class="stat-card orange">
+
+
+                <div class="stat-top">
+
+
+                    <div class="stat-title">
+                        Slot Duration
+                    </div>
+
+
+                    <div class="stat-icon">
+
+                        <i class="fa-solid fa-stopwatch"></i>
+
+                    </div>
+
+
+                </div>
+
+
+                <div
+                    class="stat-number"
+                    id="slotDuration">
+
+                    {{ slot_duration }}
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- BLOCKED -->
+
+            <div class="stat-card red">
+
+
+                <div class="stat-top">
+
+
+                    <div class="stat-title">
+                        Blocked Dates
+                    </div>
+
+
+                    <div class="stat-icon">
+
+                        <i class="fa-solid fa-calendar-xmark"></i>
+
+                    </div>
+
+
+                </div>
+
+
+                <div
+                    class="stat-number"
+                    id="blockedCount">
+
+                    {{ blocked_count }}
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             WEEKLY WORKING SCHEDULE
+        ================================================== -->
+
+        <div class="section-card">
+
+
+            <div class="section-header">
+
+
+                <div>
+
+                    <div class="section-title">
+
+                        Weekly Working Schedule
+
+                    </div>
+
+
+                    <div class="section-subtitle">
+
+                        Set regular days and hours
+                        when clients can book appointments.
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="small-btn"
+                    id="saveScheduleBtn"
+                    type="button">
+
+                    <i class="fa-solid fa-check"></i>
+
+                    Save Schedule
+
+                </button>
+
+
+            </div>
+
+
+
+            <div>
+
+
+                {% for day in weekly_schedule %}
+
+
+                <div class="day-row">
+
+
+                    <!-- DAY -->
+
+                    <div class="day-name">
+
+
+                        <div class="day-icon">
+
+
+                            {% if day.day == "Sunday" %}
+
+                                <i class="fa-solid fa-calendar-xmark"></i>
+
+                            {% else %}
+
+                                <i class="fa-solid fa-calendar-day"></i>
+
+                            {% endif %}
+
+
+                        </div>
+
+
+                        <div>
+
+
+                            <div class="day-title">
+
+                                {{ day.day }}
+
+                            </div>
+
+
+                            <div class="day-subtitle">
+
+
+                                {% if day.day == "Saturday" %}
+
+                                    Weekend
+
+                                {% elif day.day == "Sunday" %}
+
+                                    Weekly Holiday
+
+                                {% else %}
+
+                                    Weekday
+
+                                {% endif %}
+
+
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- TOGGLE -->
+
+                    <div class="toggle-wrap">
+
+
+                        <label class="toggle">
+
+
+                            <input
+                                type="checkbox"
+                                class="day-toggle"
+                                data-day="{{ day.day }}"
+                                {% if day.available and day.day != "Sunday" %}
+                                    checked
+                                {% endif %}
+                                {% if day.day == "Sunday" %}
+                                    disabled
+                                {% endif %}
+                            >
+
+
+                            <span class="slider"></span>
+
+
+                        </label>
+
+
+                        <span
+                            class="{% if day.available and day.day != 'Sunday' %}
+                                        open-text
+                                    {% else %}
+                                        closed-text
+                                    {% endif %}">
+
+                            {% if day.available and day.day != "Sunday" %}
+
+                                Open
+
+                            {% else %}
+
+                                Closed
+
+                            {% endif %}
+
+                        </span>
+
+
+                    </div>
+
+
+
+                    <!-- TIME -->
+
+                    <div class="time-range">
+
+
+                        <input
+                            type="time"
+                            class="time-input start-time"
+                            value="{{ day.start_time }}"
+                            data-day="{{ day.day }}"
+                            min="09:00"
+                            max="19:00"
+                            {% if not day.available or day.day == "Sunday" %}
+                                disabled
+                            {% endif %}
+                        >
+
+
+                        <span class="time-separator">
+                            to
+                        </span>
+
+
+                        <input
+                            type="time"
+                            class="time-input end-time"
+                            value="{{ day.end_time }}"
+                            data-day="{{ day.day }}"
+                            min="09:00"
+                            max="19:00"
+                            {% if not day.available or day.day == "Sunday" %}
+                                disabled
+                            {% endif %}
+                        >
+
+
+                    </div>
+
+
+
+                    <!-- BREAK -->
+
+                    <div class="break-text">
+
+
+                        {% if day.day == "Saturday" %}
+
+                            Break: None
+
+                        {% elif day.day == "Sunday" %}
+
+                            No appointments
+
+                        {% else %}
+
+                            Break: 1:00 PM – 2:00 PM
+
+                        {% endif %}
+
+
+                    </div>
+
+
+                </div>
+
+
+                {% endfor %}
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             APPOINTMENT SETTINGS
+        ================================================== -->
+
+        <div class="section-card">
+
+
+            <div class="section-header">
+
+
+                <div>
+
+
+                    <div class="section-title">
+
+                        Appointment Settings
+
+                    </div>
+
+
+                    <div class="section-subtitle">
+
+                        Configure how appointment
+                        bookings work for clients.
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="settings-grid">
+
+
+                <!-- SLOT -->
+
+                <div class="setting-box">
+
+
+                    <div class="setting-heading">
+
+
+                        <div class="setting-icon">
+
+                            <i class="fa-solid fa-stopwatch"></i>
+
+                        </div>
+
+
+                        <div>
+
+
+                            <div class="setting-title">
+                                Appointment Duration
+                            </div>
+
+
+                            <div class="setting-desc">
+
+                                Default time for each appointment.
+
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div class="setting-control">
+
+
+                        <span class="setting-label">
+                            Slot duration
+                        </span>
+
+
+                        <select
+                            class="setting-select"
+                            id="slotSelect">
+
+
+                            <option
+                                value="15"
+                                {% if slot_duration == 15 %}
+                                    selected
+                                {% endif %}>
+
+                                15 Minutes
+
+                            </option>
+
+
+                            <option
+                                value="30"
+                                {% if slot_duration == 30 %}
+                                    selected
+                                {% endif %}>
+
+                                30 Minutes
+
+                            </option>
+
+
+                            <option
+                                value="45"
+                                {% if slot_duration == 45 %}
+                                    selected
+                                {% endif %}>
+
+                                45 Minutes
+
+                            </option>
+
+
+                            <option
+                                value="60"
+                                {% if slot_duration == 60 %}
+                                    selected
+                                {% endif %}>
+
+                                1 Hour
+
+                            </option>
+
+
+                            <option
+                                value="90"
+                                {% if slot_duration == 90 %}
+                                    selected
+                                {% endif %}>
+
+                                1.5 Hours
+
+                            </option>
+
+
+                        </select>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- ADVANCE -->
+
+                <div class="setting-box">
+
+
+                    <div class="setting-heading">
+
+
+                        <div class="setting-icon">
+
+                            <i class="fa-solid fa-calendar-days"></i>
+
+                        </div>
+
+
+                        <div>
+
+
+                            <div class="setting-title">
+                                Advance Booking
+                            </div>
+
+
+                            <div class="setting-desc">
+
+                                How far ahead clients can book.
+
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div class="setting-control">
+
+
+                        <span class="setting-label">
+                            Booking window
+                        </span>
+
+
+                        <select
+                            class="setting-select"
+                            id="advanceBooking">
+
+
+                            <option value="7"
+                                {% if advance_booking == 7 %}
+                                    selected
+                                {% endif %}>
+                                7 Days
+                            </option>
+
+
+                            <option value="15"
+                                {% if advance_booking == 15 %}
+                                    selected
+                                {% endif %}>
+                                15 Days
+                            </option>
+
+
+                            <option value="30"
+                                {% if advance_booking == 30 %}
+                                    selected
+                                {% endif %}>
+                                30 Days
+                            </option>
+
+
+                            <option value="60"
+                                {% if advance_booking == 60 %}
+                                    selected
+                                {% endif %}>
+                                60 Days
+                            </option>
+
+
+                            <option value="90"
+                                {% if advance_booking == 90 %}
+                                    selected
+                                {% endif %}>
+                                90 Days
+                            </option>
+
+
+                        </select>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- BUFFER -->
+
+                <div class="setting-box">
+
+
+                    <div class="setting-heading">
+
+
+                        <div class="setting-icon">
+
+                            <i class="fa-solid fa-mug-hot"></i>
+
+                        </div>
+
+
+                        <div>
+
+
+                            <div class="setting-title">
+                                Break Time
+                            </div>
+
+
+                            <div class="setting-desc">
+
+                                Keep time between appointments.
+
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div class="setting-control">
+
+
+                        <span class="setting-label">
+                            Buffer time
+                        </span>
+
+
+                        <select
+                            class="setting-select"
+                            id="bufferTime">
+
+
+                            <option value="0"
+                                {% if buffer_time == 0 %}
+                                    selected
+                                {% endif %}>
+
+                                No Buffer
+
+                            </option>
+
+
+                            <option value="10"
+                                {% if buffer_time == 10 %}
+                                    selected
+                                {% endif %}>
+
+                                10 Minutes
+
+                            </option>
+
+
+                            <option value="15"
+                                {% if buffer_time == 15 %}
+                                    selected
+                                {% endif %}>
+
+                                15 Minutes
+
+                            </option>
+
+
+                            <option value="30"
+                                {% if buffer_time == 30 %}
+                                    selected
+                                {% endif %}>
+
+                                30 Minutes
+
+                            </option>
+
+
+                        </select>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- REMINDER -->
+
+                <div class="setting-box">
+
+
+                    <div class="setting-heading">
+
+
+                        <div class="setting-icon">
+
+                            <i class="fa-solid fa-bell"></i>
+
+                        </div>
+
+
+                        <div>
+
+
+                            <div class="setting-title">
+                                Reminder
+                            </div>
+
+
+                            <div class="setting-desc">
+
+                                Appointment reminder timing.
+
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div class="setting-control">
+
+
+                        <span class="setting-label">
+                            Reminder before
+                        </span>
+
+
+                        <select
+                            class="setting-select"
+                            id="reminder">
+
+
+                            <option value="1"
+                                {% if reminder == 1 %}
+                                    selected
+                                {% endif %}>
+
+                                1 Hour
+
+                            </option>
+
+
+                            <option value="6"
+                                {% if reminder == 6 %}
+                                    selected
+                                {% endif %}>
+
+                                6 Hours
+
+                            </option>
+
+
+                            <option value="24"
+                                {% if reminder == 24 %}
+                                    selected
+                                {% endif %}>
+
+                                24 Hours
+
+                            </option>
+
+
+                            <option value="48"
+                                {% if reminder == 48 %}
+                                    selected
+                                {% endif %}>
+
+                                48 Hours
+
+                            </option>
+
+
+                        </select>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             BLOCKED DATES
+        ================================================== -->
+
+        <div class="section-card">
+
+
+            <div class="section-header">
+
+
+                <div>
+
+
+                    <div class="section-title">
+                        Blocked Dates
+                    </div>
+
+
+                    <div class="section-subtitle">
+
+                        Dates when appointments
+                        should not be available.
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="blocked-header-right">
+
+
+                    <button
+                        class="small-btn"
+                        id="addBlockedButton"
+                        type="button">
+
+                        <i class="fa-solid fa-plus"></i>
+
+                        Add Blocked Date
+
+                    </button>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="blocked-table-wrap">
+
+
+                <table class="blocked-table">
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>DATE</th>
+
+                            <th>REASON</th>
+
+                            <th>TYPE</th>
+
+                            <th>NOTES</th>
+
+                            <th>ACTION</th>
+
+                        </tr>
+
+                    </thead>
+
+
+
+                    <tbody id="blockedBody">
+
+
+                    {% for item in blocked_dates %}
+
+
+                    <tr
+                        class="blocked-row"
+                        data-id="{{ item.id }}"
+                        data-date="{{ item.date }}"
+                        data-type="{{ item.type }}"
+                        data-reason="{{ item.reason }}"
+                        data-notes="{{ item.notes or '' }}"
+                    >
+
+
+                        <!-- DATE -->
+
+                        <td>
+
+
+                            <div class="blocked-date">
+
+
+                                <div class="blocked-date-box">
+
+
+                                    <div class="blocked-month">
+
+                                        {% set months = {
+                                            "01":"Jan",
+                                            "02":"Feb",
+                                            "03":"Mar",
+                                            "04":"Apr",
+                                            "05":"May",
+                                            "06":"Jun",
+                                            "07":"Jul",
+                                            "08":"Aug",
+                                            "09":"Sep",
+                                            "10":"Oct",
+                                            "11":"Nov",
+                                            "12":"Dec"
+                                        } %}
+
+                                        {{ months.get(item.date[5:7], item.date[5:7]) }}
+
+                                    </div>
+
+
+                                    <div class="blocked-day">
+
+                                        {{ item.date[8:10] }}
+
+                                    </div>
+
+
+                                </div>
+
+
+                                <span>
+
+                                    {{ item.date[:4] }}
+
+                                </span>
+
+
+                            </div>
+
+
+                        </td>
+
+
+
+                        <!-- REASON -->
+
+                        <td>
+
+                            <span class="reason">
+
+                                {{ item.reason }}
+
+                            </span>
+
+                        </td>
+
+
+
+                        <!-- TYPE -->
+
+                        <td>
+
+
+                            <span
+                                class="type-badge
+                                {% if item.type == 'Holiday' %}
+                                    holiday
+                                {% elif item.type == 'Leave' %}
+                                    leave
+                                {% else %}
+                                    personal
+                                {% endif %}">
+
+                                {{ item.type }}
+
+                            </span>
+
+
+                        </td>
+
+
+
+                        <!-- NOTES -->
+
+                        <td>
+
+                            {{ item.notes or "—" }}
+
+                        </td>
+
+
+
+                        <!-- ACTION -->
+
+                        <td>
+
+
+                            <div class="table-actions">
+
+
+                                <button
+                                    class="action-btn edit-block-btn"
+                                    data-id="{{ item.id }}"
+                                    type="button"
+                                    title="Edit">
+
+                                    <i class="fa-regular fa-pen-to-square"></i>
+
+                                </button>
+
+
+                                <button
+                                    class="action-btn delete delete-block-btn"
+                                    data-id="{{ item.id }}"
+                                    type="button"
+                                    title="Delete">
+
+                                    <i class="fa-regular fa-trash-can"></i>
+
+                                </button>
+
+
+                            </div>
+
+
+                        </td>
+
+
+                    </tr>
+
+
+                    {% else %}
+
+
+                    <tr id="blockedEmpty">
+
+
+                        <td colspan="5">
+
+
+                            <div class="empty-state">
+
+
+                                <div class="empty-icon">
+
+                                    <i class="fa-regular fa-calendar"></i>
+
+                                </div>
+
+
+                                <h3>
+                                    No blocked dates
+                                </h3>
+
+
+                                <p>
+
+                                    Add holidays, leave
+                                    or personal unavailable dates here.
+
+                                </p>
+
+
+                            </div>
+
+
+                        </td>
+
+
+                    </tr>
+
+
+                    {% endfor %}
+
+
+                    </tbody>
+
+
+                </table>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+</main>
+
+
+
+<!-- =========================================================
+     BLOCK DATE MODAL
+========================================================= -->
+
+<div
+    class="modal-overlay"
+    id="blockDateModal">
+
+
+    <div class="modal">
+
+
+        <div class="modal-header">
+
+
+            <div>
+
+
+                <div
+                    class="modal-title"
+                    id="modalTitle">
+
+                    Block Date
+
+                </div>
+
+
+                <div class="modal-subtitle">
+
+                    Make a date unavailable
+                    for appointment booking.
+
+                </div>
+
+
+            </div>
+
+
+            <button
+                class="modal-close"
+                id="closeBlockModal"
+                type="button">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+
+        </div>
+
+
+
+        <form
+            id="blockDateForm"
+            novalidate>
+
+
+            <div class="modal-body">
+
+
+                <input
+                    type="hidden"
+                    id="editingBlockedId">
+
+
+                <div class="form-grid">
+
+
+                    <!-- DATE -->
+
+                    <div class="form-group">
+
+
+                        <label
+                            class="form-label"
+                            for="blockedDate">
+
+                            Date
+                            <span class="required">*</span>
+
+                        </label>
+
+
+                        <input
+                            type="date"
+                            class="form-control"
+                            id="blockedDate"
+                            required>
+
+
+                        <span
+                            class="field-error"
+                            id="blockedDateError">
+                        </span>
+
+
+                    </div>
+
+
+
+                    <!-- TYPE -->
+
+                    <div class="form-group">
+
+
+                        <label
+                            class="form-label"
+                            for="blockedType">
+
+                            Type
+                            <span class="required">*</span>
+
+                        </label>
+
+
+                        <select
+                            class="form-control"
+                            id="blockedType"
+                            required>
+
+
+                            <option value="">
+                                Select Type
+                            </option>
+
+
+                            <option value="Holiday">
+                                Holiday
+                            </option>
+
+
+                            <option value="Leave">
+                                Leave
+                            </option>
+
+
+                            <option value="Personal">
+                                Personal
+                            </option>
+
+
+                        </select>
+
+
+                        <span
+                            class="field-error"
+                            id="blockedTypeError">
+                        </span>
+
+
+                    </div>
+
+
+
+                    <!-- REASON -->
+
+                    <div class="form-group full">
+
+
+                        <label
+                            class="form-label"
+                            for="blockedReason">
+
+                            Reason
+                            <span class="required">*</span>
+
+                        </label>
+
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="blockedReason"
+                            maxlength="150"
+                            placeholder="e.g. Court Holiday"
+                            required>
+
+
+                        <span
+                            class="field-error"
+                            id="blockedReasonError">
+                        </span>
+
+
+                    </div>
+
+
+
+                    <!-- NOTES -->
+
+                    <div class="form-group full">
+
+
+                        <label
+                            class="form-label"
+                            for="blockedNotes">
+
+                            Notes
+
+                        </label>
+
+
+                        <textarea
+                            class="form-control"
+                            id="blockedNotes"
+                            maxlength="500"
+                            placeholder="Additional information..."></textarea>
+
+
+                        <span
+                            class="field-error"
+                            id="blockedNotesError">
+                        </span>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="modal-footer">
+
+
+                <button
+                    type="button"
+                    class="modal-btn"
+                    id="cancelBlockButton">
+
+                    Cancel
+
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="modal-btn primary"
+                    id="blockSubmitButton">
+
+                    <i class="fa-solid fa-calendar-xmark"></i>
+
+                    Block Date
+
+                </button>
+
+
+            </div>
+
+
+        </form>
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =========================================================
+     TOAST
+========================================================= -->
+
+<div
+    class="toast"
+    id="toast">
+
+    <i
+        id="toastIcon"
+        class="fa-solid fa-circle-check">
+    </i>
+
+    <span id="toastMessage">
+        Saved successfully.
+    </span>
+
+</div>
+
+
+
+<script>
+
+/* =========================================================
+   DOM ELEMENTS
+========================================================= */
+
+const sidebar =
+    document.getElementById(
+        "sidebar"
+    );
+
+const sidebarOverlay =
+    document.getElementById(
+        "sidebarOverlay"
+    );
+
+const mobileMenuBtn =
+    document.getElementById(
+        "mobileMenuBtn"
+    );
+
+const notificationButton =
+    document.getElementById(
+        "notificationButton"
+    );
+
+
+/* =========================================================
+   MOBILE SIDEBAR
+========================================================= */
+
+if (mobileMenuBtn) {
+
+    mobileMenuBtn.addEventListener(
+        "click",
+        function () {
+
+            sidebar.classList.toggle(
+                "open"
+            );
+
+            sidebarOverlay.classList.toggle(
+                "active"
+            );
+
+        }
+    );
+
+}
+
+
+if (sidebarOverlay) {
+
+    sidebarOverlay.addEventListener(
+        "click",
+        function () {
+
+            sidebar.classList.remove(
+                "open"
+            );
+
+            sidebarOverlay.classList.remove(
+                "active"
+            );
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   NOTIFICATION
+========================================================= */
+
+if (notificationButton) {
+
+    notificationButton.addEventListener(
+        "click",
+        function () {
+
+            window.location.href =
+                "{{ url_for('admin.admin_notifications') }}";
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+let toastTimer = null;
+
+
+function showToast(
+    message,
+    type = "success"
+) {
+
+    const toast =
+        document.getElementById(
+            "toast"
+        );
+
+    const toastIcon =
+        document.getElementById(
+            "toastIcon"
+        );
+
+    const toastMessage =
+        document.getElementById(
+            "toastMessage"
+        );
+
+
+    toastMessage.textContent =
+        message;
+
+
+    toast.classList.remove(
+        "success",
+        "error"
+    );
+
+
+    toast.classList.add(
+        type
+    );
+
+
+    if (type === "success") {
+
+        toastIcon.className =
+            "fa-solid fa-circle-check";
+
+    } else {
+
+        toastIcon.className =
+            "fa-solid fa-circle-exclamation";
+
+    }
+
+
+    toast.classList.add(
+        "show"
+    );
+
+
+    clearTimeout(
+        toastTimer
+    );
+
+
+    toastTimer =
+        setTimeout(
+            function () {
+
+                toast.classList.remove(
+                    "show"
+                );
+
+            },
+            3500
+        );
+
+}
+
+
+/* =========================================================
+   DATE HELPERS
+========================================================= */
+
+function getTodayString() {
+
+    const today =
+        new Date();
+
+    const year =
+        today.getFullYear();
+
+    const month =
+        String(
+            today.getMonth() + 1
+        ).padStart(
+            2,
+            "0"
+        );
+
+    const day =
+        String(
+            today.getDate()
+        ).padStart(
+            2,
+            "0"
+        );
+
+    return (
+        `${year}-${month}-${day}`
+    );
+}
+
+
+const blockedDateInput =
+    document.getElementById(
+        "blockedDate"
+    );
+
+
+blockedDateInput.min =
+    getTodayString();
+
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+const blockModal =
+    document.getElementById(
+        "blockDateModal"
+    );
+
+const blockDateForm =
+    document.getElementById(
+        "blockDateForm"
+    );
+
+const editingBlockedId =
+    document.getElementById(
+        "editingBlockedId"
+    );
+
+const blockSubmitButton =
+    document.getElementById(
+        "blockSubmitButton"
+    );
+
+const modalTitle =
+    document.getElementById(
+        "modalTitle"
+    );
+
+
+function openBlockModal() {
+
+    blockModal.classList.add(
+        "active"
+    );
+
+}
+
+
+function closeBlockModal() {
+
+    blockModal.classList.remove(
+        "active"
+    );
+
+}
+
+
+function resetBlockForm() {
+
+    blockDateForm.reset();
+
+    editingBlockedId.value =
+        "";
+
+    modalTitle.textContent =
+        "Block Date";
+
+    blockSubmitButton.innerHTML = `
+        <i class="fa-solid fa-calendar-xmark"></i>
+        Block Date
+    `;
+
+
+    clearValidation();
+
+
+    blockedDateInput.min =
+        getTodayString();
+
+}
+
+
+/* =========================================================
+   OPEN MODAL
+========================================================= */
+
+document
+    .getElementById(
+        "openBlockButton"
+    )
+    .addEventListener(
+        "click",
+        function () {
+
+            resetBlockForm();
+
+            openBlockModal();
+
+        }
+    );
+
+
+document
+    .getElementById(
+        "addBlockedButton"
+    )
+    .addEventListener(
+        "click",
+        function () {
+
+            resetBlockForm();
+
+            openBlockModal();
+
+        }
+    );
+
+
+/* =========================================================
+   CLOSE MODAL
+========================================================= */
+
+document
+    .getElementById(
+        "closeBlockModal"
+    )
+    .addEventListener(
+        "click",
+        closeBlockModal
+    );
+
+
+document
+    .getElementById(
+        "cancelBlockButton"
+    )
+    .addEventListener(
+        "click",
+        closeBlockModal
+    );
+
+
+blockModal.addEventListener(
+    "click",
+    function (event) {
+
+        if (
+            event.target === blockModal
+        ) {
+
+            closeBlockModal();
+
+        }
+
+    }
+);
+
+
+document.addEventListener(
+    "keydown",
+    function (event) {
+
+        if (
+            event.key === "Escape"
+            &&
+            blockModal.classList.contains(
+                "active"
+            )
+        ) {
+
+            closeBlockModal();
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   WEEKLY TOGGLE
+========================================================= */
+
+document
+    .querySelectorAll(
+        ".day-toggle"
+    )
+    .forEach(
+        function (toggle) {
+
+            toggle.addEventListener(
+                "change",
+                function () {
+
+                    const row =
+                        this.closest(
+                            ".day-row"
+                        );
+
+                    const day =
+                        this.dataset.day;
+
+
+                    /*
+                       Sunday can never be opened.
+                    */
+
+                    if (
+                        day === "Sunday"
+                    ) {
+
+                        this.checked =
+                            false;
+
+                        return;
+
+                    }
+
+
+                    const inputs =
+                        row.querySelectorAll(
+                            ".time-input"
+                        );
+
+
+                    const status =
+                        row.querySelector(
+                            ".open-text, .closed-text"
+                        );
+
+
+                    inputs.forEach(
+                        function (input) {
+
+                            input.disabled =
+                                !toggle.checked;
+
+                        }
+                    );
+
+
+                    if (
+                        toggle.checked
+                    ) {
+
+                        status.className =
+                            "open-text";
+
+                        status.textContent =
+                            "Open";
+
+                    } else {
+
+                        status.className =
+                            "closed-text";
+
+                        status.textContent =
+                            "Closed";
+
+                    }
+
+                }
+            );
+
+        }
+    );
+
+
+/* =========================================================
+   TIME VALIDATION FRONTEND
+========================================================= */
+
+function validateScheduleRow(
+    row
+) {
+
+    const toggle =
+        row.querySelector(
+            ".day-toggle"
+        );
+
+    const start =
+        row.querySelector(
+            ".start-time"
+        );
+
+    const end =
+        row.querySelector(
+            ".end-time"
+        );
+
+
+    const day =
+        toggle.dataset.day;
+
+
+    if (
+        day === "Sunday"
+    ) {
+
+        return {
+            valid: true
+        };
+
+    }
+
+
+    if (
+        !toggle.checked
+    ) {
+
+        return {
+            valid: true
+        };
+
+    }
+
+
+    if (
+        !start.value
+        ||
+        !end.value
+    ) {
+
+        return {
+
+            valid: false,
+
+            message:
+                `${day}: Start time and end time are required.`
+        };
+
+    }
+
+
+    if (
+        start.value < "09:00"
+    ) {
+
+        return {
+
+            valid: false,
+
+            message:
+                `${day}: Working time cannot start before 09:00 AM.`
+        };
+
+    }
+
+
+    if (
+        end.value > "19:00"
+    ) {
+
+        return {
+
+            valid: false,
+
+            message:
+                `${day}: Working time cannot end after 07:00 PM.`
+        };
+
+    }
+
+
+    if (
+        start.value >= end.value
+    ) {
+
+        return {
+
+            valid: false,
+
+            message:
+                `${day}: End time must be later than start time.`
+        };
+
+    }
+
+
+    return {
+        valid: true
+    };
+
+}
+
+
+/* =========================================================
+   SAVE WEEKLY SCHEDULE
+========================================================= */
+
+document
+    .getElementById(
+        "saveScheduleBtn"
+    )
+    .addEventListener(
+        "click",
+        async function () {
+
+
+            const button =
+                this;
+
+
+            const schedule = [];
+
+
+            const rows =
+                document.querySelectorAll(
+                    ".day-row"
+                );
+
+
+            for (
+                const row of rows
+            ) {
+
+                const validation =
+                    validateScheduleRow(
+                        row
+                    );
+
+
+                if (
+                    !validation.valid
+                ) {
+
+                    showToast(
+                        validation.message,
+                        "error"
+                    );
+
+                    return;
+
+                }
+
+
+                const toggle =
+                    row.querySelector(
+                        ".day-toggle"
+                    );
+
+                const start =
+                    row.querySelector(
+                        ".start-time"
+                    );
+
+                const end =
+                    row.querySelector(
+                        ".end-time"
+                    );
+
+
+                schedule.push({
+
+                    day:
+                        toggle.dataset.day,
+
+                    available:
+                        toggle.checked,
+
+                    start_time:
+                        toggle.checked
+                        ? start.value
+                        : "",
+
+                    end_time:
+                        toggle.checked
+                        ? end.value
+                        : ""
+
+                });
+
+            }
+
+
+            const oldText =
+                button.innerHTML;
+
+
+            button.disabled =
+                true;
+
+
+            button.innerHTML = `
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                Saving...
+            `;
+
+
+            try {
+
+
+                const response =
+                    await fetch(
+                        "{{ url_for('admin.save_availability_schedule') }}",
+                        {
+
+                            method:
+                                "POST",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json"
+                            },
+
+                            body:
+                                JSON.stringify({
+                                    schedule:
+                                        schedule
+                                })
+
+                        }
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                if (
+                    !response.ok
+                    ||
+                    !data.success
+                ) {
+
+                    showToast(
+                        data.message
+                        ||
+                        "Unable to save schedule.",
+                        "error"
+                    );
+
+                    return;
+
+                }
+
+
+                document
+                    .getElementById(
+                        "workingDays"
+                    )
+                    .textContent =
+                    data.working_days;
+
+
+                document
+                    .getElementById(
+                        "dailyHours"
+                    )
+                    .textContent =
+                    data.daily_hours;
+
+
+                showToast(
+                    data.message
+                    ||
+                    "Weekly schedule saved successfully.",
+                    "success"
+                );
+
+
+            }
+
+            catch (error) {
+
+                console.error(
+                    "Schedule Error:",
+                    error
+                );
+
+
+                showToast(
+                    "Server error. Please try again.",
+                    "error"
+                );
+
+            }
+
+            finally {
+
+                button.disabled =
+                    false;
+
+                button.innerHTML =
+                    oldText;
+
+            }
+
+        }
+    );
+
+
+/* =========================================================
+   TIME INPUT CHANGE VALIDATION
+========================================================= */
+
+document
+    .querySelectorAll(
+        ".start-time, .end-time"
+    )
+    .forEach(
+        function (input) {
+
+            input.addEventListener(
+                "change",
+                function () {
+
+                    if (
+                        !this.value
+                    ) {
+
+                        return;
+
+                    }
+
+
+                    if (
+                        this.value < "09:00"
+                    ) {
+
+                        this.value =
+                            "09:00";
+
+                        showToast(
+                            "Working hours cannot start before 09:00 AM.",
+                            "error"
+                        );
+
+                    }
+
+
+                    if (
+                        this.value > "19:00"
+                    ) {
+
+                        this.value =
+                            "19:00";
+
+                        showToast(
+                            "Working hours cannot end after 07:00 PM.",
+                            "error"
+                        );
+
+                    }
+
+                }
+            );
+
+        }
+    );
+
+
+/* =========================================================
+   SAVE SETTINGS
+========================================================= */
+
+const settingsElements = [
+
+    "slotSelect",
+
+    "advanceBooking",
+
+    "bufferTime",
+
+    "reminder"
+
+];
+
+
+settingsElements.forEach(
+    function (id) {
+
+        const element =
+            document.getElementById(
+                id
+            );
+
+
+        element.addEventListener(
+            "change",
+            saveSettings
+        );
+
+    }
+);
+
+
+async function saveSettings() {
+
+
+    const slotDuration =
+        Number(
+            document
+                .getElementById(
+                    "slotSelect"
+                )
+                .value
+        );
+
+
+    const advanceBooking =
+        Number(
+            document
+                .getElementById(
+                    "advanceBooking"
+                )
+                .value
+        );
+
+
+    const bufferTime =
+        Number(
+            document
+                .getElementById(
+                    "bufferTime"
+                )
+                .value
+        );
+
+
+    const reminder =
+        Number(
+            document
+                .getElementById(
+                    "reminder"
+                )
+                .value
+        );
+
+
+    /*
+       Update statistic instantly.
+    */
+
+    document
+        .getElementById(
+            "slotDuration"
+        )
+        .textContent =
+        slotDuration;
+
+
+    try {
+
+
+        const response =
+            await fetch(
+                "{{ url_for('admin.save_availability_settings') }}",
+                {
+
+                    method:
+                        "POST",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json"
+
+                    },
+
+                    body:
+                        JSON.stringify({
+
+                            slot_duration:
+                                slotDuration,
+
+                            advance_booking:
+                                advanceBooking,
+
+                            buffer_time:
+                                bufferTime,
+
+                            reminder:
+                                reminder
+
+                        })
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (
+            !response.ok
+            ||
+            !data.success
+        ) {
+
+            showToast(
+                data.message
+                ||
+                "Unable to save settings.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        showToast(
+            "Appointment settings saved successfully.",
+            "success"
+        );
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Settings Error:",
+            error
+        );
+
+
+        showToast(
+            "Unable to save appointment settings.",
+            "error"
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   BLOCKED DATE VALIDATION
+========================================================= */
+
+function clearValidation() {
+
+
+    document
+        .querySelectorAll(
+            ".field-error"
+        )
+        .forEach(
+            function (element) {
+
+                element.textContent =
+                    "";
+
+                element.style.display =
+                    "none";
+
+            }
+        );
+
+
+    document
+        .querySelectorAll(
+            ".form-control"
+        )
+        .forEach(
+            function (element) {
+
+                element.classList.remove(
+                    "invalid",
+                    "valid"
+                );
+
+            }
+        );
+
+}
+
+
+function showFieldError(
+    inputId,
+    errorId,
+    message
+) {
+
+    const input =
+        document.getElementById(
+            inputId
+        );
+
+    const error =
+        document.getElementById(
+            errorId
+        );
+
+
+    input.classList.add(
+        "invalid"
+    );
+
+
+    input.classList.remove(
+        "valid"
+    );
+
+
+    error.textContent =
+        message;
+
+
+    error.style.display =
+        "block";
+
+}
+
+
+function markFieldValid(
+    inputId
+) {
+
+    const input =
+        document.getElementById(
+            inputId
+        );
+
+
+    input.classList.remove(
+        "invalid"
+    );
+
+
+    input.classList.add(
+        "valid"
+    );
+
+}
+
+
+function validateBlockedForm() {
+
+
+    clearValidation();
+
+
+    const date =
+        blockedDateInput.value.trim();
+
+
+    const type =
+        document
+            .getElementById(
+                "blockedType"
+            )
+            .value.trim();
+
+
+    const reason =
+        document
+            .getElementById(
+                "blockedReason"
+            )
+            .value.trim();
+
+
+    const notes =
+        document
+            .getElementById(
+                "blockedNotes"
+            )
+            .value.trim();
+
+
+    let valid =
+        true;
+
+
+    if (!date) {
+
+        showFieldError(
+            "blockedDate",
+            "blockedDateError",
+            "Please select a date."
+        );
+
+        valid =
+            false;
+
+    } else {
+
+        const today =
+            getTodayString();
+
+
+        if (
+            date < today
+        ) {
+
+            showFieldError(
+                "blockedDate",
+                "blockedDateError",
+                "Past dates cannot be blocked."
+            );
+
+            valid =
+                false;
+
+        } else {
+
+            markFieldValid(
+                "blockedDate"
+            );
+
+        }
+
+    }
+
+
+    if (!type) {
+
+        showFieldError(
+            "blockedType",
+            "blockedTypeError",
+            "Please select a type."
+        );
+
+        valid =
+            false;
+
+    } else {
+
+        markFieldValid(
+            "blockedType"
+        );
+
+    }
+
+
+    if (!reason) {
+
+        showFieldError(
+            "blockedReason",
+            "blockedReasonError",
+            "Reason is required."
+        );
+
+        valid =
+            false;
+
+    } else if (
+        reason.length > 150
+    ) {
+
+        showFieldError(
+            "blockedReason",
+            "blockedReasonError",
+            "Reason cannot exceed 150 characters."
+        );
+
+        valid =
+            false;
+
+    } else {
+
+        markFieldValid(
+            "blockedReason"
+        );
+
+    }
+
+
+    if (
+        notes.length > 500
+    ) {
+
+        showFieldError(
+            "blockedNotes",
+            "blockedNotesError",
+            "Notes cannot exceed 500 characters."
+        );
+
+        valid =
+            false;
+
+    } else {
+
+        markFieldValid(
+            "blockedNotes"
+        );
+
+    }
+
+
+    return {
+
+        valid:
+            valid,
+
+        data: {
+
+            date:
+                date,
+
+            type:
+                type,
+
+            reason:
+                reason,
+
+            notes:
+                notes
+
+        }
+
+    };
+
+}
+
+
+/* =========================================================
+   LIVE FORM VALIDATION
+========================================================= */
+
+[
+    "blockedDate",
+    "blockedType",
+    "blockedReason",
+    "blockedNotes"
+]
+    .forEach(
+        function (id) {
+
+            document
+                .getElementById(id)
+                .addEventListener(
+                    "input",
+                    function () {
+
+                        clearValidation();
+
+                    }
+                );
+
+        }
+    );
+
+
+/* =========================================================
+   ADD / UPDATE BLOCKED DATE
+========================================================= */
+
+blockDateForm.addEventListener(
+    "submit",
+    async function (event) {
+
+        event.preventDefault();
+
+
+        const validation =
+            validateBlockedForm();
+
+
+        if (
+            !validation.valid
+        ) {
+
+            return;
+
+        }
+
+
+        const id =
+            editingBlockedId.value.trim();
+
+
+        const payload =
+            validation.data;
+
+
+        const url =
+            id
+
+            ? "{{ url_for('admin.update_blocked_date', blocked_id='__ID__') }}"
+                .replace(
+                    "__ID__",
+                    id
+                )
+
+            : "{{ url_for('admin.add_blocked_date') }}";
+
+
+        const method =
+            id
+            ? "PUT"
+            : "POST";
+
+
+        const originalText =
+            blockSubmitButton.innerHTML;
+
+
+        blockSubmitButton.disabled =
+            true;
+
+
+        blockSubmitButton.innerHTML = `
+            <i class="fa-solid fa-spinner fa-spin"></i>
+            Saving...
+        `;
+
+
+        try {
+
+
+            const response =
+                await fetch(
+                    url,
+                    {
+
+                        method:
+                            method,
+
+                        headers: {
+
+                            "Content-Type":
+                                "application/json"
+
+                        },
+
+                        body:
+                            JSON.stringify(
+                                payload
+                            )
+
+                    }
+                );
+
+
+            const data =
+                await response.json();
+
+
+            if (
+                !response.ok
+                ||
+                !data.success
+            ) {
+
+                showToast(
+                    data.message
+                    ||
+                    "Unable to save blocked date.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+
+            showToast(
+                data.message,
+                "success"
+            );
+
+
+            closeBlockModal();
+
+
+            setTimeout(
+                function () {
+
+                    location.reload();
+
+                },
+                600
+            );
+
+        }
+
+        catch (error) {
+
+            console.error(
+                "Blocked Date Error:",
+                error
+            );
+
+
+            showToast(
+                "Server error. Please try again.",
+                "error"
+            );
+
+        }
+
+        finally {
+
+            blockSubmitButton.disabled =
+                false;
+
+            blockSubmitButton.innerHTML =
+                originalText;
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   EDIT BLOCKED DATE
+========================================================= */
+
+document
+    .querySelectorAll(
+        ".edit-block-btn"
+    )
+    .forEach(
+        function (button) {
+
+            button.addEventListener(
+                "click",
+                function () {
+
+
+                    const row =
+                        this.closest(
+                            ".blocked-row"
+                        );
+
+
+                    const id =
+                        row.dataset.id;
+
+
+                    const dateValue =
+                        row.dataset.date
+                        || "";
+
+
+                    const typeValue =
+                        row.dataset.type
+                        || "";
+
+
+                    const reasonValue =
+                        row.dataset.reason
+                        || "";
+
+
+                    const notesValue =
+                        row.dataset.notes
+                        || "";
+
+
+                    editingBlockedId.value =
+                        id;
+
+
+                    blockedDateInput.value =
+                        dateValue;
+
+
+                    document
+                        .getElementById(
+                            "blockedType"
+                        )
+                        .value =
+                        typeValue;
+
+
+                    document
+                        .getElementById(
+                            "blockedReason"
+                        )
+                        .value =
+                        reasonValue;
+
+
+                    document
+                        .getElementById(
+                            "blockedNotes"
+                        )
+                        .value =
+                        notesValue;
+
+
+                    /*
+                       Important:
+                       Editing an existing date should allow
+                       its current date even though it could
+                       technically be today.
+                    */
+
+                    blockedDateInput.min =
+                        getTodayString();
+
+
+                    modalTitle.textContent =
+                        "Edit Blocked Date";
+
+
+                    blockSubmitButton.innerHTML = `
+                        <i class="fa-solid fa-pen"></i>
+                        Update Date
+                    `;
+
+
+                    clearValidation();
+
+
+                    openBlockModal();
+
+                }
+            );
+
+        }
+    );
+
+
+/* =========================================================
+   DELETE BLOCKED DATE
+========================================================= */
+
+document
+    .querySelectorAll(
+        ".delete-block-btn"
+    )
+    .forEach(
+        function (button) {
+
+            button.addEventListener(
+                "click",
+                async function () {
+
+
+                    const id =
+                        this.dataset.id;
+
+
+                    const confirmed =
+                        confirm(
+                            "Are you sure you want to remove this blocked date?"
+                        );
+
+
+                    if (!confirmed) {
+
+                        return;
+
+                    }
+
+
+                    const originalHTML =
+                        this.innerHTML;
+
+
+                    this.disabled =
+                        true;
+
+
+                    this.innerHTML = `
+                        <i class="fa-solid fa-spinner fa-spin"></i>
+                    `;
+
+
+                    const url =
+                        "{{ url_for('admin.delete_blocked_date', blocked_id='__ID__') }}"
+                            .replace(
+                                "__ID__",
+                                id
+                            );
+
+
+                    try {
+
+
+                        const response =
+                            await fetch(
+                                url,
+                                {
+
+                                    method:
+                                        "DELETE"
+
+                                }
+                            );
+
+
+                        const data =
+                            await response.json();
+
+
+                        if (
+                            !response.ok
+                            ||
+                            !data.success
+                        ) {
+
+                            showToast(
+                                data.message
+                                ||
+                                "Unable to delete blocked date.",
+                                "error"
+                            );
+
+                            return;
+
+                        }
+
+
+                        showToast(
+                            data.message,
+                            "success"
+                        );
+
+
+                        setTimeout(
+                            function () {
+
+                                location.reload();
+
+                            },
+                            600
+                        );
+
+                    }
+
+                    catch (error) {
+
+                        console.error(
+                            "Delete Error:",
+                            error
+                        );
+
+
+                        showToast(
+                            "Server error. Please try again.",
+                            "error"
+                        );
+
+                    }
+
+                    finally {
+
+                        this.disabled =
+                            false;
+
+                        this.innerHTML =
+                            originalHTML;
+
+                    }
+
+                }
+            );
+
+        }
+    );
+
+
+/* =========================================================
+   PREVENT SUNDAY FROM BEING ENABLED
+========================================================= */
+
+document
+    .querySelectorAll(
+        ".day-toggle"
+    )
+    .forEach(
+        function (toggle) {
+
+            if (
+                toggle.dataset.day === "Sunday"
+            ) {
+
+                toggle.checked =
+                    false;
+
+                toggle.disabled =
+                    true;
+
+            }
+
+        }
+    );
+
+
+</script>
+
+
+</body>
+
+</html>

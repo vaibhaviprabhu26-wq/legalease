@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FAQ | LegalEase</title>
+
+
+    <!-- ================= CSS ================= -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/faq.css') }}">
+
+
+    <!-- ================= FONT AWESOME ================= -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+                        NAVBAR START
+====================================================== -->
+
+<header>
+
+    <nav class="navbar">
+
+
+        <!-- LOGO -->
+
+        <div class="logo">
+
+            <i class="fa-solid fa-scale-balanced"></i>
+
+            <span>LegalEase</span>
+
+        </div>
+
+
+        <!-- NAV LINKS -->
+
+        <ul class="nav-links">
+
+
+            <!-- HOME -->
+
+            <li>
+
+                <a href="{{ url_for('home') }}">
+                    Home
+                </a>
+
+            </li>
+
+
+            <!-- APPOINTMENT -->
+
+            <li>
+
+                <a href="{{ url_for('auth.appointment') }}">
+                    Appointment
+                </a>
+
+            </li>
+
+
+            <!-- PRACTICE AREAS -->
+
+            <li class="dropdown">
+
+                <a href="#">
+
+                    Practice Areas
+
+                    <i class="fa-solid fa-angle-down"></i>
+
+                </a>
+
+
+                <ul class="dropdown-menu">
+
+
+                    <li>
+                        <a href="#">Criminal Law</a>
+                    </li>
+
+
+                    <li>
+                        <a href="#">Civil Law</a>
+                    </li>
+
+
+                    <li>
+                        <a href="#">Family Law</a>
+                    </li>
+
+
+                    <li>
+                        <a href="#">Property Law</a>
+                    </li>
+
+
+                    <li>
+                        <a href="#">Corporate Law</a>
+                    </li>
+
+
+                    <li>
+                        <a href="#">Consumer Law</a>
+                    </li>
+
+                </ul>
+
+            </li>
+
+
+            <!-- OTHER -->
+
+            <li class="dropdown">
+
+                <a href="#">
+
+                    Other
+
+                    <i class="fa-solid fa-angle-down"></i>
+
+                </a>
+
+
+                <ul class="dropdown-menu">
+
+
+                    <!-- ABOUT -->
+
+                    <li>
+
+                        <a href="{{ url_for('about') }}">
+                            About Us
+                        </a>
+
+                    </li>
+
+
+                    <!-- FAQ -->
+
+                    <li>
+
+                        <a href="{{ url_for('faq') }}">
+                            FAQ
+                        </a>
+
+                    </li>
+
+
+                    <!-- CONTACT -->
+
+                    <li>
+
+                        <a href="{{ url_for('contact') }}">
+                            Contact Us
+                        </a>
+
+                    </li>
+
+
+                    <!-- PRIVACY -->
+
+                    <li>
+
+                        <a href="{{ url_for('privacy') }}">
+                            Privacy Policy
+                        </a>
+
+                    </li>
+
+
+                    <!-- TERMS -->
+
+                    <li>
+
+                        <a href="{{ url_for('terms') }}">
+                            Terms & Conditions
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </li>
+
+        </ul>
+
+
+
+        <div class="profile">
+
+
+             <a href="{{ url_for('auth.profile') }}">
+
+                <i class="fa-solid fa-user"></i>
+
+            </a>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+<!-- =====================================================
+                        NAVBAR END
+====================================================== -->
+
+
+
+<!-- =====================================================
+                            HERO
+====================================================== -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+
+        <h1>
+            Frequently Asked Questions
+        </h1>
+
+
+        <p>
+
+            Find answers to common questions about appointments,
+            case tracking, legal services and using LegalEase.
+
+        </p>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+                CATEGORY 1
+====================================================== -->
+
+<section class="faq-section">
+
+
+    <div class="section-title">
+
+        <i class="fa-solid fa-calendar-check"></i>
+
+        Appointment, Case & Website
+
+    </div>
+
+
+
+    <!-- FAQ 1 -->
+
+    <div class="faq">
+
+        <button class="question">
+
+            <span>
+
+                <i class="fa-solid fa-calendar-plus"></i>
+
+                How can I book an appointment?
+
+            </span>
+
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </button>
+
+
+        <div class="answer">
+
+            <p>
+
+                Booking an appointment is quick and easy.
+                Simply create your account or log in,
+                open the Book Appointment page,
+                choose your preferred legal service,
+                select an available date and time,
+                and submit your request.
+                Once your request is reviewed,
+                you will receive a notification informing
+                you whether your appointment has been approved.
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- FAQ 2 -->
+
+    <div class="faq">
+
+        <button class="question">
+
+            <span>
+
+                <i class="fa-solid fa-xmark"></i>
+
+                Can I cancel or reschedule my appointment?
+
+            </span>
+
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </button>
+
+
+        <div class="answer">
+
+            <p>
+
+                Yes. If your appointment has not been completed,
+                you may request cancellation or rescheduling.
+                The updated appointment details will be visible
+                in your account after the advocate approves the change.
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- FAQ 3 -->
+
+    <div class="faq">
+
+        <button class="question">
+
+            <span>
+
+                <i class="fa-solid fa-scale-balanced"></i>
+
+                How can I check my case status?
+
+            </span>
+
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </button>
+
+
+        <div class="answer">
+
+            <p>
+
+                After logging into your account,
+                open the My Cases section.
+                There you can view your current case status,
+                latest updates,
+                and important information shared by the advocate.
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- FAQ 4 -->
+
+    <div class="faq">
+
+        <button class="question">
+
+            <span>
+
+                <i class="fa-solid fa-bell"></i>
+
+                Will I receive appointment notifications?
+
+            </span>
+
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </button>
+
+
+        <div class="answer">
+
+            <p>
+
+                Yes. LegalEase automatically sends notifications
+                whenever your appointment is approved, cancelled,
+                rescheduled, or completed.
+
+                You will also receive important updates regarding
+                your case and reminders before your scheduled
+                appointment so that you never miss an important
+                legal consultation.
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- FAQ 5 -->
+
+    <div class="faq">
+
+        <button class="question">
+
+            <span>
+
+                <i class="fa-solid fa-lock"></i>
+
+                I forgot my password. What should I do?
+
+            </span>
+
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </button>
+
+
+        <div class="answer">
+
+            <p>
+
+                Click on the <strong>Forgot Password</strong>
+                option available on the login page.
+
+                Enter your registered email address,
+                verify your identity, and create a new
+                secure password.
+
+                Once completed, you can log in using
+                your new password.
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- FAQ 6 -->
+
+    <div class="faq">
+
+        <button class="question">
+
+            <span>
+
+                <i class="fa-solid fa-file-arrow-up"></i>
+
+                Can I upload documents online?
+
+            </span>
+
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </button>
+
+
+        <div class="answer">
+
+            <p>
+
+                Yes. If document upload is available for your
+                case, you can securely upload the required files.
+
+                This allows the advocate to review your documents
+                before the appointment and helps maintain all
+                case-related documents in one place.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+                CATEGORY 2
+====================================================== -->
+
+<section class="faq-section">
+
+
+    <div class="section-title">
+
+        <i class="fa-solid fa-scale-balanced"></i>
+
+        Advocate & Legal Services
+
+    </div>
+
+
+
+    <!-- FAQ 7 -->
+
+    <div class="faq">
+
+        <button class="question">
+
+            <span>
+
+                <i class="fa-solid fa-gavel"></i>
+
+                What legal services are provided?
+
+            </span>
+
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </button>
+
+
+        <div class="answer">
+
+            <p>
+
+                The advocate provides legal consultation and
+                assistance in various practice areas such as
+                civil matters, criminal cases, family disputes,
+                property issues, consumer complaints, legal
+                documentation, agreements, and other legal
+                services depending on your requirements.
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- FAQ 8 -->
+
+    <div class="faq">
+
+        <button class="question">
+
+            <span>
+
+                <i class="fa-solid fa-phone"></i>
+
+                How can I contact the advocate?
+
+            </span>
+
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </button>
+
+
+        <div class="answer">
+
+            <p>
+
+                You can contact the advocate by booking an
+                appointment through LegalEase or by submitting
+                your enquiry using the Contact page.
+
+                After your request is received, the advocate
+                will respond according to availability.
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- FAQ 9 -->
+
+    <div class="faq">
+
+        <button class="question">
+
+            <span>
+
+                <i class="fa-solid fa-folder-open"></i>
+
+                What documents should I bring for consultation?
+
+            </span>
+
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </button>
+
+
+        <div class="answer">
+
+            <p>
+
+                Please carry all documents related to your legal
+                matter, including identity proof, agreements,
+                notices, property papers, photographs, receipts,
+                court documents, or any evidence that may help
+                the advocate understand your case more effectively.
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- FAQ 10 -->
+
+    <div class="faq">
+
+        <button class="question">
+
+            <span>
+
+                <i class="fa-solid fa-user-shield"></i>
+
+                Is my personal information confidential?
+
+            </span>
+
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </button>
+
+
+        <div class="answer">
+
+            <p>
+
+                Yes. Client privacy is extremely important.
+
+                Your personal details and case information are
+                handled securely and are only accessible to
+                authorised users involved in your legal services.
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- FAQ 11 -->
+
+    <div class="faq">
+
+        <button class="question">
+
+            <span>
+
+                <i class="fa-solid fa-hourglass-half"></i>
+
+                How long does a legal case usually take?
+
+            </span>
+
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </button>
+
+
+        <div class="answer">
+
+            <p>
+
+                The duration of a legal case depends on its type,
+                available evidence, court procedures, and several
+                other legal factors.
+
+                After reviewing your case, the advocate can provide
+                a better estimate of the expected timeline.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+                            FOOTER
+====================================================== -->
+
+<footer>
+
+
+    <div class="footer-container">
+
+
+        <!-- ABOUT -->
+
+        <div class="footer-about">
+
+            <h2>
+                LegalEase
+            </h2>
+
+            <p>
+
+                Professional Advocate Appointment &
+                Case Management System.
+
+            </p>
+
+        </div>
+
+
+
+        <!-- QUICK LINKS -->
+
+        <div class="footer-links">
+
+            <h3>
+                Quick Links
+            </h3>
+
+
+            <ul>
+
+
+                <li>
+
+                    <a href="{{ url_for('home') }}">
+                        Home
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="{{ url_for('auth.appointment') }}">
+                        Appointment
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="#">
+
+                        Practice Area
+
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="{{ url_for('about') }}">
+                        About
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="{{ url_for('contact') }}">
+                        Contact
+                    </a>
+
+                </li>
+
+
+            </ul>
+
+        </div>
+
+
+
+        <!-- CONTACT -->
+
+        <div class="footer-contact">
+
+
+            <h3>
+                Contact
+            </h3>
+
+
+            <p>
+
+                <i class="fa-solid fa-phone"></i>
+
+                +91 9876543210
+
+            </p>
+
+
+            <p>
+
+                <i class="fa-solid fa-envelope"></i>
+
+                support@legalease.com
+
+            </p>
+
+
+            <p>
+
+                <i class="fa-solid fa-location-dot"></i>
+
+                Vengurla, Maharashtra
+
+            </p>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- FOOTER BOTTOM -->
+
+    <div class="footer-bottom">
+
+        © 2026 LegalEase. All Rights Reserved.
+
+    </div>
+
+</footer>
+
+
+
+<!-- =====================================================
+                        FAQ JAVASCRIPT
+====================================================== -->
+
+<script src="{{ url_for('static', filename='js/FAQ.js') }}"></script>
+
+
+</body>
+
+</html>

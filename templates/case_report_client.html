@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ case.case_id or 'Case' }} | Case Report | LegalEase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"DM Sans",sans-serif;background:#f4f4f4;color:#171717}
+.top{background:#111;color:#fff;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font:700 23px "Playfair Display",serif}.brand span{color:#d4af37}
+.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:1px solid #444;background:#191919;color:#fff;padding:10px 15px;border-radius:9px;text-decoration:none;font-weight:700}.btn:hover{background:#d4af37;color:#111;border-color:#d4af37}
+.wrap{max-width:1180px;margin:28px auto;padding:0 18px}.paper{background:#fff;border:1px solid #e5e5e5;border-radius:18px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.07)}
+.hero{padding:34px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}.eyebrow{color:#b58b20;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.hero h1{font:700 32px "Playfair Display",serif;margin:7px 0}.hero p{color:#666}.case-id{background:#111;color:#fff;border-radius:12px;padding:16px 20px;min-width:170px}.case-id span{display:block;color:#d4af37;font-size:11px;font-weight:800;text-transform:uppercase}.case-id strong{font-size:19px}
+.section{padding:30px 34px;border-bottom:1px solid #eee}.section:last-child{border-bottom:0}.section h2{font:700 21px "Playfair Display",serif;margin-bottom:18px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{border:1px solid #e8e8e8;border-radius:12px;padding:17px;background:#fafafa}.card span{display:block;font-size:11px;text-transform:uppercase;color:#888;font-weight:800;margin-bottom:6px}.card strong{font-size:15px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:13px 10px;border-bottom:1px solid #eee;font-size:14px}th{font-size:11px;text-transform:uppercase;color:#777;background:#fafafa}.empty{text-align:center;color:#888;padding:25px}.badge{display:inline-flex;padding:5px 9px;border-radius:20px;background:#f2e8c7;color:#6f5513;font-size:12px;font-weight:800}.footer{text-align:center;color:#888;font-size:12px;padding:20px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.section,.hero{padding:22px}.hero h1{font-size:27px}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+@media print{.top .actions{display:none}.wrap{margin:0;padding:0}.paper{box-shadow:none;border:0}.section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top">
+    <div class="brand">Legal<span>Ease</span></div>
+    <div class="actions">
+        <a class="btn" href="{{ url_for('auth.dashboard') }}"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+        <button class="btn" onclick="window.print()"><i class="fa-solid fa-print"></i> Print Report</button>
+    </div>
+</header>
+<main class="wrap">
+<div class="paper">
+    <section class="hero">
+        <div>
+            <div class="eyebrow">Individual Case Report</div>
+            <h1>{{ case.case_title or 'Legal Case' }}</h1>
+            <p>{{ case.case_type or 'Legal Matter' }} · {{ case.status or 'Pending' }}</p>
+        </div>
+        <div class="case-id"><span>Case ID</span><strong>{{ case.case_id or '—' }}</strong></div>
+    </section>
+
+    <section class="section">
+        <h2>Case Information</h2>
+        <div class="grid">
+            <div class="card"><span>Case Number</span><strong>{{ case.case_number or '—' }}</strong></div>
+            <div class="card"><span>Case Type</span><strong>{{ case.case_type or '—' }}</strong></div>
+            <div class="card"><span>Filing Date</span><strong>{{ case.filing_date or '—' }}</strong></div>
+            <div class="card"><span>Status</span><strong>{{ case.status or '—' }}</strong></div>
+            <div class="card"><span>Court</span><strong>{{ case.court or '—' }}</strong></div>
+            <div class="card"><span>Court Number</span><strong>{{ case.court_number or '—' }}</strong></div>
+            <div class="card"><span>Next Hearing</span><strong>{{ case.next_hearing or '—' }}</strong></div>
+            <div class="card"><span>Hearing Time</span><strong>{{ case.hearing_time or '—' }}</strong></div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Appointments for This Case</h2>
+        <div class="table-wrap">
+        {% if case_appointments %}
+        <table>
+            <thead><tr><th>Date</th><th>Time</th><th>Type</th><th>Purpose / Details</th><th>Status</th></tr></thead>
+            <tbody>
+            {% for appointment in case_appointments %}
+            <tr>
+                <td>{{ appointment.appointment_date or '—' }}</td>
+                <td>{{ appointment.appointment_time or '—' }}</td>
+                <td>{{ 'Existing Case' if appointment.appointment_type == 'existing_case' else 'New Client' }}</td>
+                <td>{{ appointment.appointment_reason or appointment.case_description or '—' }}</td>
+                <td><span class="badge">{{ appointment.status or 'Pending' }}</span></td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}<div class="empty">No appointments are linked to this case.</div>{% endif %}
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Hearing History</h2>
+        <div class="table-wrap">
+        {% if case_hearings %}
+        <table><thead><tr><th>Date</th><th>Time</th><th>Court</th><th>Purpose</th><th>Status</th></tr></thead><tbody>
+        {% for hearing in case_hearings %}<tr><td>{{ hearing.hearing_date or '—' }}</td><td>{{ hearing.hearing_time or '—' }}</td><td>{{ hearing.court or '—' }}</td><td>{{ hearing.purpose or '—' }}</td><td>{{ hearing.status or '—' }}</td></tr>{% endfor %}
+        </tbody></table>
+        {% else %}<div class="empty">No hearing history available.</div>{% endif %}
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Case Documents</h2>
+        <div class="table-wrap">
+        {% if case_documents %}
+        <table><thead><tr><th>Document</th><th>Type</th><th>Uploaded</th></tr></thead><tbody>
+        {% for document in case_documents %}<tr><td>{{ document.file_name or 'Document' }}</td><td>{{ document.document_type or 'Legal Document' }}</td><td>{{ document.created_at or document.uploaded_at or '—' }}</td></tr>{% endfor %}
+        </tbody></table>
+        {% else %}<div class="empty">No documents available for this case.</div>{% endif %}
+        </div>
+    </section>
+    <div class="footer">Report generated on {{ generated_at.strftime('%d %b %Y, %I:%M %p') }}</div>
+</div>
+</main>
+</body>
+</html>

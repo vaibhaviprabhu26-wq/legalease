@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Reports | LegalEase</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link
+href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+rel="stylesheet">
+
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+
+    --black:#111111;
+    --gold:#d4af37;
+    --gold-light:#f7efd5;
+    --white:#ffffff;
+    --background:#f5f5f5;
+    --border:#e7e7e7;
+    --text:#151515;
+    --muted:#858585;
+
+    --sidebar-width:285px;
+
+    --shadow:
+        0 8px 30px rgba(0,0,0,.06);
+}
+
+body{
+
+    font-family:"DM Sans",sans-serif;
+
+    background:var(--background);
+
+    color:var(--text);
+
+    min-height:100vh;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+button,
+input{
+    font-family:inherit;
+}
+
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.sidebar{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:var(--sidebar-width);
+    height:100vh;
+
+    background:var(--black);
+
+    color:white;
+
+    display:flex;
+    flex-direction:column;
+
+    z-index:1000;
+
+    padding:28px 16px 20px;
+
+    overflow-y:auto;
+}
+
+.sidebar::-webkit-scrollbar{
+    width:0;
+}
+
+
+/* LOGO */
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:13px;
+
+    padding:0 13px 35px;
+}
+
+.logo-icon{
+
+    width:46px;
+    height:46px;
+
+    border:1px solid var(--gold);
+
+    border-radius:12px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    color:var(--gold);
+
+    font-size:22px;
+}
+
+.logo-text{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:24px;
+
+    font-weight:700;
+
+    color:white;
+}
+
+.logo-text span{
+    color:var(--gold);
+}
+
+
+/* SECTION */
+
+.sidebar-section{
+    margin-bottom:28px;
+}
+
+.sidebar-title{
+
+    color:#777;
+
+    font-size:10px;
+
+    font-weight:700;
+
+    letter-spacing:1.7px;
+
+    padding:0 14px 10px;
+
+    text-transform:uppercase;
+}
+
+
+/* NAV */
+
+.nav-list{
+    list-style:none;
+}
+
+.nav-item{
+    margin-bottom:5px;
+}
+
+.nav-link{
+
+    position:relative;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    min-height:48px;
+
+    padding:0 15px;
+
+    border-radius:11px;
+
+    color:#ddd;
+
+    font-size:15px;
+
+    font-weight:500;
+
+    transition:.25s ease;
+}
+
+.nav-link i{
+
+    width:22px;
+
+    text-align:center;
+
+    font-size:16px;
+
+    color:#d7d7d7;
+}
+
+.nav-link:hover{
+
+    background:rgba(255,255,255,.07);
+
+    color:white;
+}
+
+.nav-link:hover i{
+    color:var(--gold);
+}
+
+.nav-link.active{
+
+    background:var(--gold);
+
+    color:#111;
+
+    font-weight:700;
+
+    box-shadow:
+        0 8px 20px
+        rgba(212,175,55,.20);
+}
+
+.nav-link.active i{
+    color:#111;
+}
+
+
+/* SIDEBAR BOTTOM */
+
+.sidebar-bottom{
+
+    margin-top:auto;
+
+    padding-top:20px;
+
+    border-top:1px solid #303030;
+}
+
+.logout-link{
+    color:#ddd;
+}
+
+.logout-link:hover{
+
+    background:rgba(217,76,76,.10);
+
+    color:#ff8585;
+}
+
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+.main-area{
+
+    margin-left:var(--sidebar-width);
+
+    min-height:100vh;
+}
+
+
+/* =========================================================
+   TOPBAR
+========================================================= */
+
+.topbar{
+
+    height:90px;
+
+    background:white;
+
+    border-bottom:1px solid var(--border);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    padding:0 38px;
+
+    position:sticky;
+
+    top:0;
+
+    z-index:500;
+}
+
+.breadcrumb{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    font-size:14px;
+}
+
+.breadcrumb .muted{
+    color:#929292;
+}
+
+.breadcrumb .arrow{
+    color:#b7b7b7;
+}
+
+.breadcrumb .current{
+    font-weight:700;
+}
+
+
+/* TOP RIGHT */
+
+.topbar-right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:22px;
+}
+
+
+/* NOTIFICATION */
+
+.notification-btn{
+
+    position:relative;
+
+    width:44px;
+    height:44px;
+
+    border:1px solid var(--border);
+
+    background:white;
+
+    border-radius:13px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    color:#222;
+
+    font-size:17px;
+
+    cursor:pointer;
+}
+
+.notification-btn:hover{
+
+    border-color:var(--gold);
+
+    color:var(--gold);
+}
+
+.notification-count{
+
+    position:absolute;
+
+    top:-7px;
+    right:-7px;
+
+    min-width:21px;
+    height:21px;
+
+    padding:0 5px;
+
+    background:var(--gold);
+
+    color:#111;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    font-size:10px;
+
+    font-weight:700;
+
+    border:2px solid white;
+}
+
+
+/* ADMIN */
+
+.admin-profile{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+}
+
+.admin-avatar{
+
+    width:44px;
+    height:44px;
+
+    background:var(--black);
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    color:var(--gold);
+}
+
+.admin-info{
+
+    display:flex;
+
+    flex-direction:column;
+}
+
+.admin-name{
+
+    font-size:14px;
+
+    font-weight:700;
+}
+
+.admin-role{
+
+    color:var(--muted);
+
+    font-size:12px;
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.content{
+    padding:38px;
+}
+
+
+/* HEADING */
+
+.page-heading{
+
+    margin-bottom:30px;
+}
+
+.heading-label{
+
+    color:var(--gold);
+
+    font-size:11px;
+
+    font-weight:700;
+
+    letter-spacing:1.7px;
+
+    text-transform:uppercase;
+
+    margin-bottom:6px;
+}
+
+.page-title{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:38px;
+
+    line-height:1.15;
+}
+
+.page-subtitle{
+
+    margin-top:8px;
+
+    color:#777;
+
+    font-size:14px;
+}
+
+
+/* =========================================================
+   SEARCH CARD
+========================================================= */
+
+.search-card{
+
+    background:white;
+
+    border:1px solid var(--border);
+
+    border-radius:17px;
+
+    box-shadow:var(--shadow);
+
+    padding:28px;
+
+    margin-bottom:25px;
+}
+
+.search-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:22px;
+}
+
+.search-title{
+
+    font-size:18px;
+
+    font-weight:700;
+}
+
+.search-description{
+
+    color:#999;
+
+    font-size:12px;
+
+    margin-top:4px;
+}
+
+.search-icon{
+
+    width:46px;
+    height:46px;
+
+    background:var(--black);
+
+    color:var(--gold);
+
+    border-radius:12px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+}
+
+
+/* SEARCH BOX */
+
+.search-box{
+
+    display:flex;
+
+    gap:12px;
+}
+
+.search-input-wrap{
+
+    flex:1;
+
+    position:relative;
+}
+
+.search-input-wrap i{
+
+    position:absolute;
+
+    left:17px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    color:#999;
+}
+
+.search-input{
+
+    width:100%;
+
+    height:52px;
+
+    border:1px solid #ddd;
+
+    border-radius:11px;
+
+    padding:0 18px 0 48px;
+
+    outline:none;
+
+    font-size:14px;
+
+    transition:.2s;
+}
+
+.search-input:focus{
+
+    border-color:var(--gold);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(212,175,55,.10);
+}
+
+.search-button{
+
+    height:52px;
+
+    padding:0 22px;
+
+    border:none;
+
+    border-radius:11px;
+
+    background:var(--black);
+
+    color:white;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:9px;
+
+    transition:.2s;
+}
+
+.search-button:hover{
+
+    background:var(--gold);
+
+    color:#111;
+}
+
+
+/* =========================================================
+   CASE TABLE
+========================================================= */
+
+.case-table-card{
+
+    background:white;
+
+    border:1px solid var(--border);
+
+    border-radius:17px;
+
+    box-shadow:var(--shadow);
+
+    overflow:hidden;
+}
+
+.case-table-header{
+
+    padding:24px 28px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:20px;
+
+    border-bottom:1px solid var(--border);
+}
+
+.case-table-title{
+    font-size:18px;
+    font-weight:700;
+}
+
+.case-table-subtitle{
+    margin-top:4px;
+    color:#999;
+    font-size:12px;
+}
+
+.case-count{
+    flex-shrink:0;
+    background:var(--gold-light);
+    color:#7a5d0a;
+    border-radius:999px;
+    padding:8px 13px;
+    font-size:12px;
+    font-weight:700;
+}
+
+.table-wrapper{
+    width:100%;
+    overflow-x:auto;
+}
+
+.cases-table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:900px;
+}
+
+.cases-table th{
+    background:#fafafa;
+    color:#777;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:1.1px;
+    text-transform:uppercase;
+    padding:15px 18px;
+    text-align:left;
+    border-bottom:1px solid var(--border);
+    white-space:nowrap;
+}
+
+.cases-table td{
+    padding:17px 18px;
+    border-bottom:1px solid #eeeeee;
+    font-size:13px;
+    vertical-align:middle;
+}
+
+.cases-table tbody tr{
+    cursor:pointer;
+    transition:.2s ease;
+}
+
+.cases-table tbody tr:hover{
+    background:#fffdf5;
+}
+
+.cases-table tbody tr:last-child td{
+    border-bottom:none;
+}
+
+.case-id-cell{
+    font-weight:700;
+    color:#8c6c0b;
+    white-space:nowrap;
+}
+
+.case-name-cell{
+    min-width:220px;
+    font-weight:700;
+    color:#171717;
+}
+
+.client-cell{
+    white-space:nowrap;
+}
+
+.case-type-cell{
+    color:#666;
+    white-space:nowrap;
+}
+
+.date-cell{
+    color:#666;
+    white-space:nowrap;
+}
+
+.status-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:6px 10px;
+    border-radius:999px;
+    font-size:11px;
+    font-weight:700;
+    background:#f2f2f2;
+    color:#555;
+    white-space:nowrap;
+}
+
+.status-badge::before{
+    content:"";
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:#888;
+}
+
+.status-active,
+.status-approved,
+.status-hearing{
+    background:#eef8ef;
+    color:#26723a;
+}
+
+.status-active::before,
+.status-approved::before,
+.status-hearing::before{
+    background:#2f9e44;
+}
+
+.status-pending{
+    background:#fff6df;
+    color:#916e10;
+}
+
+.status-pending::before{
+    background:#d4af37;
+}
+
+.status-closed,
+.status-rejected,
+.status-lost{
+    background:#fff0f0;
+    color:#a43b3b;
+}
+
+.status-closed::before,
+.status-rejected::before,
+.status-lost::before{
+    background:#d64545;
+}
+
+.view-case-btn{
+    width:36px;
+    height:36px;
+    border:1px solid #e2e2e2;
+    background:white;
+    border-radius:10px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    color:#888;
+    transition:.2s;
+}
+
+.cases-table tbody tr:hover .view-case-btn{
+    border-color:var(--gold);
+    color:#9a7815;
+}
+
+.empty-search{
+    padding:42px 20px;
+    text-align:center;
+    color:#999;
+    font-size:13px;
+}
+
+.empty-search i{
+    display:block;
+    font-size:28px;
+    margin-bottom:10px;
+    color:#c6c6c6;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+.mobile-menu-btn{
+
+    display:none;
+
+    width:42px;
+    height:42px;
+
+    border:1px solid var(--border);
+
+    background:white;
+
+    border-radius:10px;
+
+    cursor:pointer;
+}
+
+.sidebar-overlay{
+
+    display:none;
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.45);
+
+    z-index:900;
+}
+
+
+@media(max-width:950px){
+
+    .sidebar{
+
+        transform:translateX(-100%);
+
+        transition:.3s ease;
+    }
+
+    .sidebar.open{
+        transform:translateX(0);
+    }
+
+    .sidebar-overlay.active{
+        display:block;
+    }
+
+    .main-area{
+        margin-left:0;
+    }
+
+    .mobile-menu-btn{
+
+        display:flex;
+
+        align-items:center;
+
+        justify-content:center;
+    }
+
+    .topbar{
+        padding:0 20px;
+    }
+}
+
+
+@media(max-width:700px){
+
+    .content{
+        padding:22px 16px;
+    }
+
+    .topbar{
+        height:72px;
+    }
+
+    .admin-info{
+        display:none;
+    }
+
+    .page-title{
+        font-size:31px;
+    }
+
+    .search-box{
+        flex-direction:column;
+    }
+
+    .search-button{
+        width:100%;
+
+        justify-content:center;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="admin-layout">
+
+
+<!-- =========================================================
+     SIDEBAR
+========================================================= -->
+
+<aside class="sidebar" id="sidebar">
+
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            <i class="fa-solid fa-scale-balanced"></i>
+        </div>
+
+        <div class="logo-text">
+            Legal<span>Ease</span>
+        </div>
+
+    </div>
+
+
+    <div class="sidebar-section">
+
+        <div class="sidebar-title">
+            Main Menu
+        </div>
+
+        <ul class="nav-list">
+
+
+            <li class="nav-item">
+
+                <a href="/admin/" class="nav-link">
+
+                    <i class="fa-solid fa-chart-pie"></i>
+
+                    <span>Dashboard</span>
+
+                </a>
+
+            </li>
+
+
+            <li class="nav-item">
+
+                <a href="/admin/appointments" class="nav-link">
+
+                    <i class="fa-regular fa-calendar-check"></i>
+
+                    <span>Appointments</span>
+
+                </a>
+
+            </li>
+
+
+            <li class="nav-item">
+
+                <a href="/admin/cases" class="nav-link">
+
+                    <i class="fa-solid fa-scale-balanced"></i>
+
+                    <span>Cases</span>
+
+                </a>
+
+            </li>
+
+
+            <li class="nav-item">
+
+                <a href="/admin/clients" class="nav-link">
+
+                    <i class="fa-solid fa-users"></i>
+
+                    <span>Clients</span>
+
+                </a>
+
+            </li>
+
+
+            <li class="nav-item">
+
+                <a href="/admin/documents" class="nav-link">
+
+                    <i class="fa-regular fa-folder-open"></i>
+
+                    <span>Documents</span>
+
+                </a>
+
+            </li>
+
+
+            <li class="nav-item">
+
+                <a href="/admin/hearings" class="nav-link">
+
+                    <i class="fa-solid fa-gavel"></i>
+
+                    <span>Hearings</span>
+
+                </a>
+
+            </li>
+
+
+            <!-- REPORTS -->
+
+            <li class="nav-item">
+
+                <a href="/admin/availability" class="nav-link">
+
+                    <i class="fa-regular fa-clock"></i>
+
+                    <span>Availability</span>
+
+                </a>
+
+            </li>
+             <li class="nav-item">
+
+                <a
+                    href="/admin/reports"
+                    class="nav-link active"
+                >
+
+                    <i class="fa-solid fa-file-lines"></i>
+
+                    <span>Reports</span>
+
+                </a>
+
+            </li>
+
+
+
+        </ul>
+
+    </div>
+
+
+    <!-- COMMUNICATION -->
+
+    <div class="sidebar-section">
+
+        <div class="sidebar-title">
+            Communication
+        </div>
+
+        <ul class="nav-list">
+
+
+            <li class="nav-item">
+
+                <a href="/admin/contact" class="nav-link">
+
+                    <i class="fa-regular fa-envelope"></i>
+
+                    <span>Contact</span>
+
+                </a>
+
+            </li>
+
+
+            <li class="nav-item">
+
+                <a href="/admin/notifications" class="nav-link">
+
+                    <i class="fa-regular fa-bell"></i>
+
+                    <span>Notifications</span>
+
+                </a>
+
+            </li>
+
+
+        </ul>
+
+    </div>
+
+
+    <div class="sidebar-bottom">
+
+        <a href="/logout" class="nav-link logout-link">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            <span>Logout</span>
+
+        </a>
+
+    </div>
+
+
+</aside>
+
+
+<div
+    class="sidebar-overlay"
+    id="sidebarOverlay">
+</div>
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main class="main-area">
+
+
+<header class="topbar">
+
+
+    <div
+        style="
+        display:flex;
+        align-items:center;
+        gap:15px;
+        "
+    >
+
+        <button
+            class="mobile-menu-btn"
+            id="mobileMenuBtn"
+        >
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+
+        <div class="breadcrumb">
+
+            <span class="muted">
+                Admin
+            </span>
+
+            <span class="arrow">
+                <i class="fa-solid fa-chevron-right"></i>
+            </span>
+
+            <span class="current">
+                Reports
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="topbar-right">
+
+
+        <button
+            class="notification-btn"
+            id="notificationButton"
+            type="button"
+        >
+
+            <i class="fa-regular fa-bell"></i>
+
+            {% if notification_count > 0 %}
+
+                <span class="notification-count">
+                    {{ notification_count }}
+                </span>
+
+            {% endif %}
+
+        </button>
+
+
+        <div class="admin-profile">
+
+            <div class="admin-avatar">
+
+                <i class="fa-solid fa-user-tie"></i>
+
+            </div>
+
+            <div class="admin-info">
+
+                <span class="admin-name">
+                    Admin
+                </span>
+
+                <span class="admin-role">
+                    Advocate
+                </span>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+</header>
+
+
+<!-- =========================================================
+     CONTENT
+========================================================= -->
+
+<section class="content">
+
+
+    <div class="page-heading">
+
+        <div class="heading-label">
+            Case Management
+        </div>
+
+        <h1 class="page-title">
+            Case Reports
+        </h1>
+
+        <p class="page-subtitle">
+            View all cases, search any case, and open its complete legal report.
+        </p>
+
+    </div>
+
+
+    <!-- SEARCH -->
+
+    <div class="search-card">
+
+
+        <div class="search-header">
+
+            <div>
+
+                <div class="search-title">
+                    Find a Case
+                </div>
+
+                <div class="search-description">
+                    Search by Case Name, Case Number, Case ID, Client Name or Case Type
+                </div>
+
+            </div>
+
+
+            <div class="search-icon">
+
+                <i class="fa-solid fa-file-circle-check"></i>
+
+            </div>
+
+        </div>
+
+
+        <div class="search-box">
+
+
+            <div class="search-input-wrap">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="caseSearch"
+                    class="search-input"
+                    placeholder="Search by case name, number, client or case type..."
+                    autocomplete="off"
+                >
+
+            </div>
+
+
+            <button
+                type="button"
+                class="search-button"
+                id="searchButton"
+            >
+
+                <i class="fa-solid fa-search"></i>
+
+                Search Case
+
+            </button>
+
+
+        </div>
+
+
+        <div
+            class="search-results"
+            id="searchResults"
+        ></div>
+
+
+    </div>
+
+
+    <!-- =====================================================
+         ALL CASES TABLE
+    ====================================================== -->
+
+    <div class="case-table-card">
+
+        <div class="case-table-header">
+
+            <div>
+
+                <div class="case-table-title">
+                    All Cases
+                </div>
+
+                <div class="case-table-subtitle">
+                    Select any case to open its complete legal report.
+                </div>
+
+            </div>
+
+            <div class="case-count">
+                <span id="visibleCount">
+                    {{ cases|default([])|length }}
+                </span>
+                Cases
+            </div>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table class="cases-table">
+
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Case ID</th>
+                        <th>Case Name</th>
+                        <th>Client</th>
+                        <th>Case Type</th>
+                        <th>Filing Date</th>
+                        <th>Status</th>
+                        <th>Open</th>
+                    </tr>
+                </thead>
+
+                <tbody id="casesTableBody">
+
+                    {% for case in cases|default([]) %}
+
+                    {% set status = case.get('status', 'Active') or 'Active' %}
+                    {% set status_class = status|string|lower|replace(' ', '-') %}
+
+                    <tr
+                        class="case-row"
+                        data-search="{{ (
+                            (case.get('_id', '')|string) ~ ' ' ~
+                            (case.get('case_id', '')|string) ~ ' ' ~
+                            (case.get('case_number', '')|string) ~ ' ' ~
+                            (case.get('case_code', '')|string) ~ ' ' ~
+                            (case.get('case_title', '')|string) ~ ' ' ~
+                            (case.get('client_name', '')|string) ~ ' ' ~
+                            (case.get('case_type', '')|string) ~ ' ' ~
+                            (status|string)
+                        )|lower|e }}"
+                        data-case-id="{{ case.get('_id', '')|string|e }}"
+                    >
+
+                        <td class="serial-cell">
+                            {{ loop.index }}
+                        </td>
+
+                        <td class="case-id-cell">
+                            {{
+                                case.get('case_id')
+                                or case.get('case_number')
+                                or case.get('case_code')
+                                or ('CASE-' ~ loop.index)
+                            }}
+                        </td>
+
+                        <td class="case-name-cell">
+                            {{ case.get('case_title') or 'Untitled Case' }}
+                        </td>
+
+                        <td class="client-cell">
+                            {{ case.get('client_name') or 'Unknown Client' }}
+                        </td>
+
+                        <td class="case-type-cell">
+                            {{ case.get('case_type') or '—' }}
+                        </td>
+
+                        <td class="date-cell">
+                            {{ case.get('filing_date') or case.get('created_at') or '—' }}
+                        </td>
+
+                        <td>
+                            <span class="status-badge status-{{ status_class }}">
+                                {{ status }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <button
+                                type="button"
+                                class="view-case-btn"
+                                onclick="event.stopPropagation(); openCaseReport('{{ case.get('_id', '')|string|e }}');"
+                                aria-label="Open case report"
+                            >
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </button>
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="8">
+                            <div class="empty-search">
+                                <i class="fa-regular fa-folder-open"></i>
+                                No cases are currently available.
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <div
+            class="empty-search"
+            id="filterEmpty"
+            style="display:none;"
+        >
+            <i class="fa-solid fa-magnifying-glass"></i>
+            No cases match your search.
+        </div>
+
+    </div>
+
+
+</section>
+
+
+</main>
+
+
+</div>
+
+
+<script>
+
+
+/* =========================================================
+   MOBILE SIDEBAR
+========================================================= */
+
+const mobileMenuBtn =
+    document.getElementById(
+        "mobileMenuBtn"
+    );
+
+const sidebar =
+    document.getElementById(
+        "sidebar"
+    );
+
+const sidebarOverlay =
+    document.getElementById(
+        "sidebarOverlay"
+    );
+
+
+if(mobileMenuBtn){
+
+    mobileMenuBtn.addEventListener(
+        "click",
+        function(){
+
+            sidebar.classList.toggle(
+                "open"
+            );
+
+            sidebarOverlay.classList.toggle(
+                "active"
+            );
+
+        }
+    );
+
+}
+
+
+if(sidebarOverlay){
+
+    sidebarOverlay.addEventListener(
+        "click",
+        function(){
+
+            sidebar.classList.remove(
+                "open"
+            );
+
+            sidebarOverlay.classList.remove(
+                "active"
+            );
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   NOTIFICATION
+========================================================= */
+
+const notificationButton =
+    document.getElementById(
+        "notificationButton"
+    );
+
+if(notificationButton){
+
+    notificationButton.addEventListener(
+        "click",
+        function(){
+
+            window.location.href =
+                "{{ url_for('admin.bell') }}";
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   CASE SEARCH + TABLE FILTER
+========================================================= */
+
+const searchInput =
+    document.getElementById(
+        "caseSearch"
+    );
+
+const searchButton =
+    document.getElementById(
+        "searchButton"
+    );
+
+const caseRows =
+    Array.from(
+        document.querySelectorAll(
+            "#casesTableBody .case-row"
+        )
+    );
+
+const visibleCount =
+    document.getElementById(
+        "visibleCount"
+    );
+
+const filterEmpty =
+    document.getElementById(
+        "filterEmpty"
+    );
+
+function filterCases(){
+
+    const query =
+        searchInput.value
+            .trim()
+            .toLowerCase();
+
+    let count = 0;
+
+    caseRows.forEach(
+        function(row){
+
+            const searchText =
+                (row.dataset.search || "")
+                    .toLowerCase();
+
+            const match =
+                !query ||
+                searchText.includes(query);
+
+            row.style.display =
+                match ? "" : "none";
+
+            if(match){
+                count += 1;
+            }
+
+        }
+    );
+
+    visibleCount.textContent =
+        count;
+
+    filterEmpty.style.display =
+        count === 0 && caseRows.length > 0
+            ? "block"
+            : "none";
+}
+
+function runCaseSearch(){
+
+    filterCases();
+
+    searchInput.focus();
+}
+
+searchButton.addEventListener(
+    "click",
+    runCaseSearch
+);
+
+searchInput.addEventListener(
+    "input",
+    filterCases
+);
+
+searchInput.addEventListener(
+    "keydown",
+    function(event){
+
+        if(event.key === "Enter"){
+            event.preventDefault();
+            runCaseSearch();
+        }
+
+        if(event.key === "Escape"){
+            searchInput.value = "";
+            filterCases();
+        }
+
+    }
+);
+
+caseRows.forEach(
+    function(row){
+
+        row.addEventListener(
+            "click",
+            function(){
+
+                const caseId =
+                    row.dataset.caseId;
+
+                if(caseId){
+                    openCaseReport(caseId);
+                }
+
+            }
+        );
+
+    }
+);
+
+/* Show all cases immediately on page load. */
+filterCases();
+
+
+/* =========================================================
+   OPEN REPORT
+========================================================= */
+
+function openCaseReport(caseId){
+
+    if(!caseId){
+        return;
+    }
+
+    window.location.href =
+        "/admin/reports/"
+        +
+        encodeURIComponent(caseId);
+
+}
+
+
+/* =========================================================
+   ESCAPE HTML
+========================================================= */
+
+function escapeHtml(value){
+
+    if(value === null || value === undefined){
+
+        return "";
+
+    }
+
+    return String(value)
+
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+
+        .replace(
+            /</g,
+            "&lt;"
+        )
+
+        .replace(
+            />/g,
+            "&gt;"
+        )
+
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Criminal Law | Lexora</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- AOS -->
+    <link rel="stylesheet"
+        href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../static/css/criminal.css">
+
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <div class="container nav-container">
+
+        <a href="{{ url_for('index') }}" class="logo">
+
+            <i class="fa-solid fa-scale-balanced"></i>
+
+            <span>LEXORA</span>
+
+        </a>
+
+        <nav>
+
+            <ul>
+
+                <li><a href="{{ url_for('index') }}">Home</a></li>
+
+                <li><a href="{{ url_for('about') }}">About</a></li>
+
+                <li><a href="{{ url_for('services') }}">Services</a></li>
+
+                <li><a href="{{ url_for('contact') }}">Contact</a></li>
+
+            </ul>
+
+        </nav>
+
+        <a href="{{ url_for('auth.appointment') }}" class="book-btn">
+
+            Book Consultation
+
+        </a>
+
+    </div>
+
+</header>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-container">
+
+        <div class="hero-left" data-aos="fade-right">
+
+            <span class="badge">
+
+                Criminal Law Services
+
+            </span>
+
+            <h1>
+
+                Criminal Law <br>
+
+                <span>Legal Assistance</span>
+
+            </h1>
+
+            <p>
+
+                Receive professional legal guidance for criminal law matters.
+                From consultation to legal representation, we are committed
+                to protecting your rights with dedication and integrity.
+
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="{{ url_for('auth.appointment') }}"
+                    class="primary-btn">
+
+                    Book Appointment
+
+                </a>
+
+                <a href="#services"
+                    class="secondary-btn">
+
+                    Explore Services
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-right"
+            data-aos="fade-left">
+
+            <img src="{{ url_for('static', filename='images/criminal-hero.jpg') }}"
+                alt="Criminal Law">
+
+        </div>
+
+    </div>
+
+    <div class="scroll-down">
+
+        <i class="fa-solid fa-angle-down"></i>
+
+    </div>
+
+</section>
+<!-- ===========================================
+        ABOUT CRIMINAL LAW
+============================================ -->
+
+<section class="about" id="about">
+
+    <div class="container">
+
+        <!-- Section Heading -->
+
+        <div class="section-heading" data-aos="fade-up">
+
+            <span class="section-tag">
+                Criminal Law
+            </span>
+
+            <h2>
+                Protecting Your Rights Through
+                <span>Professional Legal Guidance</span>
+            </h2>
+
+            <p>
+                Criminal matters require careful legal attention and a
+                strategic approach. Our goal is to provide clear legal
+                guidance, protect your rights, and assist you throughout
+                every stage of the legal process.
+            </p>
+
+        </div>
+
+        <!-- Content -->
+
+        <div class="about-wrapper">
+
+            <!-- Left -->
+
+            <div class="about-image"
+                 data-aos="fade-right">
+
+                <img src="{{ url_for('static', filename='images/criminal-about.jpg') }}"
+                     alt="Criminal Law">
+
+                <div class="experience-card">
+
+                    <i class="fa-solid fa-scale-balanced"></i>
+
+                    <h4>Professional</h4>
+
+                    <p>Legal Assistance</p>
+
+                </div>
+
+            </div>
+
+            <!-- Right -->
+
+            <div class="about-content"
+                 data-aos="fade-left">
+
+                <span class="mini-title">
+
+                    Why Choose Our Legal Services
+
+                </span>
+
+                <h3>
+
+                    Reliable Legal Support
+                    For Criminal Matters
+
+                </h3>
+
+                <p>
+
+                    Every legal matter is unique. We focus on understanding
+                    your situation, reviewing the available information,
+                    and helping you move forward with confidence through
+                    proper legal guidance.
+
+                </p>
+
+                <!-- Features -->
+
+                <div class="feature-grid">
+
+                    <div class="feature-box">
+
+                        <i class="fa-solid fa-user-shield"></i>
+
+                        <h4>Confidential Advice</h4>
+
+                        <p>
+
+                            Your legal discussions remain private
+                            and confidential.
+
+                        </p>
+
+                    </div>
+
+                    <div class="feature-box">
+
+                        <i class="fa-solid fa-file-signature"></i>
+
+                        <h4>Document Review</h4>
+
+                        <p>
+
+                            Assistance with reviewing important
+                            legal documents.
+
+                        </p>
+
+                    </div>
+
+                    <div class="feature-box">
+
+                        <i class="fa-solid fa-gavel"></i>
+
+                        <h4>Legal Representation</h4>
+
+                        <p>
+
+                            Professional guidance during
+                            legal proceedings.
+
+                        </p>
+
+                    </div>
+
+                    <div class="feature-box">
+
+                        <i class="fa-solid fa-handshake"></i>
+
+                        <h4>Personal Attention</h4>
+
+                        <p>
+
+                            Dedicated support based on your
+                            legal requirements.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <a href="{{ url_for('auth.appointment') }}"
+                   class="primary-btn">
+
+                    Book Consultation
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ==================================================
+                SERVICES SECTION
+================================================== -->
+
+<section class="services" id="services">
+
+    <div class="container">
+
+        <div class="section-heading" data-aos="fade-up">
+
+            <span class="section-tag">
+                Our Services
+            </span>
+
+            <h2>
+
+                Criminal Law <span>Legal Services</span>
+
+            </h2>
+
+            <p>
+
+                We provide legal guidance and assistance for various criminal
+                law matters with professionalism, confidentiality and
+                attention to every detail.
+
+            </p>
+
+        </div>
+
+        <div class="services-grid">
+
+            <!-- Card 1 -->
+
+            <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+
+                <div class="service-icon">
+
+                    <i class="fa-solid fa-scale-balanced"></i>
+
+                </div>
+
+                <h3>Legal Consultation</h3>
+
+                <p>
+
+                    Understand your legal rights and discuss the best
+                    possible legal approach for your matter.
+
+                </p>
+
+            </div>
+
+            <!-- Card 2 -->
+
+            <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+
+                <div class="service-icon">
+
+                    <i class="fa-solid fa-file-contract"></i>
+
+                </div>
+
+                <h3>Document Review</h3>
+
+                <p>
+
+                    Review legal notices, FIR copies and other important
+                    documents before taking further action.
+
+                </p>
+
+            </div>
+
+            <!-- Card 3 -->
+
+            <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+
+                <div class="service-icon">
+
+                    <i class="fa-solid fa-gavel"></i>
+
+                </div>
+
+                <h3>Court Representation</h3>
+
+                <p>
+
+                    Professional representation during criminal court
+                    proceedings whenever required.
+
+                </p>
+
+            </div>
+
+            <!-- Card 4 -->
+
+            <div class="service-card"
+                 data-aos="fade-up"
+                 data-aos-delay="400">
+
+                <div class="service-icon">
+
+                    <i class="fa-solid fa-user-shield"></i>
+
+                </div>
+
+                <h3>Legal Guidance</h3>
+
+                <p>
+
+                    Step-by-step legal guidance throughout the case
+                    preparation and legal process.
+
+                </p>
+
+            </div>
+
+            <!-- Card 5 -->
+
+            <div class="service-card"
+                 data-aos="fade-up"
+                 data-aos-delay="500">
+
+                <div class="service-icon">
+
+                    <i class="fa-solid fa-folder-open"></i>
+
+                </div>
+
+                <h3>Case Preparation</h3>
+
+                <p>
+
+                    Organizing documents and preparing every stage
+                    of your legal matter carefully.
+
+                </p>
+
+            </div>
+
+            <!-- Card 6 -->
+
+            <div class="service-card"
+                 data-aos="fade-up"
+                 data-aos-delay="600">
+
+                <div class="service-icon">
+
+                    <i class="fa-solid fa-handshake-angle"></i>
+
+                </div>
+
+                <h3>Client Support</h3>
+
+                <p>
+
+                    Clear communication and dedicated assistance
+                    throughout the legal process.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ===================================================
+        LEGAL ASSISTANCE AREAS
+=================================================== -->
+
+<section class="practice-area">
+
+    <div class="container">
+
+        <div class="section-heading" data-aos="fade-up">
+
+            <span class="section-tag">
+                Practice Areas
+            </span>
+
+            <h2>
+
+                Areas of <span>Legal Assistance</span>
+
+            </h2>
+
+            <p>
+
+                We provide legal assistance and professional guidance
+                across various criminal law related matters.
+
+            </p>
+
+        </div>
+
+        <div class="practice-grid">
+
+            <div class="practice-card" data-aos="zoom-in">
+                <i class="fa-solid fa-scale-balanced"></i>
+                <h3>Legal Consultation</h3>
+                <p>Professional legal advice before taking legal action.</p>
+            </div>
+
+            <div class="practice-card" data-aos="zoom-in" data-aos-delay="100">
+                <i class="fa-solid fa-file-lines"></i>
+                <h3>Document Assistance</h3>
+                <p>Review and preparation of important legal documents.</p>
+            </div>
+
+            <div class="practice-card" data-aos="zoom-in" data-aos-delay="200">
+                <i class="fa-solid fa-building-columns"></i>
+                <h3>Court Procedures</h3>
+                <p>Guidance regarding criminal court procedures.</p>
+            </div>
+
+            <div class="practice-card" data-aos="zoom-in" data-aos-delay="300">
+                <i class="fa-solid fa-user-shield"></i>
+                <h3>Legal Rights</h3>
+                <p>Understanding and protecting your legal rights.</p>
+            </div>
+
+            <div class="practice-card" data-aos="zoom-in" data-aos-delay="400">
+                <i class="fa-solid fa-folder-open"></i>
+                <h3>Case Documentation</h3>
+                <p>Organizing documents required for legal proceedings.</p>
+            </div>
+
+            <div class="practice-card" data-aos="zoom-in" data-aos-delay="500">
+                <i class="fa-solid fa-handshake"></i>
+                <h3>Professional Support</h3>
+                <p>Dedicated legal support throughout the process.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- =========================================
+        REQUIRED DOCUMENTS
+========================================= -->
+
+<section class="documents" id="documents">
+
+    <div class="container">
+
+        <div class="section-heading" data-aos="fade-up">
+
+            <span class="section-tag">Required Documents</span>
+
+            <h2>
+                Documents You May Need
+            </h2>
+
+            <p>
+                Depending on your matter, the required documents may vary.
+                During the consultation, additional documents may be requested
+                if necessary.
+            </p>
+
+        </div>
+
+        <div class="documents-grid">
+
+            <div class="document-card" data-aos="fade-up">
+                <i class="fa-solid fa-id-card"></i>
+                <h3>Identity Proof</h3>
+                <p>Aadhaar Card, PAN Card, Passport or other valid ID.</p>
+            </div>
+
+            <div class="document-card" data-aos="fade-up" data-aos-delay="100">
+                <i class="fa-solid fa-file-lines"></i>
+                <h3>Case Documents</h3>
+                <p>Copies of legal notices, complaints or other related papers.</p>
+            </div>
+
+            <div class="document-card" data-aos="fade-up" data-aos-delay="200">
+                <i class="fa-solid fa-folder-open"></i>
+                <h3>Supporting Evidence</h3>
+                <p>Photos, messages, emails or any documents related to the matter.</p>
+            </div>
+
+            <div class="document-card" data-aos="fade-up" data-aos-delay="300">
+                <i class="fa-solid fa-user-group"></i>
+                <h3>Witness Details</h3>
+                <p>If applicable, details of witnesses related to the case.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- =========================================
+        LEGAL PROCESS
+========================================= -->
+
+<section class="process" id="process">
+
+    <div class="container">
+
+        <div class="section-heading" data-aos="fade-up">
+
+            <span class="section-tag">Legal Process</span>
+
+            <h2>
+                How the Process Works
+            </h2>
+
+            <p>
+                Every legal matter is different, but the general process
+                typically follows these steps.
+            </p>
+
+        </div>
+
+        <div class="timeline">
+
+            <div class="timeline-item left" data-aos="fade-right">
+
+                <div class="timeline-icon">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+
+                <div class="timeline-content">
+
+                    <h3>Step 1</h3>
+
+                    <h4>Initial Consultation</h4>
+
+                    <p>
+                        Discuss your legal matter and understand your
+                        situation in detail.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="timeline-item right" data-aos="fade-left">
+
+                <div class="timeline-icon">
+                    <i class="fa-solid fa-folder-open"></i>
+                </div>
+
+                <div class="timeline-content">
+
+                    <h3>Step 2</h3>
+
+                    <h4>Case Review</h4>
+
+                    <p>
+                        Review all available documents and important
+                        information related to your matter.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="timeline-item left" data-aos="fade-right">
+
+                <div class="timeline-icon">
+                    <i class="fa-solid fa-file-signature"></i>
+                </div>
+
+                <div class="timeline-content">
+
+                    <h3>Step 3</h3>
+
+                    <h4>Legal Guidance</h4>
+
+                    <p>
+                        Explain the available legal options and the
+                        appropriate next steps.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="timeline-item right" data-aos="fade-left">
+
+                <div class="timeline-icon">
+                    <i class="fa-solid fa-gavel"></i>
+                </div>
+
+                <div class="timeline-content">
+
+                    <h3>Step 4</h3>
+
+                    <h4>Legal Proceedings</h4>
+
+                    <p>
+                        Proceed with legal representation or court
+                        procedures when required.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="timeline-item left" data-aos="fade-right">
+
+                <div class="timeline-icon">
+                    <i class="fa-solid fa-bell"></i>
+                </div>
+
+                <div class="timeline-content">
+
+                    <h3>Step 5</h3>
+
+                    <h4>Regular Updates</h4>
+
+                    <p>
+                        Stay informed with updates and guidance throughout
+                        the legal process.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ==========================================
+                FAQ SECTION
+========================================== -->
+
+<section class="faq" id="faq">
+
+    <div class="container">
+
+        <div class="section-heading" data-aos="fade-up">
+
+            <span class="section-tag">
+                Frequently Asked Questions
+            </span>
+
+            <h2>
+                Criminal Law <span>FAQs</span>
+            </h2>
+
+            <p>
+                Find answers to some commonly asked questions regarding
+                criminal law consultations and legal procedures.
+            </p>
+
+        </div>
+
+        <div class="faq-container">
+
+            <!-- FAQ 1 -->
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+
+                    <span>
+                        How can I book a consultation?
+                    </span>
+
+                    <i class="fa-solid fa-plus"></i>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    <p>
+                        You can book a consultation through the online
+                        appointment page or by contacting our office.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- FAQ 2 -->
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+
+                    <span>
+                        What documents should I bring?
+                    </span>
+
+                    <i class="fa-solid fa-plus"></i>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    <p>
+                        Bring identity proof and any documents related
+                        to your legal matter for review.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- FAQ 3 -->
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+
+                    <span>
+                        Will my information remain confidential?
+                    </span>
+
+                    <i class="fa-solid fa-plus"></i>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    <p>
+                        Yes. Client information and legal discussions are
+                        handled with confidentiality.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- FAQ 4 -->
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+
+                    <span>
+                        Can I schedule an appointment online?
+                    </span>
+
+                    <i class="fa-solid fa-plus"></i>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    <p>
+                        Yes, appointments can be scheduled through the
+                        appointment booking page.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ==========================================
+            CONSULTATION CTA
+========================================== -->
+
+<section class="consultation">
+
+    <div class="container">
+
+        <div class="consultation-box" data-aos="zoom-in">
+
+            <span class="section-tag">
+
+                Need Legal Assistance?
+
+            </span>
+
+            <h2>
+
+                Schedule Your Legal Consultation Today
+
+            </h2>
+
+            <p>
+
+                Whether you need legal guidance, document review, or
+                representation, we're here to assist you with professionalism
+                and confidentiality.
+
+            </p>
+
+            <div class="consultation-buttons">
+
+                <a href="{{ url_for('auth.appointment') }}" class="primary-btn">
+
+                    <i class="fa-solid fa-calendar-check"></i>
+
+                    Book Appointment
+
+                </a>
+
+                <a href="{{ url_for('contact') }}" class="secondary-btn">
+
+                    <i class="fa-solid fa-phone"></i>
+
+                    Contact Us
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ==========================================
+                FOOTER
+========================================== -->
+
+<footer class="footer">
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <!-- Column 1 -->
+
+            <div class="footer-box">
+
+                <h3>LEXORA</h3>
+
+                <p>
+
+                    Providing professional legal guidance with integrity,
+                    confidentiality and dedication.
+
+                </p>
+
+            </div>
+
+            <!-- Column 2 -->
+
+            <div class="footer-box">
+
+                <h4>Quick Links</h4>
+
+                <ul>
+
+                    <li><a href="{{ url_for('index') }}">Home</a></li>
+
+                    <li><a href="{{ url_for('about') }}">About</a></li>
+
+                    <li><a href="{{ url_for('services') }}">Services</a></li>
+
+                    <li><a href="{{ url_for('auth.appointment') }}">Appointment</a></li>
+
+                    <li><a href="{{ url_for('contact') }}">Contact</a></li>
+
+                </ul>
+
+            </div>
+
+            <!-- Column 3 -->
+
+            <div class="footer-box">
+
+                <h4>Criminal Law</h4>
+
+                <ul>
+
+                    <li>Legal Consultation</li>
+
+                    <li>Document Review</li>
+
+                    <li>Court Representation</li>
+
+                    <li>Legal Guidance</li>
+
+                </ul>
+
+            </div>
+
+            <!-- Column 4 -->
+
+            <div class="footer-box">
+
+                <h4>Contact</h4>
+
+                <p>Email : info@example.com</p>
+
+                <p>Phone : +91 XXXXX XXXXX</p>
+
+                <p>Mon - Sat : 10:00 AM - 7:00 PM</p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            © 2026 Lexora. All Rights Reserved.
+
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- Back To Top -->
+
+<button class="top-btn">
+
+    <i class="fa-solid fa-arrow-up"></i>
+
+</button>
+<!-- AOS -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<!-- JS -->
+<script src="../static/js/criminal.js"></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LegalEase | Advocate Appointment System</title>
+
+    <!-- ================= GOOGLE FONT ================= -->
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- ================= FONT AWESOME ================= -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    >
+
+    <!-- ================= FLASK STATIC CSS ================= -->
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+                         NAVBAR START
+    ====================================================== -->
+
+    <header>
+
+        <nav class="navbar">
+
+
+            <!-- ================= LOGO ================= -->
+
+            <div class="logo">
+
+                <i class="fa-solid fa-scale-balanced"></i>
+
+                <span>
+                    LegalEase
+                </span>
+
+            </div>
+
+
+            <!-- ================= NAVIGATION ================= -->
+
+            <ul class="nav-links">
+
+
+                <!-- HOME -->
+
+                <li>
+
+                    <a href="{{ url_for('home') }}">
+                        Home
+                    </a>
+
+                </li>
+
+
+                <!-- APPOINTMENT -->
+
+                <li>
+
+                    <a href="{{ url_for('auth.appointment') }}">
+                        Appointment
+                    </a>
+
+                </li>
+
+
+                <!-- ================= PRACTICE AREAS ================= -->
+
+                <li class="dropdown">
+
+                    <a href="#">
+
+                        Practice Areas
+
+                        <i class="fa-solid fa-angle-down"></i>
+
+                    </a>
+
+
+                    <ul class="dropdown-menu">
+
+
+                        <!-- CRIMINAL LAW -->
+
+                        <li>
+
+                            <a href="{{ url_for('criminal_law') }}">
+                                Criminal Law
+                            </a>
+
+                        </li>
+
+
+                        <!-- CIVIL LAW -->
+
+                        <li>
+
+                            <a href="#">
+                                Civil Law
+                            </a>
+
+                        </li>
+
+
+                        <!-- FAMILY LAW -->
+
+                        <li>
+
+                            <a href="#">
+                                Family Law
+                            </a>
+
+                        </li>
+
+
+                        <!-- PROPERTY LAW -->
+
+                        <li>
+
+                            <a href="#">
+                                Property Law
+                            </a>
+
+                        </li>
+
+
+                        <!-- CORPORATE LAW -->
+
+                        <li>
+
+                            <a href="#">
+                                Corporate Law
+                            </a>
+
+                        </li>
+
+
+                        <!-- CONSUMER LAW -->
+
+                        <li>
+
+                            <a href="#">
+                                Consumer Law
+                            </a>
+
+                        </li>
+
+
+                    </ul>
+
+                </li>
+
+
+                <!-- ================= OTHER ================= -->
+
+                <li class="dropdown">
+
+
+                    <a href="#">
+
+                        Other
+
+                        <i class="fa-solid fa-angle-down"></i>
+
+                    </a>
+
+
+                    <ul class="dropdown-menu">
+
+
+                        <!-- ABOUT -->
+
+                        <li>
+
+                            <a href="{{ url_for('about') }}">
+                                About Us
+                            </a>
+
+                        </li>
+
+
+                        <!-- FAQ -->
+
+                        <li>
+
+                            <a href="{{ url_for('faq') }}">
+                                FAQ
+                            </a>
+
+                        </li>
+
+
+                        <!-- CONTACT -->
+
+                        <li>
+
+                            <a href="{{ url_for('contact') }}">
+                                Contact Us
+                            </a>
+
+                        </li>
+
+
+                        <!-- PRIVACY -->
+
+                        <li>
+
+                            <a href="{{ url_for('privacy') }}">
+                                Privacy Policy
+                            </a>
+
+                        </li>
+
+
+                        <!-- TERMS -->
+
+                        <li>
+
+                            <a href="{{ url_for('terms') }}">
+                                Terms & Conditions
+                            </a>
+
+                        </li>
+
+
+                    </ul>
+
+                </li>
+
+
+            </ul>
+
+
+            <!-- ================= PROFILE ================= -->
+
+            <div class="profile">
+
+                <a href="{{ url_for('auth.profile') }}">
+
+                    <i class="fa-solid fa-user"></i>
+
+                </a>
+
+            </div>
+
+
+        </nav>
+
+    </header>
+
+
+    <!-- =====================================================
+                         NAVBAR END
+    ====================================================== -->
+
+
+
+    <!-- =====================================================
+                           HERO START
+    ====================================================== -->
+
+    <section class="hero">
+
+
+        <!-- OVERLAY -->
+
+        <div class="overlay"></div>
+
+
+        <div class="hero-container">
+
+
+            <!-- =================================================
+                              LEFT CONTENT
+            ================================================== -->
+
+            <div class="hero-left">
+
+
+                <!-- BADGE -->
+
+                <span class="badge">
+
+                    Trusted Legal Platform
+
+                </span>
+
+
+                <!-- HEADING -->
+
+                <h1>
+
+                    Professional Legal
+                    Assistance For
+                    Every Client
+
+                </h1>
+
+
+                <!-- DESCRIPTION -->
+
+                <p>
+
+                    Book appointments with experienced advocates,
+                    receive professional legal guidance,
+                    and manage your legal journey through
+                    one secure platform.
+
+                </p>
+
+
+                <!-- ================= BUTTONS ================= -->
+
+                <div class="hero-btn">
+
+
+                    <!-- BOOK APPOINTMENT -->
+
+                    <a
+                        href="{{ url_for('auth.appointment') }}"
+                        class="btn-primary"
+                    >
+
+                        Book Appointment
+
+                    </a>
+
+
+                    <!-- LEARN MORE -->
+
+                    <a
+                        href="{{ url_for('home') }}"
+                        class="btn-secondary"
+                    >
+
+                        Learn More
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                              RIGHT CONTENT
+            ================================================== -->
+
+            <div class="hero-right">
+
+
+                <!-- ================= CARD 1 ================= -->
+
+                <div class="glass-card card-one">
+
+
+                    <div class="icon">
+
+                        <i class="fa-solid fa-user-tie"></i>
+
+                    </div>
+
+
+                    <h3>
+
+                        Expert Legal Guidance
+
+                    </h3>
+
+
+                </div>
+
+
+
+                <!-- ================= CARD 2 ================= -->
+
+                <div class="glass-card card-two">
+
+
+                    <div class="icon">
+
+                        <i class="fa-solid fa-calendar-check"></i>
+
+                    </div>
+
+
+                    <h3>
+
+                        Easy Appointment Booking
+
+                    </h3>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+    <!-- =====================================================
+                            HERO END
+    ====================================================== -->
+
+
+    <!-- ================= STATIC JS ================= -->
+
+    <script
+        src="{{ url_for('static', filename='js/script.js') }}">
+    </script>
+
+
+</body>
+
+</html>

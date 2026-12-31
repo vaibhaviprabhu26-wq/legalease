@@ -1,0 +1,4222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Appointments | LegalEase Admin</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+
+    --black:#111111;
+    --black-soft:#171717;
+
+    --gold:#d4af37;
+    --gold-dark:#b99725;
+    --gold-light:#f7efd5;
+
+    --white:#ffffff;
+
+    --background:#f5f5f5;
+
+    --border:#e7e7e7;
+
+    --text:#151515;
+    --muted:#858585;
+
+    --success:#2e9b62;
+    --danger:#d94c4c;
+    --warning:#d49b27;
+
+    --green-light:#e5f5eb;
+    --red-light:#fae5e5;
+    --orange-light:#fbf0d6;
+    --gray-light:#eeeeee;
+
+    --sidebar-width:285px;
+
+    --shadow:0 8px 30px rgba(0,0,0,.06);
+}
+
+body{
+
+    font-family:"DM Sans",sans-serif;
+
+    background:var(--background);
+
+    color:var(--text);
+
+    min-height:100vh;
+}
+
+button,
+input,
+select{
+
+    font-family:inherit;
+}
+
+a{
+
+    text-decoration:none;
+
+    color:inherit;
+}
+
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.sidebar{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:var(--sidebar-width);
+    height:100vh;
+
+    background:var(--black);
+
+    color:white;
+
+    display:flex;
+    flex-direction:column;
+
+    z-index:1000;
+
+    padding:28px 16px 20px;
+
+    overflow-y:auto;
+}
+
+.sidebar::-webkit-scrollbar{
+    width:0;
+}
+
+
+/* LOGO */
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:13px;
+
+    padding:0 13px 35px;
+}
+
+.logo-icon{
+
+    width:46px;
+    height:46px;
+
+    border:1px solid var(--gold);
+
+    border-radius:12px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    color:var(--gold);
+
+    font-size:22px;
+}
+
+.logo-text{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:24px;
+
+    font-weight:700;
+
+    color:white;
+}
+
+.logo-text span{
+    color:var(--gold);
+}
+
+
+/* SIDEBAR SECTION */
+
+.sidebar-section{
+    margin-bottom:28px;
+}
+
+.sidebar-title{
+
+    color:#777;
+
+    font-size:10px;
+
+    font-weight:700;
+
+    letter-spacing:1.7px;
+
+    padding:0 14px 10px;
+
+    text-transform:uppercase;
+}
+
+
+/* NAV */
+
+.nav-list{
+    list-style:none;
+}
+
+.nav-item{
+    margin-bottom:5px;
+}
+
+.nav-link{
+
+    position:relative;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    min-height:48px;
+
+    padding:0 15px;
+
+    border-radius:11px;
+
+    color:#ddd;
+
+    font-size:15px;
+
+    font-weight:500;
+
+    transition:.25s ease;
+}
+
+.nav-link i{
+
+    width:22px;
+
+    text-align:center;
+
+    font-size:16px;
+
+    color:#d7d7d7;
+
+    transition:.25s ease;
+}
+
+.nav-link:hover{
+
+    background:rgba(255,255,255,.07);
+
+    color:white;
+}
+
+.nav-link:hover i{
+    color:var(--gold);
+}
+
+.nav-link.active{
+
+    background:var(--gold);
+
+    color:#111;
+
+    font-weight:700;
+
+    box-shadow:0 8px 20px rgba(212,175,55,.20);
+}
+
+.nav-link.active i{
+    color:#111;
+}
+
+
+/* BADGE */
+
+.nav-badge{
+
+    margin-left:auto;
+
+    min-width:23px;
+    height:23px;
+
+    padding:0 7px;
+
+    border-radius:20px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    background:var(--gold);
+
+    color:#111;
+
+    font-size:11px;
+
+    font-weight:700;
+}
+
+.nav-link.active .nav-badge{
+
+    background:#111;
+
+    color:var(--gold);
+}
+
+
+/* LOGOUT */
+
+.sidebar-bottom{
+
+    margin-top:auto;
+
+    padding-top:20px;
+
+    border-top:1px solid #303030;
+}
+
+.logout-link:hover{
+
+    background:rgba(217,76,76,.10);
+
+    color:#ff8585;
+}
+
+.logout-link:hover i{
+    color:#ff8585;
+}
+
+
+/* =========================================================
+   SIDEBAR OVERLAY
+========================================================= */
+
+.sidebar-overlay{
+
+    display:none;
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.45);
+
+    z-index:900;
+}
+
+.sidebar-overlay.active{
+    display:block;
+}
+
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+.main-area{
+
+    margin-left:var(--sidebar-width);
+
+    min-height:100vh;
+}
+
+
+/* =========================================================
+   TOPBAR
+========================================================= */
+
+.topbar{
+
+    height:90px;
+
+    background:white;
+
+    border-bottom:1px solid var(--border);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    padding:0 38px;
+
+    position:sticky;
+
+    top:0;
+
+    z-index:500;
+}
+
+
+/* BREADCRUMB */
+
+.breadcrumb{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    font-size:14px;
+}
+
+.breadcrumb .muted{
+    color:#929292;
+}
+
+.breadcrumb .arrow{
+    color:#b7b7b7;
+}
+
+.breadcrumb .current{
+    font-weight:700;
+}
+
+
+/* TOPBAR RIGHT */
+
+.topbar-right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:22px;
+}
+
+
+/* =========================================================
+   NOTIFICATION
+========================================================= */
+
+.notification-btn{
+
+    position:relative;
+
+    width:44px;
+    height:44px;
+
+    border:1px solid var(--border);
+
+    background:white;
+
+    border-radius:13px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    font-size:17px;
+
+    color:#222;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.notification-btn:hover{
+
+    border-color:var(--gold);
+
+    color:var(--gold);
+}
+
+.notification-dot{
+
+    position:absolute;
+
+    top:8px;
+    right:8px;
+
+    width:7px;
+    height:7px;
+
+    background:var(--gold);
+
+    border-radius:50%;
+
+    border:2px solid white;
+}
+
+.notification-count{
+
+    position:absolute;
+
+    top:-7px;
+    right:-7px;
+
+    min-width:21px;
+
+    height:21px;
+
+    padding:0 5px;
+
+    background:var(--gold);
+
+    color:#111;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    font-size:10px;
+
+    font-weight:700;
+
+    border:2px solid white;
+}
+
+
+/* =========================================================
+   ADMIN PROFILE
+========================================================= */
+
+.admin-profile{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+}
+
+.admin-avatar{
+
+    width:44px;
+    height:44px;
+
+    background:var(--black);
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    color:var(--gold);
+}
+
+.admin-info{
+
+    display:flex;
+
+    flex-direction:column;
+}
+
+.admin-name{
+
+    font-size:14px;
+
+    font-weight:700;
+}
+
+.admin-role{
+
+    color:var(--muted);
+
+    font-size:12px;
+
+    margin-top:2px;
+}
+
+
+/* =========================================================
+   MOBILE MENU
+========================================================= */
+
+.mobile-menu-btn{
+
+    display:none;
+
+    width:42px;
+    height:42px;
+
+    border:1px solid var(--border);
+
+    background:white;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:16px;
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.content{
+    padding:38px;
+}
+
+
+/* PAGE HEADING */
+
+.page-heading{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:flex-end;
+
+    margin-bottom:28px;
+}
+
+.heading-label{
+
+    color:var(--gold);
+
+    font-size:11px;
+
+    font-weight:700;
+
+    letter-spacing:1.7px;
+
+    text-transform:uppercase;
+
+    margin-bottom:6px;
+}
+
+.page-title{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:38px;
+
+    line-height:1.15;
+}
+
+.page-subtitle{
+
+    margin-top:8px;
+
+    color:#777;
+
+    font-size:14px;
+}
+
+
+/* =========================================================
+   STATS
+========================================================= */
+
+.stats-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(5,1fr);
+
+    gap:16px;
+
+    margin-bottom:22px;
+}
+
+.stat-card{
+
+    position:relative;
+
+    background:white;
+
+    border:1px solid var(--border);
+
+    border-radius:15px;
+
+    padding:19px;
+
+    box-shadow:var(--shadow);
+
+    overflow:hidden;
+
+    transition:.2s;
+}
+
+.stat-card:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 12px 35px rgba(0,0,0,.09);
+}
+
+.stat-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    top:0;
+
+    width:4px;
+    height:100%;
+
+    background:var(--gold);
+}
+
+.stat-top{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+}
+
+.stat-title{
+
+    color:var(--muted);
+
+    font-size:12px;
+
+    font-weight:500;
+}
+
+.stat-icon{
+
+    width:38px;
+    height:38px;
+
+    border-radius:10px;
+
+    background:var(--gold-light);
+
+    color:var(--gold);
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+}
+
+.stat-number{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:29px;
+
+    font-weight:700;
+
+    margin-top:13px;
+}
+
+
+/* =========================================================
+   STATUS TABS
+========================================================= */
+
+.status-tabs{
+
+    display:flex;
+
+    gap:8px;
+
+    flex-wrap:wrap;
+
+    margin-bottom:18px;
+}
+
+.status-tab{
+
+    border:1px solid var(--border);
+
+    background:white;
+
+    height:39px;
+
+    padding:0 15px;
+
+    border-radius:9px;
+
+    color:#666;
+
+    font-size:12px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.status-tab:hover{
+
+    border-color:var(--gold);
+
+    color:var(--gold);
+}
+
+.status-tab.active{
+
+    background:var(--black);
+
+    color:white;
+
+    border-color:var(--black);
+}
+
+.status-tab span{
+
+    margin-left:5px;
+
+    color:#999;
+}
+
+.status-tab.active span{
+    color:var(--gold);
+}
+
+
+/* =========================================================
+   FILTER
+========================================================= */
+
+.filter-card{
+
+    background:white;
+
+    border:1px solid var(--border);
+
+    border-radius:17px;
+
+    box-shadow:var(--shadow);
+
+    margin-bottom:22px;
+
+    overflow:hidden;
+}
+
+.filter-header{
+
+    padding:20px 24px;
+
+    border-bottom:1px solid #eee;
+}
+
+.filter-title{
+
+    font-size:17px;
+
+    font-weight:700;
+}
+
+.filter-subtitle{
+
+    color:var(--muted);
+
+    font-size:12px;
+
+    margin-top:3px;
+}
+
+.filter-body{
+    padding:22px 24px;
+}
+
+.filter-grid{
+
+    display:grid;
+
+    grid-template-columns:1.6fr repeat(4,1fr) auto;
+
+    gap:11px;
+
+    align-items:center;
+}
+
+
+/* SEARCH */
+
+.search-box{
+    position:relative;
+}
+
+.search-box i{
+
+    position:absolute;
+
+    left:14px;
+    top:50%;
+
+    transform:translateY(-50%);
+
+    color:#999;
+
+    font-size:14px;
+}
+
+.search-box input{
+
+    width:100%;
+
+    height:43px;
+
+    padding:0 14px 0 40px;
+
+    border:1px solid var(--border);
+
+    border-radius:10px;
+
+    outline:none;
+
+    font-size:13px;
+
+    background:#fafafa;
+}
+
+.search-box input:focus{
+
+    border-color:var(--gold);
+
+    background:white;
+
+    box-shadow:0 0 0 3px rgba(212,175,55,.08);
+}
+
+
+/* FILTER INPUTS */
+
+.filter-select{
+
+    height:43px;
+
+    border:1px solid var(--border);
+
+    border-radius:10px;
+
+    padding:0 12px;
+
+    background:#fafafa;
+
+    outline:none;
+
+    color:#555;
+
+    font-size:12px;
+
+    cursor:pointer;
+}
+
+.filter-select:focus{
+
+    border-color:var(--gold);
+
+    background:white;
+}
+
+.reset-btn{
+
+    height:43px;
+
+    padding:0 14px;
+
+    border:1px solid var(--border);
+
+    background:white;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    color:#555;
+
+    font-size:12px;
+
+    font-weight:600;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:7px;
+}
+
+.reset-btn:hover{
+
+    border-color:var(--gold);
+
+    color:var(--gold);
+}
+
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.table-card{
+
+    background:white;
+
+    border:1px solid var(--border);
+
+    border-radius:17px;
+
+    box-shadow:var(--shadow);
+
+    overflow:hidden;
+}
+
+.table-header{
+
+    padding:21px 24px;
+
+    border-bottom:1px solid #eee;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+}
+
+.table-title{
+
+    font-size:18px;
+
+    font-weight:700;
+}
+
+.table-subtitle{
+
+    color:var(--muted);
+
+    font-size:12px;
+
+    margin-top:4px;
+}
+
+.table-count{
+
+    color:#777;
+
+    font-size:12px;
+}
+
+.table-wrapper{
+    overflow-x:auto;
+}
+
+.appointments-table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    min-width:1050px;
+}
+
+.appointments-table th{
+
+    background:var(--black);
+
+    color:white;
+
+    text-align:left;
+
+    padding:15px 17px;
+
+    font-size:11px;
+
+    font-weight:700;
+}
+
+.appointments-table td{
+
+    padding:17px;
+
+    border-bottom:1px solid #eee;
+
+    font-size:13px;
+
+    color:#555;
+}
+
+.appointments-table tbody tr:hover{
+    background:#fafafa;
+}
+
+
+/* ID */
+
+.appointment-id{
+
+    font-weight:700;
+
+    color:#222;
+}
+
+
+/* CLIENT */
+
+.client-cell{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:11px;
+}
+
+.client-avatar{
+
+    width:37px;
+    height:37px;
+
+    border-radius:10px;
+
+    background:var(--gold-light);
+
+    color:var(--gold-dark);
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    font-size:13px;
+
+    font-weight:700;
+}
+
+.client-name{
+
+    font-weight:700;
+
+    color:#222;
+
+    font-size:13px;
+}
+
+.client-phone{
+
+    color:#999;
+
+    font-size:11px;
+
+    margin-top:2px;
+}
+
+
+/* DATE */
+
+.date-cell{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:3px;
+}
+
+.date-main{
+
+    color:#333;
+
+    font-weight:600;
+}
+
+.date-day{
+
+    color:#999;
+
+    font-size:11px;
+}
+
+
+/* TIME */
+
+.time-cell{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:7px;
+}
+
+.time-cell i{
+
+    color:var(--gold);
+
+    font-size:12px;
+}
+
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+.status{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:6px;
+
+    padding:6px 10px;
+
+    border-radius:20px;
+
+    font-size:10px;
+
+    font-weight:700;
+}
+
+.status-dot{
+
+    width:6px;
+    height:6px;
+
+    border-radius:50%;
+}
+
+.status.pending{
+
+    color:#9a7815;
+
+    background:var(--orange-light);
+}
+
+.status.pending .status-dot{
+    background:var(--warning);
+}
+
+.status.approved{
+
+    color:#28794f;
+
+    background:var(--green-light);
+}
+
+.status.approved .status-dot{
+    background:var(--success);
+}
+
+.status.rejected{
+
+    color:#a63838;
+
+    background:var(--red-light);
+}
+
+.status.rejected .status-dot{
+    background:var(--danger);
+}
+
+.status.completed{
+
+    color:#555;
+
+    background:var(--gray-light);
+}
+
+.status.completed .status-dot{
+    background:#777;
+}
+
+
+/* =========================================================
+   ACTIONS
+========================================================= */
+
+.actions{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:6px;
+}
+
+.action-btn{
+
+    width:34px;
+    height:34px;
+
+    border-radius:9px;
+
+    border:1px solid var(--border);
+
+    background:white;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    cursor:pointer;
+
+    color:#666;
+
+    transition:.2s;
+}
+
+.action-btn:hover{
+
+    border-color:var(--gold);
+
+    color:var(--gold);
+}
+
+.action-btn.approve:hover{
+
+    background:var(--green-light);
+
+    color:var(--success);
+
+    border-color:var(--success);
+}
+
+.action-btn.reject:hover,
+.action-btn.delete:hover{
+
+    background:var(--red-light);
+
+    color:var(--danger);
+
+    border-color:var(--danger);
+}
+
+
+/* =========================================================
+   EMPTY
+========================================================= */
+
+.empty-state{
+
+    padding:70px 20px;
+
+    text-align:center;
+}
+
+.empty-icon{
+
+    width:65px;
+    height:65px;
+
+    margin:0 auto 16px;
+
+    border-radius:50%;
+
+    background:var(--gold-light);
+
+    color:var(--gold);
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    font-size:23px;
+}
+
+.empty-state h3{
+
+    font-size:16px;
+
+    margin-bottom:6px;
+}
+
+.empty-state p{
+
+    color:#999;
+
+    font-size:12px;
+}
+
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.modal-overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.55);
+
+    display:none;
+
+    align-items:center;
+    justify-content:center;
+
+    padding:20px;
+
+    z-index:2000;
+}
+
+.modal-overlay.active{
+    display:flex;
+}
+
+.modal{
+
+    width:min(750px,100%);
+
+    max-height:90vh;
+
+    overflow-y:auto;
+
+    background:white;
+
+    border-radius:18px;
+
+    box-shadow:0 25px 80px rgba(0,0,0,.2);
+}
+
+.modal-header{
+
+    padding:21px 24px;
+
+    border-bottom:1px solid var(--border);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+}
+
+.modal-title{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:23px;
+
+    font-weight:700;
+}
+
+.modal-close{
+
+    width:37px;
+    height:37px;
+
+    border-radius:9px;
+
+    border:1px solid var(--border);
+
+    background:white;
+
+    cursor:pointer;
+
+    color:#666;
+}
+
+.modal-close:hover{
+
+    color:var(--danger);
+
+    border-color:var(--danger);
+}
+
+.modal-body{
+    padding:24px;
+}
+
+.detail-section{
+    margin-bottom:25px;
+}
+
+.detail-section:last-child{
+    margin-bottom:0;
+}
+
+.detail-section-title{
+
+    font-size:12px;
+
+    font-weight:700;
+
+    text-transform:uppercase;
+
+    letter-spacing:1px;
+
+    color:var(--gold-dark);
+
+    margin-bottom:13px;
+
+    padding-bottom:9px;
+
+    border-bottom:1px solid #eee;
+}
+
+.detail-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:15px;
+}
+
+.detail-item{
+
+    background:#fafafa;
+
+    border:1px solid #eee;
+
+    border-radius:10px;
+
+    padding:13px;
+}
+
+.detail-label{
+
+    color:#999;
+
+    font-size:10px;
+
+    margin-bottom:5px;
+
+    text-transform:uppercase;
+
+    letter-spacing:.5px;
+}
+
+.detail-value{
+
+    color:#222;
+
+    font-size:13px;
+
+    font-weight:600;
+}
+
+.modal-actions{
+
+    padding:18px 24px;
+
+    border-top:1px solid var(--border);
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    gap:9px;
+
+    flex-wrap:wrap;
+}
+
+.modal-btn{
+
+    height:40px;
+
+    padding:0 15px;
+
+    border-radius:9px;
+
+    border:1px solid var(--border);
+
+    background:white;
+
+    cursor:pointer;
+
+    font-size:12px;
+
+    font-weight:700;
+}
+
+.modal-btn.approve{
+
+    background:var(--success);
+
+    color:white;
+
+    border-color:var(--success);
+}
+
+.modal-btn.reject{
+
+    background:var(--danger);
+
+    color:white;
+
+    border-color:var(--danger);
+}
+
+.modal-btn.complete{
+
+    background:var(--black);
+
+    color:white;
+
+    border-color:var(--black);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:1300px){
+
+    .stats-grid{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .filter-grid{
+        grid-template-columns:1fr 1fr 1fr;
+    }
+
+    .search-box{
+        grid-column:1/-1;
+    }
+}
+
+
+@media(max-width:950px){
+
+    .sidebar{
+
+        transform:translateX(-100%);
+
+        transition:.3s ease;
+    }
+
+    .sidebar.open{
+        transform:translateX(0);
+    }
+
+    .main-area{
+        margin-left:0;
+    }
+
+    .mobile-menu-btn{
+        display:flex;
+    }
+
+    .topbar{
+        padding:0 20px;
+    }
+
+    .stats-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+
+@media(max-width:700px){
+
+    .content{
+        padding:22px 16px;
+    }
+
+    .topbar{
+        height:72px;
+    }
+
+    .admin-info{
+        display:none;
+    }
+
+    .page-heading{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:15px;
+    }
+
+    .page-title{
+        font-size:31px;
+    }
+
+    .stats-grid{
+        grid-template-columns:1fr;
+    }
+
+    .filter-grid{
+        grid-template-columns:1fr;
+    }
+
+    .status-tabs{
+
+        overflow-x:auto;
+
+        flex-wrap:nowrap;
+
+        padding-bottom:5px;
+    }
+
+    .status-tab{
+        flex-shrink:0;
+    }
+
+    .detail-grid{
+        grid-template-columns:1fr;
+    }
+
+    .notification-count{
+
+        top:-5px;
+        right:-5px;
+
+        min-width:19px;
+        height:19px;
+
+        font-size:9px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     SIDEBAR
+========================================================= -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            <i class="fa-solid fa-scale-balanced"></i>
+        </div>
+
+        <div class="logo-text">
+            Legal<span>Ease</span>
+        </div>
+
+    </div>
+
+
+    <!-- MAIN MENU -->
+
+    <div class="sidebar-section">
+
+        <div class="sidebar-title">
+            Main Menu
+        </div>
+
+        <ul class="nav-list">
+
+            <!-- DASHBOARD -->
+
+            <li class="nav-item">
+
+                <a href="{{ url_for('admin.dashboard') }}"
+                   class="nav-link">
+
+                    <i class="fa-solid fa-chart-pie"></i>
+
+                    <span>Dashboard</span>
+
+                </a>
+
+            </li>
+
+
+            <!-- APPOINTMENTS ACTIVE -->
+
+            <li class="nav-item">
+
+               <a href="{{ url_for('admin.admin_appointments') }}"
+                class="nav-link active">
+
+                    <i class="fa-regular fa-calendar-check"></i>
+
+                    <span>Appointments</span>
+
+
+                </a>
+
+            </li>
+
+
+            <!-- CASES -->
+
+            <li class="nav-item">
+
+                <a href="{{ url_for('admin.admin_cases') }}"
+                   class="nav-link">
+
+                    <i class="fa-solid fa-scale-balanced"></i>
+
+                    <span>Cases</span>
+
+                </a>
+
+            </li>
+
+
+            <!-- CLIENTS -->
+
+            <li class="nav-item">
+
+                <a href="{{ url_for('admin.admin_clients') }}"
+                   class="nav-link">
+
+                    <i class="fa-solid fa-users"></i>
+
+                    <span>Clients</span>
+
+                </a>
+
+            </li>
+
+
+            <!-- DOCUMENTS -->
+
+            <li class="nav-item">
+
+                <a href="{{ url_for('admin.admin_documents') }}"
+                   class="nav-link">
+
+                    <i class="fa-regular fa-folder-open"></i>
+
+                    <span>Documents</span>
+
+                </a>
+
+            </li>
+
+
+            <!-- HEARINGS -->
+
+            <li class="nav-item">
+
+                <a href="{{ url_for('admin.admin_hearings') }}"
+                   class="nav-link">
+
+                    <i class="fa-solid fa-gavel"></i>
+
+                    <span>Hearings</span>
+
+                </a>
+
+            </li>
+
+
+            <!-- AVAILABILITY -->
+
+            <li class="nav-item">
+
+                <a href="{{ url_for('admin.admin_availability') }}"
+                   class="nav-link">
+
+                    <i class="fa-regular fa-clock"></i>
+
+                    <span>Availability</span>
+
+                </a>
+
+            </li>
+
+        </ul>
+
+    </div>
+
+
+    <!-- COMMUNICATION -->
+
+    <div class="sidebar-section">
+
+        <div class="sidebar-title">
+            Communication
+        </div>
+
+        <ul class="nav-list">
+
+
+            <!-- CONTACT -->
+
+            <li class="nav-item">
+
+                <a href="{{ url_for('admin.admin_contact') }}"
+                   class="nav-link">
+
+                    <i class="fa-regular fa-envelope"></i>
+
+                    <span>Contact</span>
+
+                </a>
+
+            </li>
+
+
+            <!-- NOTIFICATIONS -->
+
+            <li class="nav-item">
+
+                <a href="{{ url_for('admin.admin_notifications') }}"
+                   class="nav-link">
+
+                    <i class="fa-regular fa-bell"></i>
+
+                    <span>Notifications</span>
+
+                   
+
+                </a>
+
+            </li>
+
+        </ul>
+
+    </div>
+
+
+    <!-- LOGOUT -->
+
+    <div class="sidebar-bottom">
+
+        <a href="{{ url_for('auth.logout') }}"
+           class="nav-link logout-link">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            <span>Logout</span>
+
+        </a>
+
+    </div>
+
+</aside>
+
+
+<!-- SIDEBAR OVERLAY -->
+
+<div class="sidebar-overlay"
+     id="sidebarOverlay"></div>
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main class="main-area">
+
+
+<!-- =========================================================
+     TOPBAR
+========================================================= -->
+
+<header class="topbar">
+
+
+    <div style="display:flex;align-items:center;gap:15px;">
+
+
+        <!-- MOBILE MENU -->
+
+        <button
+            class="mobile-menu-btn"
+            id="mobileMenuBtn"
+            type="button">
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+
+        <!-- BREADCRUMB -->
+
+        <div class="breadcrumb">
+
+            <span class="muted">
+                Admin
+            </span>
+
+            <span class="arrow">
+                <i class="fa-solid fa-chevron-right"></i>
+            </span>
+
+            <span class="current">
+                Appointments
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- TOP RIGHT -->
+
+    <div class="topbar-right">
+
+
+        <!-- NOTIFICATION -->
+
+        <button
+            class="notification-btn"
+            id="notificationButton"
+            type="button"
+            title="Notifications">
+
+            <i class="fa-regular fa-bell"></i>
+
+            {% if notification_count > 0 %}
+
+                <span class="notification-dot"></span>
+
+            {% endif %}
+
+            <span class="notification-count">
+
+                {{ notification_count }}
+
+            </span>
+
+        </button>
+
+
+        <!-- ADMIN -->
+
+        <div class="admin-profile">
+
+            <div class="admin-avatar">
+
+                <i class="fa-solid fa-user-tie"></i>
+
+            </div>
+
+            <div class="admin-info">
+
+                <span class="admin-name">
+                    Admin
+                </span>
+
+                <span class="admin-role">
+                    Advocate
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =========================================================
+     CONTENT
+========================================================= -->
+
+<section class="content">
+
+
+<!-- PAGE HEADING -->
+
+<div class="page-heading">
+
+    <div>
+
+        <div class="heading-label">
+            Management
+        </div>
+
+        <h1 class="page-title">
+            Appointments
+        </h1>
+
+        <p class="page-subtitle">
+            Manage and review all client appointments.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     STATISTICS
+========================================================= -->
+
+<div class="stats-grid">
+
+
+    <div class="stat-card">
+
+        <div class="stat-top">
+
+            <div class="stat-title">
+                Total
+            </div>
+
+            <div class="stat-icon">
+                <i class="fa-regular fa-calendar"></i>
+            </div>
+
+        </div>
+
+        <div class="stat-number">
+            {{ total_count }}
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-top">
+
+            <div class="stat-title">
+                Today
+            </div>
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-calendar-day"></i>
+            </div>
+
+        </div>
+
+        <div class="stat-number">
+            {{ today_count }}
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-top">
+
+            <div class="stat-title">
+                Pending
+            </div>
+
+            <div class="stat-icon">
+                <i class="fa-regular fa-clock"></i>
+            </div>
+
+        </div>
+
+        <div class="stat-number">
+            {{ pending_count }}
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-top">
+
+            <div class="stat-title">
+                Approved
+            </div>
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+        </div>
+
+        <div class="stat-number">
+            {{ approved_count }}
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-top">
+
+            <div class="stat-title">
+                Completed
+            </div>
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-check-double"></i>
+            </div>
+
+        </div>
+
+        <div class="stat-number">
+            {{ completed_count }}
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     STATUS TABS
+========================================================= -->
+
+<div class="status-tabs">
+
+    <button
+        class="status-tab active"
+        onclick="filterStatus('all',this)">
+
+        All
+
+        <span>
+            {{ total_count }}
+        </span>
+
+    </button>
+
+
+    <button
+        class="status-tab"
+        onclick="filterStatus('today',this)">
+
+        Today
+
+        <span>
+            {{ today_count }}
+        </span>
+
+    </button>
+
+
+    <button
+        class="status-tab"
+        onclick="filterStatus('pending',this)">
+
+        Pending
+
+        <span>
+            {{ pending_count }}
+        </span>
+
+    </button>
+
+
+    <button
+        class="status-tab"
+        onclick="filterStatus('approved',this)">
+
+        Approved
+
+        <span>
+            {{ approved_count }}
+        </span>
+
+    </button>
+
+
+    <button
+        class="status-tab"
+        onclick="filterStatus('rejected',this)">
+
+        Rejected
+
+        <span>
+            {{ rejected_count }}
+        </span>
+
+    </button>
+
+
+    <button
+        class="status-tab"
+        onclick="filterStatus('completed',this)">
+
+        Completed
+
+        <span>
+            {{ completed_count }}
+        </span>
+
+    </button>
+
+</div>
+
+
+<!-- =========================================================
+     FILTER
+========================================================= -->
+
+<div class="filter-card">
+
+
+    <div class="filter-header">
+
+        <div class="filter-title">
+            Search & Filters
+        </div>
+
+        <div class="filter-subtitle">
+            Find appointments quickly using advanced filters.
+        </div>
+
+    </div>
+
+
+    <div class="filter-body">
+
+        <div class="filter-grid">
+
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search client, ID or case..."
+                    oninput="applyFilters()">
+
+            </div>
+
+
+            <input
+                type="date"
+                class="filter-select"
+                id="dateFilter"
+                onchange="applyFilters()">
+
+
+            <select
+                class="filter-select"
+                id="caseTypeFilter"
+                onchange="applyFilters()">
+
+                <option value="">
+                    All Case Types
+                </option>
+
+                <option value="Civil">
+                    Civil
+                </option>
+
+                <option value="Criminal">
+                    Criminal
+                </option>
+
+                <option value="Family">
+                    Family
+                </option>
+
+                <option value="Property">
+                    Property
+                </option>
+
+                <option value="Corporate">
+                    Corporate
+                </option>
+
+                <option value="Consumer">
+                    Consumer
+                </option>
+
+                <option value="Other">
+                    Other
+                </option>
+
+            </select>
+
+
+            <select
+                class="filter-select"
+                id="statusFilter"
+                onchange="applyFilters()">
+
+                <option value="">
+                    All Status
+                </option>
+
+                <option value="Pending">
+                    Pending
+                </option>
+
+                <option value="Approved">
+                    Approved
+                </option>
+
+                <option value="Rejected">
+                    Rejected
+                </option>
+
+                <option value="Completed">
+                    Completed
+                </option>
+
+            </select>
+
+
+            <select
+                class="filter-select"
+                id="sortFilter"
+                onchange="applyFilters()">
+
+                <option value="newest">
+                    Newest First
+                </option>
+
+                <option value="oldest">
+                    Oldest First
+                </option>
+
+                <option value="dateAsc">
+                    Appointment Date ↑
+                </option>
+
+                <option value="dateDesc">
+                    Appointment Date ↓
+                </option>
+
+                <option value="clientAsc">
+                    Client A-Z
+                </option>
+
+                <option value="clientDesc">
+                    Client Z-A
+                </option>
+
+            </select>
+
+
+            <button
+                class="reset-btn"
+                onclick="resetFilters()">
+
+                <i class="fa-solid fa-rotate-left"></i>
+
+                Reset
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     TABLE
+========================================================= -->
+
+<div class="table-card">
+
+
+    <div class="table-header">
+
+        <div>
+
+            <div class="table-title">
+                Appointments List
+            </div>
+
+            <div class="table-subtitle">
+                All appointment requests and scheduled meetings.
+            </div>
+
+        </div>
+
+
+        <div class="table-count">
+
+            <span id="visibleCount">
+                {{ total_count }}
+            </span>
+
+            appointments
+
+        </div>
+
+    </div>
+
+
+    <div class="table-wrapper">
+
+        <table class="appointments-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>APPOINTMENT</th>
+                    <th>CLIENT</th>
+                    <th>DATE</th>
+                    <th>TIME</th>
+                    <th>CASE TYPE</th>
+                    <th>SUBJECT</th>
+                    <th>STATUS</th>
+                    <th>ACTION</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody id="appointmentsBody">
+
+
+            {% if appointments %}
+
+
+                {% for item in appointments %}
+
+                <tr
+                    class="appointment-row"
+
+                    data-id="{{ item._id }}"
+
+                    data-client="{{ item.full_name|default('')|lower }}"
+
+                    data-case="{{ item.case_type|default('') }}"
+
+                    data-subject="{{ item.subject|default('')|e }}"
+
+                    data-email="{{ item.email|default('')|e }}"
+
+                    data-phone="{{ item.mobile|default('')|e }}"
+
+                    data-address="{{ item.address|default('')|e }}"
+
+                    data-description="{{ item.case_description|default('')|e }}"
+
+                    data-status="{{ item.status|default('Pending') }}"
+
+                    data-date="{{ item.appointment_date|default('') }}"
+
+                    data-created="{{ item.created_at|default('') }}"
+                >
+
+
+                    <!-- APPOINTMENT -->
+
+                    <td>
+
+                        <span class="appointment-id">
+
+                            {{ item.appointment_id|default(item._id|string) }}
+
+                        </span>
+
+                    </td>
+
+
+                    <!-- CLIENT -->
+
+                    <td>
+
+                        <div class="client-cell">
+
+                            <div class="client-avatar">
+
+    {{ (item.full_name|default('?'))[:2]|upper }}
+
+</div>
+
+
+                            <div>
+
+                                <div class="client-name">
+
+                                    {{ item.full_name|default('Unknown') }}
+
+                                </div>
+
+
+                                <div class="client-phone">
+
+                                    {{ item.mobile|default('—') }}
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+
+                    <!-- DATE -->
+
+                    <td>
+
+                        <div class="date-cell">
+
+                            <span class="date-main">
+
+                                {{ item.appointment_date|default('—') }}
+
+                            </span>
+
+                            <span class="date-day"></span>
+
+                        </div>
+
+                    </td>
+
+
+                    <!-- TIME -->
+
+                    <td>
+
+                        <div class="time-cell">
+
+                            <i class="fa-regular fa-clock"></i>
+
+                            {{ item.appointment_time|default('—') }}
+
+                        </div>
+
+                    </td>
+
+
+                    <!-- CASE -->
+
+                    <td>
+
+                        {{ item.case_type|default('—') }}
+
+                    </td>
+
+
+                    <!-- SUBJECT -->
+
+                    <td>
+
+                        {{ item.subject|default('—') }}
+
+                    </td>
+
+
+                    <!-- STATUS -->
+
+                    <td>
+
+                        <span class="status
+
+                        {% if item.status == 'Approved' %}
+
+                            approved
+
+                        {% elif item.status == 'Rejected' %}
+
+                            rejected
+
+                        {% elif item.status == 'Completed' %}
+
+                            completed
+
+                        {% else %}
+
+                            pending
+
+                        {% endif %}
+
+                        ">
+
+                            <span class="status-dot"></span>
+
+                            {{ item.status|default('Pending') }}
+
+                        </span>
+
+                    </td>
+
+
+                    <!-- ACTION -->
+
+                    <td>
+
+                        <div class="actions">
+
+
+                            <button
+                                class="action-btn"
+                                title="View"
+                                onclick="openAppointment('{{ item._id }}')">
+
+                                <i class="fa-regular fa-eye"></i>
+
+                            </button>
+
+
+                            {% if item.status == 'Pending' %}
+
+
+                            <button
+                                class="action-btn approve"
+                                title="Approve"
+                                onclick="changeStatus('{{ item._id }}','Approved')">
+
+                                <i class="fa-solid fa-check"></i>
+
+                            </button>
+
+
+                            <button
+                                class="action-btn reject"
+                                title="Reject"
+                                onclick="changeStatus('{{ item._id }}','Rejected')">
+
+                                <i class="fa-solid fa-xmark"></i>
+
+                            </button>
+
+
+                            {% endif %}
+
+
+                            {% if item.status == 'Approved' %}
+
+
+                            <button
+                                class="action-btn approve"
+                                title="Complete"
+                                onclick="changeStatus('{{ item._id }}','Completed')">
+
+                                <i class="fa-solid fa-check-double"></i>
+
+                            </button>
+
+
+                            {% endif %}
+
+
+                            <button
+                                class="action-btn delete"
+                                title="Delete"
+                                onclick="deleteAppointment('{{ item._id }}')">
+
+                                <i class="fa-regular fa-trash-can"></i>
+
+                            </button>
+
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+
+            {% else %}
+
+
+                <tr id="emptyRow">
+
+                    <td colspan="8">
+
+                        <div class="empty-state">
+
+                            <div class="empty-icon">
+
+                                <i class="fa-regular fa-calendar-xmark"></i>
+
+                            </div>
+
+                            <h3>
+                                No appointments found
+                            </h3>
+
+                            <p>
+                                Client appointments will appear here when they are booked.
+                            </p>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+
+            {% endif %}
+
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+</section>
+
+</main>
+
+
+<!-- =========================================================
+     APPOINTMENT MODAL
+========================================================= -->
+
+<div class="modal-overlay" id="appointmentModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <div class="modal-title">
+                Appointment Details
+            </div>
+
+            <button
+                class="modal-close"
+                type="button"
+                onclick="closeModal()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+        <div class="modal-body">
+
+            <!-- CLIENT INFORMATION -->
+            <div class="detail-section">
+
+                <div class="detail-section-title">
+                    Client Information
+                </div>
+
+                <div class="detail-grid">
+
+                    <div class="detail-item">
+                        <div class="detail-label">Client Name</div>
+                        <div class="detail-value" id="modalClient">—</div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-label">Phone</div>
+                        <div class="detail-value" id="modalPhone">—</div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-label">Email</div>
+                        <div class="detail-value" id="modalEmail">—</div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-label">Appointment ID</div>
+                        <div class="detail-value" id="modalId">—</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- APPOINTMENT INFORMATION -->
+            <div class="detail-section">
+
+                <div class="detail-section-title">
+                    Appointment Information
+                </div>
+
+                <div class="detail-grid">
+
+                    <div class="detail-item">
+                        <div class="detail-label">Date</div>
+                        <div class="detail-value" id="modalDate">—</div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-label">Time</div>
+                        <div class="detail-value" id="modalTime">—</div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-label">Case Type</div>
+                        <div class="detail-value" id="modalCaseType">—</div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-label">Status</div>
+                        <div class="detail-value" id="modalStatus">Pending</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- CASE INFORMATION -->
+            <div class="detail-section">
+
+                <div class="detail-section-title">
+                    Case Information
+                </div>
+
+                <div class="detail-grid">
+
+                    <div class="detail-item">
+                        <div class="detail-label">Subject</div>
+                        <div class="detail-value" id="modalSubject">—</div>
+                    </div>
+
+                    <div class="detail-item" style="grid-column:1/-1;">
+                        <div class="detail-label">Address</div>
+                        <div class="detail-value" id="modalAddress" style="line-height:1.7;">—</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- CASE DESCRIPTION -->
+            <div class="detail-section">
+
+                <div class="detail-section-title">
+                    Case Description
+                </div>
+
+                <div
+                    class="detail-item"
+                    id="modalDescription"
+                    style="line-height:1.7; white-space:pre-wrap;">
+                    No description provided.
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="modal-actions">
+
+            <button
+                class="modal-btn approve"
+                id="modalApproveBtn"
+                type="button"
+                onclick="modalStatusChange('Approved')">
+                <i class="fa-solid fa-check"></i>
+                Approve
+            </button>
+
+            <button
+                class="modal-btn reject"
+                id="modalRejectBtn"
+                type="button"
+                onclick="modalStatusChange('Rejected')">
+                <i class="fa-solid fa-xmark"></i>
+                Reject
+            </button>
+
+            <button
+                class="modal-btn complete"
+                id="modalCompleteBtn"
+                type="button"
+                onclick="modalStatusChange('Completed')">
+                <i class="fa-solid fa-check-double"></i>
+                Mark Completed
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   MOBILE SIDEBAR
+========================================================= */
+
+const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+const sidebar = document.getElementById("sidebar");
+const sidebarOverlay = document.getElementById("sidebarOverlay");
+
+if (mobileMenuBtn) {
+    mobileMenuBtn.addEventListener("click", function () {
+        sidebar.classList.toggle("open");
+        sidebarOverlay.classList.toggle("active");
+    });
+}
+
+if (sidebarOverlay) {
+    sidebarOverlay.addEventListener("click", function () {
+        sidebar.classList.remove("open");
+        sidebarOverlay.classList.remove("active");
+    });
+}
+
+
+/* =========================================================
+   NOTIFICATION
+========================================================= */
+
+const notificationButton =
+    document.getElementById("notificationButton");
+
+if (notificationButton) {
+    notificationButton.addEventListener("click", function () {
+        window.location.href =
+            "{{ url_for('admin.admin_notifications') }}";
+    });
+}
+
+
+/* =========================================================
+   GLOBAL STATE
+========================================================= */
+
+let currentStatus = "all";
+let currentAppointmentId = null;
+let currentAppointmentStatus = null;
+
+
+/* =========================================================
+   STATUS TAB
+========================================================= */
+
+function filterStatus(status, button) {
+
+    currentStatus = status;
+
+    document.querySelectorAll(".status-tab").forEach(function (tab) {
+        tab.classList.remove("active");
+    });
+
+    if (button) {
+        button.classList.add("active");
+    }
+
+    applyFilters();
+}
+
+
+/* =========================================================
+   APPLY FILTERS
+========================================================= */
+
+function applyFilters() {
+
+    const searchInput =
+        document.getElementById("searchInput");
+
+    const dateFilter =
+        document.getElementById("dateFilter");
+
+    const caseTypeFilter =
+        document.getElementById("caseTypeFilter");
+
+    const statusFilter =
+        document.getElementById("statusFilter");
+
+    const sortFilter =
+        document.getElementById("sortFilter");
+
+    const search =
+        searchInput
+            ? searchInput.value.toLowerCase().trim()
+            : "";
+
+    const selectedDate =
+        dateFilter ? dateFilter.value : "";
+
+    const selectedCase =
+        caseTypeFilter ? caseTypeFilter.value : "";
+
+    const selectedStatus =
+        statusFilter ? statusFilter.value : "";
+
+    const selectedSort =
+        sortFilter ? sortFilter.value : "newest";
+
+
+    const rows = [
+        ...document.querySelectorAll(".appointment-row")
+    ];
+
+
+    /* =====================================================
+       FILTER
+    ===================================================== */
+
+    let visibleRows = rows.filter(function (row) {
+
+        const client =
+            (row.dataset.client || "").toLowerCase();
+
+        const caseType =
+            (row.dataset.case || "").toLowerCase();
+
+        const subject =
+            (row.dataset.subject || "").toLowerCase();
+
+        const email =
+            (row.dataset.email || "").toLowerCase();
+
+        const phone =
+            (row.dataset.phone || "").toLowerCase();
+
+        const appointmentId =
+            (
+                row.querySelector(".appointment-id")
+                ?.textContent || ""
+            )
+            .toLowerCase()
+            .trim();
+
+        const rowStatus =
+            row.dataset.status || "Pending";
+
+        const rowDate =
+            row.dataset.date || "";
+
+        const created =
+            row.dataset.created || "";
+
+
+        /* SEARCH */
+
+        const searchMatch =
+            !search ||
+            client.includes(search) ||
+            appointmentId.includes(search) ||
+            caseType.includes(search) ||
+            subject.includes(search) ||
+            email.includes(search) ||
+            phone.includes(search);
+
+
+        /* DATE */
+
+        const dateMatch =
+            !selectedDate ||
+            rowDate === selectedDate;
+
+
+        /* CASE TYPE */
+
+        const caseMatch =
+            !selectedCase ||
+            caseType.toLowerCase() ===
+            selectedCase.toLowerCase();
+
+
+        /* STATUS SELECT */
+
+        const statusMatch =
+            !selectedStatus ||
+            rowStatus.toLowerCase() ===
+            selectedStatus.toLowerCase();
+
+
+        /* STATUS TAB */
+
+        let tabMatch = true;
+
+        if (currentStatus === "today") {
+
+    const today = getTodayDate();
+
+    const formattedRowDate =
+        normalizeDate(rowDate);
+
+    tabMatch =
+        formattedRowDate === today;
+
+}
+        else if (currentStatus !== "all") {
+
+            tabMatch =
+                rowStatus.toLowerCase() ===
+                currentStatus.toLowerCase();
+
+        }
+
+
+        return (
+            searchMatch &&
+            dateMatch &&
+            caseMatch &&
+            statusMatch &&
+            tabMatch
+        );
+
+    });
+
+
+    /* =====================================================
+       SORT
+    ===================================================== */
+
+    visibleRows.sort(function (a, b) {
+
+        const clientA =
+            (a.dataset.client || "").toLowerCase();
+
+        const clientB =
+            (b.dataset.client || "").toLowerCase();
+
+        const dateA =
+            a.dataset.date || "";
+
+        const dateB =
+            b.dataset.date || "";
+
+        const createdA =
+            a.dataset.created || "";
+
+        const createdB =
+            b.dataset.created || "";
+
+
+        if (selectedSort === "clientAsc") {
+            return clientA.localeCompare(clientB);
+        }
+
+
+        if (selectedSort === "clientDesc") {
+            return clientB.localeCompare(clientA);
+        }
+
+
+        if (selectedSort === "dateAsc") {
+            return compareDates(dateA, dateB);
+        }
+
+
+        if (selectedSort === "dateDesc") {
+            return compareDates(dateB, dateA);
+        }
+
+
+        if (selectedSort === "oldest") {
+            return compareDates(createdA, createdB);
+        }
+
+
+        /* newest */
+
+        return compareDates(createdB, createdA);
+
+    });
+
+
+    /* =====================================================
+       HIDE ALL ROWS
+    ===================================================== */
+
+    rows.forEach(function (row) {
+        row.style.display = "none";
+    });
+
+
+    /* =====================================================
+       SHOW FILTERED ROWS
+    ===================================================== */
+
+    visibleRows.forEach(function (row) {
+        row.style.display = "table-row";
+    });
+
+
+    /* =====================================================
+       EMPTY ROW
+    ===================================================== */
+
+    const emptyRow =
+        document.getElementById("emptyRow");
+
+    if (emptyRow) {
+
+        emptyRow.style.display =
+            visibleRows.length > 0
+                ? "none"
+                : "table-row";
+    }
+
+
+    /* =====================================================
+       COUNT
+    ===================================================== */
+
+    const visibleCount =
+        document.getElementById("visibleCount");
+
+    if (visibleCount) {
+        visibleCount.textContent =
+            visibleRows.length;
+    }
+}
+
+
+/* =========================================================
+   DATE HELPERS
+========================================================= */
+
+function getTodayDate() {
+
+    const now = new Date();
+
+    const year =
+        now.getFullYear();
+
+    const month =
+        String(now.getMonth() + 1).padStart(2, "0");
+
+    const day =
+        String(now.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+function normalizeDate(dateValue) {
+
+    if (!dateValue) {
+        return "";
+    }
+
+    // YYYY-MM-DD
+    if (/^\d{4}-\d{2}-\d{2}$/.test(dateValue)) {
+        return dateValue;
+    }
+
+    // DD/MM/YYYY
+    if (/^\d{2}\/\d{2}\/\d{4}$/.test(dateValue)) {
+
+        const parts = dateValue.split("/");
+
+        return `${parts[2]}-${parts[1]}-${parts[0]}`;
+    }
+
+    // DD-MM-YYYY
+    if (/^\d{2}-\d{2}-\d{4}$/.test(dateValue)) {
+
+        const parts = dateValue.split("-");
+
+        return `${parts[2]}-${parts[1]}-${parts[0]}`;
+    }
+
+    // Other valid date formats
+    const parsedDate = new Date(dateValue);
+
+    if (isNaN(parsedDate.getTime())) {
+        return "";
+    }
+
+    const year = parsedDate.getFullYear();
+
+    const month =
+        String(parsedDate.getMonth() + 1).padStart(2, "0");
+
+    const day =
+        String(parsedDate.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
+
+function compareDates(a, b) {
+
+    if (!a && !b) return 0;
+    if (!a) return 1;
+    if (!b) return -1;
+
+    const dateA =
+        new Date(a).getTime();
+
+    const dateB =
+        new Date(b).getTime();
+
+    if (isNaN(dateA) && isNaN(dateB)) {
+        return String(a).localeCompare(String(b));
+    }
+
+    if (isNaN(dateA)) return 1;
+    if (isNaN(dateB)) return -1;
+
+    return dateA - dateB;
+}
+
+
+/* =========================================================
+   RESET FILTERS
+========================================================= */
+
+function resetFilters() {
+
+    document.getElementById("searchInput").value = "";
+
+    document.getElementById("dateFilter").value = "";
+
+    document.getElementById("caseTypeFilter").value = "";
+
+    document.getElementById("statusFilter").value = "";
+
+    document.getElementById("sortFilter").value = "newest";
+
+
+    currentStatus = "all";
+
+
+    document.querySelectorAll(".status-tab")
+        .forEach(function (tab) {
+            tab.classList.remove("active");
+        });
+
+
+    const firstTab =
+        document.querySelector(".status-tab");
+
+    if (firstTab) {
+        firstTab.classList.add("active");
+    }
+
+
+    applyFilters();
+}
+
+
+/* =========================================================
+   OPEN APPOINTMENT
+========================================================= */
+
+async function openAppointment(id) {
+
+    currentAppointmentId = id;
+
+    const row =
+        document.querySelector(
+            `.appointment-row[data-id="${id}"]`
+        );
+
+
+    if (!row) {
+        alert("Appointment not found.");
+        return;
+    }
+
+
+    /* =====================================================
+       FIRST USE TABLE DATA
+    ===================================================== */
+
+    const viewData = {
+
+        full_name:
+            row.dataset.client || "",
+
+        mobile:
+            row.dataset.phone || "",
+
+        email:
+            row.dataset.email || "",
+
+        appointment_id:
+            row.querySelector(".appointment-id")
+                ?.textContent
+                .trim() || id,
+
+        appointment_date:
+            row.dataset.date || "",
+
+        appointment_time:
+            row.querySelector(".time-cell")
+                ?.textContent
+                .trim() || "",
+
+        case_type:
+            row.dataset.case || "",
+
+        subject:
+            row.dataset.subject || "",
+
+        address:
+            row.dataset.address || "",
+
+        case_description:
+            row.dataset.description || "",
+
+        status:
+            row.dataset.status || "Pending"
+    };
+
+
+    /* =====================================================
+       LOAD FROM API
+    ===================================================== */
+
+    try {
+
+        const response =
+            await fetch(
+                `/admin/api/appointments/${encodeURIComponent(id)}`,
+                {
+                    method: "GET",
+                    headers: {
+                        "Accept": "application/json"
+                    }
+                }
+            );
+
+
+        if (response.ok) {
+
+            const apiData =
+                await response.json();
+
+
+            viewData.full_name =
+                apiData.full_name ||
+                apiData.client_name ||
+                apiData.fullName ||
+                viewData.full_name;
+
+
+            viewData.mobile =
+                apiData.mobile ||
+                apiData.phone ||
+                viewData.mobile;
+
+
+            viewData.email =
+                apiData.email ||
+                viewData.email;
+
+
+            viewData.appointment_id =
+                apiData.appointment_id ||
+                apiData.id ||
+                viewData.appointment_id;
+
+
+            viewData.appointment_date =
+                apiData.appointment_date ||
+                apiData.date ||
+                viewData.appointment_date;
+
+
+            viewData.appointment_time =
+                apiData.appointment_time ||
+                apiData.time ||
+                viewData.appointment_time;
+
+
+            viewData.case_type =
+                apiData.case_type ||
+                apiData.caseType ||
+                viewData.case_type;
+
+
+            viewData.subject =
+                apiData.subject ||
+                viewData.subject;
+
+
+            viewData.address =
+                apiData.address ||
+                viewData.address;
+
+
+            viewData.case_description =
+                apiData.case_description ||
+                apiData.description ||
+                apiData.purpose ||
+                apiData.message ||
+                viewData.case_description;
+
+
+            viewData.status =
+                apiData.status ||
+                viewData.status;
+        }
+
+    }
+    catch (error) {
+
+        console.warn(
+            "Could not load appointment API. Using table data.",
+            error
+        );
+
+    }
+
+
+    /* =====================================================
+       MODAL DATA
+    ===================================================== */
+
+    document.getElementById("modalClient").textContent =
+        viewData.full_name || "—";
+
+
+    document.getElementById("modalPhone").textContent =
+        viewData.mobile || "—";
+
+
+    document.getElementById("modalEmail").textContent =
+        viewData.email || "—";
+
+
+    document.getElementById("modalId").textContent =
+        viewData.appointment_id || id;
+
+
+    document.getElementById("modalDate").textContent =
+        viewData.appointment_date || "—";
+
+
+    document.getElementById("modalTime").textContent =
+        viewData.appointment_time || "—";
+
+
+    document.getElementById("modalCaseType").textContent =
+        viewData.case_type || "—";
+
+
+    document.getElementById("modalStatus").textContent =
+        viewData.status || "Pending";
+
+
+    document.getElementById("modalSubject").textContent =
+        viewData.subject || "—";
+
+
+    document.getElementById("modalAddress").textContent =
+        viewData.address || "—";
+
+
+    document.getElementById("modalDescription").textContent =
+        viewData.case_description ||
+        "No description provided.";
+
+
+    currentAppointmentStatus =
+        viewData.status || "Pending";
+
+
+    setModalButtons(currentAppointmentStatus);
+
+
+    document
+        .getElementById("appointmentModal")
+        .classList.add("active");
+}
+
+
+/* =========================================================
+   MODAL BUTTONS
+========================================================= */
+
+function setModalButtons(status) {
+
+    const approveBtn =
+        document.getElementById("modalApproveBtn");
+
+    const rejectBtn =
+        document.getElementById("modalRejectBtn");
+
+    const completeBtn =
+        document.getElementById("modalCompleteBtn");
+
+
+    approveBtn.style.display =
+        status === "Pending"
+            ? "inline-flex"
+            : "none";
+
+
+    rejectBtn.style.display =
+        status === "Pending"
+            ? "inline-flex"
+            : "none";
+
+
+    completeBtn.style.display =
+        status === "Approved"
+            ? "inline-flex"
+            : "none";
+}
+
+
+/* =========================================================
+   CLOSE MODAL
+========================================================= */
+
+function closeModal() {
+
+    const modal =
+        document.getElementById("appointmentModal");
+
+    modal.classList.remove("active");
+
+    currentAppointmentId = null;
+    currentAppointmentStatus = null;
+}
+
+
+document
+    .getElementById("appointmentModal")
+    .addEventListener("click", function (event) {
+
+        if (event.target === this) {
+            closeModal();
+        }
+
+    });
+
+
+/* =========================================================
+   ESC CLOSE MODAL
+========================================================= */
+
+document.addEventListener("keydown", function (event) {
+
+    if (event.key === "Escape") {
+        closeModal();
+    }
+
+});
+
+
+/* =========================================================
+   CHANGE STATUS
+========================================================= */
+
+async function changeStatus(id, newStatus) {
+
+    const row =
+        document.querySelector(
+            `.appointment-row[data-id="${id}"]`
+        );
+
+
+    if (!row) {
+        alert("Appointment not found.");
+        return;
+    }
+
+
+    const currentStatus =
+        row.dataset.status ||
+        "Pending";
+
+
+    /* =====================================================
+       ALLOWED TRANSITIONS
+    ===================================================== */
+
+    const allowedTransitions = {
+
+        Pending: [
+            "Approved",
+            "Rejected"
+        ],
+
+        Approved: [
+            "Completed"
+        ],
+
+        Rejected: [],
+
+        Completed: []
+
+    };
+
+
+    if (
+        !allowedTransitions[currentStatus] ||
+        !allowedTransitions[currentStatus]
+            .includes(newStatus)
+    ) {
+
+        alert(
+            `Cannot change appointment from ${currentStatus} to ${newStatus}.`
+        );
+
+        return;
+    }
+
+
+    /* =====================================================
+       CONFIRM
+    ===================================================== */
+
+    let message = "";
+
+
+    if (newStatus === "Approved") {
+
+        message =
+            "Are you sure you want to approve this appointment?";
+
+    }
+    else if (newStatus === "Rejected") {
+
+        message =
+            "Are you sure you want to reject this appointment? This action cannot be undone.";
+
+    }
+    else if (newStatus === "Completed") {
+
+        message =
+            "Are you sure you want to mark this appointment as completed?";
+
+    }
+
+
+    if (!confirm(message)) {
+        return;
+    }
+
+
+    /* =====================================================
+       DISABLE BUTTONS
+    ===================================================== */
+
+    const buttons = [
+        document.getElementById("modalApproveBtn"),
+        document.getElementById("modalRejectBtn"),
+        document.getElementById("modalCompleteBtn")
+    ];
+
+
+    buttons.forEach(function (button) {
+
+        if (button) {
+
+            button.disabled = true;
+            button.style.opacity = "0.6";
+            button.style.pointerEvents = "none";
+
+        }
+
+    });
+
+
+    try {
+
+        const response =
+            await fetch(
+                `/admin/api/appointments/${encodeURIComponent(id)}/status`,
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        status: newStatus
+                    })
+                }
+            );
+
+
+        let data = {};
+
+        try {
+            data = await response.json();
+        }
+        catch (e) {
+            data = {};
+        }
+
+
+        if (!response.ok) {
+
+            alert(
+                data.message ||
+                data.error ||
+                "Unable to update appointment."
+            );
+
+
+            enableModalButtons();
+
+            return;
+        }
+
+
+        /* =================================================
+           SUCCESS
+        ================================================= */
+
+        row.dataset.status =
+            newStatus;
+
+
+        currentAppointmentStatus =
+            newStatus;
+
+
+        updateRowStatus(row, newStatus);
+
+
+        setModalButtons(newStatus);
+
+
+        /*
+         * Refresh page so:
+         * - statistics update
+         * - status counts update
+         * - database data reloads
+         */
+
+        setTimeout(function () {
+            location.reload();
+        }, 300);
+
+    }
+    catch (error) {
+
+        console.error(
+            "Status update error:",
+            error
+        );
+
+
+        alert(
+            "Server error. Please try again."
+        );
+
+
+        enableModalButtons();
+    }
+}
+
+
+/* =========================================================
+   ENABLE MODAL BUTTONS
+========================================================= */
+
+function enableModalButtons() {
+
+    const buttons = [
+        document.getElementById("modalApproveBtn"),
+        document.getElementById("modalRejectBtn"),
+        document.getElementById("modalCompleteBtn")
+    ];
+
+
+    buttons.forEach(function (button) {
+
+        if (button) {
+
+            button.disabled = false;
+            button.style.opacity = "1";
+            button.style.pointerEvents = "auto";
+
+        }
+
+    });
+}
+
+
+/* =========================================================
+   UPDATE TABLE STATUS
+========================================================= */
+
+function updateRowStatus(row, status) {
+
+    const statusElement =
+        row.querySelector(".status");
+
+
+    if (!statusElement) {
+        return;
+    }
+
+
+    statusElement.classList.remove(
+        "pending",
+        "approved",
+        "rejected",
+        "completed"
+    );
+
+
+    let className = "pending";
+
+
+    if (status === "Approved") {
+
+        className = "approved";
+
+    }
+    else if (status === "Rejected") {
+
+        className = "rejected";
+
+    }
+    else if (status === "Completed") {
+
+        className = "completed";
+
+    }
+
+
+    statusElement.classList.add(
+        className
+    );
+
+
+    statusElement.innerHTML = `
+
+        <span class="status-dot"></span>
+
+        ${status}
+
+    `;
+}
+/* =========================================================
+   MODAL STATUS
+========================================================= */
+
+function modalStatusChange(status) {
+
+    if (!currentAppointmentId) {
+        return;
+    }
+
+
+    changeStatus(
+        currentAppointmentId,
+        status
+    );
+}
+
+
+/* =========================================================
+   DELETE APPOINTMENT
+========================================================= */
+
+async function deleteAppointment(id) {
+
+    const row =
+        document.querySelector(
+            `.appointment-row[data-id="${id}"]`
+        );
+
+
+    if (!row) {
+
+        alert(
+            "Appointment not found."
+        );
+
+        return;
+    }
+
+
+    const appointmentId =
+        row.querySelector(".appointment-id")
+            ?.textContent
+            .trim() || id;
+
+
+    if (
+        !confirm(
+            `Are you sure you want to delete appointment ${appointmentId}?`
+        )
+    ) {
+        return;
+    }
+
+
+    try {
+
+        const response =
+            await fetch(
+                `/admin/api/appointments/${encodeURIComponent(id)}`,
+                {
+                    method: "DELETE",
+
+                    headers: {
+                        "Accept": "application/json"
+                    }
+                }
+            );
+
+
+        let data = {};
+
+        try {
+            data = await response.json();
+        }
+        catch (e) {
+            data = {};
+        }
+
+
+        if (!response.ok) {
+
+            alert(
+                data.message ||
+                data.error ||
+                "Unable to delete appointment."
+            );
+
+            return;
+        }
+
+
+        /* Close modal if same appointment */
+
+        if (currentAppointmentId === id) {
+            closeModal();
+        }
+
+
+        /* Remove row immediately */
+
+        row.remove();
+
+
+        applyFilters();
+
+
+        /* Reload to update statistics */
+
+        setTimeout(function () {
+            location.reload();
+        }, 300);
+
+    }
+    catch (error) {
+
+        console.error(
+            "Delete error:",
+            error
+        );
+
+
+        alert(
+            "Server error. Please try again."
+        );
+
+    }
+}
+
+
+/* =========================================================
+   DATE DAY
+========================================================= */
+
+function updateDateDays() {
+
+    document
+        .querySelectorAll(".appointment-row")
+        .forEach(function (row) {
+
+            const date =
+                row.dataset.date;
+
+
+            const dayElement =
+                row.querySelector(".date-day");
+
+
+            if (!date || !dayElement) {
+                return;
+            }
+
+
+            /*
+             * Parse YYYY-MM-DD without UTC conversion.
+             * This prevents the day from shifting because of timezone.
+             */
+
+            const parts =
+                date.split("-");
+
+
+            if (parts.length !== 3) {
+                return;
+            }
+
+
+            const year =
+                parseInt(parts[0], 10);
+
+            const month =
+                parseInt(parts[1], 10) - 1;
+
+            const day =
+                parseInt(parts[2], 10);
+
+
+            const parsed =
+                new Date(
+                    year,
+                    month,
+                    day
+                );
+
+
+            if (!isNaN(parsed.getTime())) {
+
+                dayElement.textContent =
+                    parsed.toLocaleDateString(
+                        "en-IN",
+                        {
+                            weekday: "long"
+                        }
+                    );
+
+            }
+
+        });
+}
+
+
+/* =========================================================
+   INITIAL LOAD
+========================================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+        updateDateDays();
+
+        applyFilters();
+
+    }
+);
+
+</script>
+
+</body>
+</html>

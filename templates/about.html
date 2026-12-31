@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LegalEase | Advocate Appointment System</title>
+
+    <!-- ================= GOOGLE FONT ================= -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+
+    <!-- ================= FONT AWESOME ================= -->
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+
+    <!-- ================= ABOUT CSS ================= -->
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/about.css') }}">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+                        NAVBAR
+====================================================== -->
+
+<header>
+
+    <nav class="navbar">
+
+
+        <!-- LOGO -->
+
+        <div class="logo">
+
+            <i class="fa-solid fa-scale-balanced"></i>
+
+            <span>LegalEase</span>
+
+        </div>
+
+
+        <!-- NAV LINKS -->
+
+        <ul class="nav-links">
+
+
+            <!-- HOME -->
+
+            <li>
+
+                <a href="{{ url_for('home') }}">
+                    Home
+                </a>
+
+            </li>
+
+
+            <!-- APPOINTMENT -->
+
+            <li>
+
+                <a href="{{ url_for('auth.appointment') }}">
+                    Appointment
+                </a>
+
+            </li>
+
+
+            <!-- PRACTICE AREAS -->
+
+            <li class="dropdown">
+
+                <a href="#">
+
+                    Practice Areas
+
+                    <i class="fa-solid fa-angle-down"></i>
+
+                </a>
+
+
+                <ul class="dropdown-menu">
+
+                    <li>
+                        <a href="#">Criminal Law</a>
+                    </li>
+
+                    <li>
+                        <a href="#">Civil Law</a>
+                    </li>
+
+                    <li>
+                        <a href="#">Family Law</a>
+                    </li>
+
+                    <li>
+                        <a href="#">Property Law</a>
+                    </li>
+
+                    <li>
+                        <a href="#">Corporate Law</a>
+                    </li>
+
+                    <li>
+                        <a href="#">Consumer Law</a>
+                    </li>
+
+                </ul>
+
+            </li>
+
+
+            <!-- OTHER -->
+
+            <li class="dropdown">
+
+                <a href="#">
+
+                    Other
+
+                    <i class="fa-solid fa-angle-down"></i>
+
+                </a>
+
+
+                <ul class="dropdown-menu">
+
+
+                    <!-- ABOUT -->
+
+                    <li>
+
+                        <a href="{{ url_for('about') }}">
+                            About Us
+                        </a>
+
+                    </li>
+
+
+                    <!-- FAQ -->
+
+                    <li>
+
+                        <a href="{{ url_for('faq') }}">
+                            FAQ
+                        </a>
+
+                    </li>
+
+
+                    <!-- CONTACT -->
+
+                    <li>
+
+                        <a href="{{ url_for('contact') }}">
+                            Contact Us
+                        </a>
+
+                    </li>
+
+
+                    <!-- PRIVACY -->
+
+                    <li>
+
+                        <a href="{{ url_for('privacy') }}">
+                            Privacy Policy
+                        </a>
+
+                    </li>
+
+
+                    <!-- TERMS -->
+
+                    <li>
+
+                        <a href="{{ url_for('terms') }}">
+                            Terms & Conditions
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </li>
+
+        </ul>
+
+
+        <!-- PROFILE -->
+
+        <div class="profile">
+
+            <!-- Dashboard route माहित नसल्यामुळे सध्या # -->
+
+             <a href="{{ url_for('auth.profile') }}">
+
+                <i class="fa-solid fa-user"></i>
+
+            </a>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+
+<!-- =====================================================
+                            HERO
+====================================================== -->
+
+<section class="hero">
+
+
+    <div class="hero-overlay"></div>
+
+
+    <div class="hero-content">
+
+
+        <h5>
+            WELCOME TO LEGALEASE
+        </h5>
+
+
+        <h1>
+
+            Professional Legal Services
+
+            <br>
+
+            Designed For Modern Clients
+
+        </h1>
+
+
+        <p>
+
+            Delivering trusted legal guidance with professionalism,
+            transparency and complete client confidence.
+
+        </p>
+
+
+    </div>
+
+
+    <div class="scroll-down">
+
+        <span></span>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+                    ABOUT WEBSITE
+====================================================== -->
+
+<section class="about-website">
+
+    <div class="container">
+
+
+        <div class="about-image reveal-right">
+
+            <img
+                src="{{ url_for('static', filename='images/website.png') }}"
+                alt="LegalEase Website">
+
+        </div>
+
+
+        <div class="about-content reveal-left">
+
+
+            <h5>
+                ABOUT WEBSITE
+            </h5>
+
+
+            <h2>
+
+                Professional Legal Services
+                Designed For Modern Clients
+
+            </h2>
+
+
+            <div class="gold-line"></div>
+
+
+            <p>
+
+                LegalEase is a modern Advocate Case &
+                Appointment Management platform created
+                to simplify legal services for clients.
+
+                Our platform combines professionalism,
+                transparency and technology to make legal
+                consultation easier than ever.
+
+                Whether scheduling appointments,
+                tracking cases or managing documents,
+                our goal is to provide a smooth and secure
+                legal experience while maintaining complete
+                confidentiality and trust.
+
+                We believe every client deserves quality
+                legal support with honesty, dedication and
+                professional excellence.
+
+            </p>
+
+
+            <a href="{{ url_for('home') }}">
+
+                Explore More
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+                        WHO WE ARE
+====================================================== -->
+
+<section class="who">
+
+    <div class="container">
+
+
+        <div class="who-content reveal-left">
+
+
+            <h5>
+                WHO WE ARE
+            </h5>
+
+
+            <h2>
+
+                Dedicated To Protecting
+                Your Rights
+
+            </h2>
+
+
+            <div class="gold-line"></div>
+
+
+            <p>
+
+                LegalEase is committed to delivering
+                professional legal services with
+                integrity, transparency and excellence.
+
+                Our advocate provides personalized
+                legal guidance, practical solutions
+                and reliable representation tailored
+                to every client's unique legal needs.
+
+                From consultation to case resolution,
+                our focus remains on protecting your
+                rights while ensuring complete
+                confidentiality and trust throughout
+                the legal journey.
+
+            </p>
+
+
+            <a href="{{ url_for('contact') }}">
+
+                Meet Advocate
+
+            </a>
+
+        </div>
+
+
+        <div class="who-image reveal-right">
+
+            <img
+                src="{{ url_for('static', filename='images/pro.jpeg') }}"
+                alt="Professional Advocate">
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+                    PREMIUM BANNER
+====================================================== -->
+
+<section class="highlight-banner">
+
+    <div class="banner-content sweep-up">
+
+
+        <h5>
+            LEGAL EXCELLENCE
+        </h5>
+
+
+        <h2 class="sweep-left">
+
+            Justice Is Our Commitment
+
+        </h2>
+
+
+        <p class="sweep-right">
+
+            We are committed to protecting your rights
+            with professionalism, integrity, and
+            unwavering dedication.
+
+            Every client deserves transparent legal
+            guidance and trusted representation.
+
+        </p>
+
+
+        <a href="{{ url_for('auth.appointment') }}"
+            class="banner-btn">
+
+            Book Appointment
+
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+                        OUR VISION
+====================================================== -->
+
+<section class="vision" id="vision">
+
+    <div class="container">
+
+
+        <div class="about-image reveal-left">
+
+            <img
+                src="{{ url_for('static', filename='images/overvision.webp') }}"
+                alt="Vision">
+
+        </div>
+
+
+        <div class="about-content reveal-right">
+
+
+            <h5>
+                OUR VISION
+            </h5>
+
+
+            <h2>
+
+                Building Trust Through
+                Legal Excellence
+
+            </h2>
+
+
+            <div class="gold-line"></div>
+
+
+            <p>
+
+                Our vision is to create a modern legal
+                platform where every client receives
+                transparent, professional, and reliable
+                legal support.
+
+                We strive to simplify legal services
+                by combining technology with years of
+                legal expertise while maintaining the
+                highest ethical standards.
+
+                Our commitment is to provide personalized
+                legal solutions, protect our clients'
+                rights, and ensure complete confidentiality
+                throughout every case.
+
+                We aim to make legal assistance more
+                accessible, efficient, and client-focused
+                by delivering timely guidance and
+                dependable representation.
+
+                Through integrity, innovation, and
+                excellence, our goal is to build lasting
+                relationships based on trust, confidence,
+                and successful legal outcomes.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+                        OUR MISSION
+====================================================== -->
+
+<section class="mission" id="mission">
+
+    <div class="container">
+
+
+        <div class="about-content reveal-left">
+
+
+            <h5>
+                OUR MISSION
+            </h5>
+
+
+            <h2>
+
+                Protecting Every Client
+                With Dedication
+
+            </h2>
+
+
+            <div class="gold-line"></div>
+
+
+            <p>
+
+                Our mission is to provide accessible,
+                professional and client-focused legal
+                services that ensure confidence and peace
+                of mind throughout every legal matter.
+
+                We are dedicated to offering practical
+                legal solutions while maintaining complete
+                confidentiality, transparency and respect
+                for every client.
+
+                Our commitment is to deliver legal excellence
+                through personalized guidance, ethical
+                practice and unwavering support.
+
+            </p>
+
+
+            <a href="#why">
+
+                Explore Practice Area
+
+            </a>
+
+        </div>
+
+
+        <div class="about-image reveal-right">
+
+            <img
+                src="{{ url_for('static', filename='images/overmission.webp') }}"
+                alt="Mission">
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+                    WHY CHOOSE US
+====================================================== -->
+
+<section class="why-choose" id="why">
+
+
+    <div class="section-title reveal-up">
+
+
+        <h5>
+            WHY CHOOSE US
+        </h5>
+
+
+        <h2>
+            Why Clients Trust LegalEase
+        </h2>
+
+
+        <p>
+
+            We combine legal expertise, ethical practice,
+            and personalized support to deliver reliable
+            legal solutions with complete transparency
+            and professionalism.
+
+        </p>
+
+    </div>
+
+
+    <div class="why-grid">
+
+
+        <!-- CARD 1 -->
+
+        <div class="why-card glow-card">
+
+            <div class="shine"></div>
+
+            <div class="why-icon">
+
+                <i class="fa-solid fa-scale-balanced"></i>
+
+            </div>
+
+            <h3>
+                Legal Expertise
+            </h3>
+
+            <p>
+
+                Professional legal guidance backed by
+                knowledge, experience and practical solutions.
+
+            </p>
+
+        </div>
+
+
+        <!-- CARD 2 -->
+
+        <div class="why-card glow-card">
+
+            <div class="shine"></div>
+
+            <div class="why-icon">
+
+                <i class="fa-solid fa-user-shield"></i>
+
+            </div>
+
+            <h3>
+                Client Confidentiality
+            </h3>
+
+            <p>
+
+                Every discussion and legal document remains
+                secure with complete privacy and trust.
+
+            </p>
+
+        </div>
+
+
+        <!-- CARD 3 -->
+
+        <div class="why-card glow-card">
+
+            <div class="shine"></div>
+
+            <div class="why-icon">
+
+                <i class="fa-solid fa-handshake"></i>
+
+            </div>
+
+            <h3>
+                Trusted Representation
+            </h3>
+
+            <p>
+
+                Honest legal advice with dedicated support
+                throughout every stage of your legal journey.
+
+            </p>
+
+        </div>
+
+
+        <!-- CARD 4 -->
+
+        <div class="why-card glow-card">
+
+            <div class="shine"></div>
+
+            <div class="why-icon">
+
+                <i class="fa-solid fa-file-signature"></i>
+
+            </div>
+
+            <h3>
+                Transparent Process
+            </h3>
+
+            <p>
+
+                Clear communication, structured documentation,
+                and no hidden complexities.
+
+            </p>
+
+        </div>
+
+
+        <!-- CARD 5 -->
+
+        <div class="why-card glow-card">
+
+            <div class="shine"></div>
+
+            <div class="why-icon">
+
+                <i class="fa-solid fa-clock"></i>
+
+            </div>
+
+            <h3>
+                Quick Consultation
+            </h3>
+
+            <p>
+
+                Easy appointment scheduling with prompt legal
+                assistance whenever you need it.
+
+            </p>
+
+        </div>
+
+
+        <!-- CARD 6 -->
+
+        <div class="why-card glow-card">
+
+            <div class="shine"></div>
+
+            <div class="why-icon">
+
+                <i class="fa-solid fa-gavel"></i>
+
+            </div>
+
+            <h3>
+                Commitment To Justice
+            </h3>
+
+            <p>
+
+                Dedicated to protecting your legal rights
+                with integrity, professionalism and excellence.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+                    PREMIUM IMAGE BANNER
+====================================================== -->
+
+<section class="highlight-banner">
+
+
+    <div class="banner-content">
+
+
+        <h5 class="sweep-up">
+
+            TRUST • INTEGRITY • JUSTICE
+
+        </h5>
+
+
+        <h2 class="sweep-left">
+
+            Your Rights.<br>
+            Our Responsibility.
+
+        </h2>
+
+
+        <p class="sweep-right">
+
+            We believe every client deserves strong legal
+            representation with honesty, dedication and
+            complete professional commitment.
+
+        </p>
+
+
+        <a href="{{ url_for('contact') }}"
+            class="banner-btn">
+
+            Contact Us
+
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+                    MEET OUR ADVOCATE
+====================================================== -->
+
+<section class="meet-advocate" id="advocate">
+
+
+    <div class="advocate-container">
+
+
+        <div class="advocate-image reveal-left">
+
+
+            <img
+                src="{{ url_for('static', filename='images/advocate.jpg') }}"
+                alt="Advocate">
+
+
+            <div class="experience-box">
+
+                <h2 data-count="10">
+                    0
+                </h2>
+
+                <p>
+                    Years Experience
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="advocate-content reveal-right">
+
+
+            <h5>
+                MEET OUR ADVOCATE
+            </h5>
+
+
+            <h2>
+
+                Dedicated To Protecting
+                Your Legal Rights
+
+            </h2>
+
+
+            <div class="gold-line"></div>
+
+
+            <p>
+
+                Our advocate is committed to delivering
+                professional legal services with honesty,
+                integrity and personalized legal guidance.
+
+                Every case receives careful attention,
+                strategic planning and dedicated support
+                to achieve the best possible legal outcome.
+
+            </p>
+
+
+            <ul class="advocate-list">
+
+
+                <li>
+
+                    <i class="fa-solid fa-check"></i>
+
+                    Professional Legal Consultation
+
+                </li>
+
+
+                <li>
+
+                    <i class="fa-solid fa-check"></i>
+
+                    Case Management & Documentation
+
+                </li>
+
+
+                <li>
+
+                    <i class="fa-solid fa-check"></i>
+
+                    Court Representation
+
+                </li>
+
+
+                <li>
+
+                    <i class="fa-solid fa-check"></i>
+
+                    Client Focused Legal Support
+
+                </li>
+
+            </ul>
+
+
+            <a href="{{ url_for('auth.appointment') }}"
+                class="advocate-btn">
+
+                Book Appointment
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+                    OUR CORE VALUES
+====================================================== -->
+
+<section class="core-values" id="values">
+
+
+    <div class="values-title reveal-up">
+
+
+        <h5>
+            OUR CORE VALUES
+        </h5>
+
+
+        <h2>
+
+            Principles That Guide Every Case
+
+        </h2>
+
+
+        <p>
+
+            At LegalEase, every legal service is built
+            on trust, integrity and professional excellence.
+            Our values define the way we serve every client.
+
+        </p>
+
+    </div>
+
+
+    <div class="values-grid">
+
+
+        <!-- VALUE 1 -->
+
+        <div class="value-card">
+
+            <div class="value-icon">
+
+                <i class="fa-solid fa-scale-balanced"></i>
+
+            </div>
+
+            <h3>
+                Integrity
+            </h3>
+
+            <p>
+
+                We maintain honesty, ethics and transparency
+                in every legal matter.
+
+            </p>
+
+        </div>
+
+
+        <!-- VALUE 2 -->
+
+        <div class="value-card">
+
+            <div class="value-icon">
+
+                <i class="fa-solid fa-handshake"></i>
+
+            </div>
+
+            <h3>
+                Trust
+            </h3>
+
+            <p>
+
+                Building long-term relationships through
+                reliable legal guidance and commitment.
+
+            </p>
+
+        </div>
+
+
+        <!-- VALUE 3 -->
+
+        <div class="value-card">
+
+            <div class="value-icon">
+
+                <i class="fa-solid fa-user-shield"></i>
+
+            </div>
+
+            <h3>
+                Confidentiality
+            </h3>
+
+            <p>
+
+                Every client's information remains secure,
+                protected and completely confidential.
+
+            </p>
+
+        </div>
+
+
+        <!-- VALUE 4 -->
+
+        <div class="value-card">
+
+            <div class="value-icon">
+
+                <i class="fa-solid fa-gavel"></i>
+
+            </div>
+
+            <h3>
+                Justice
+            </h3>
+
+            <p>
+
+                We work passionately to protect legal rights
+                with fairness and dedication.
+
+            </p>
+
+        </div>
+
+
+        <!-- VALUE 5 -->
+
+        <div class="value-card">
+
+            <div class="value-icon">
+
+                <i class="fa-solid fa-lightbulb"></i>
+
+            </div>
+
+            <h3>
+                Innovation
+            </h3>
+
+            <p>
+
+                Modern legal management with technology
+                for better client experience.
+
+            </p>
+
+        </div>
+
+
+        <!-- VALUE 6 -->
+
+        <div class="value-card">
+
+            <div class="value-icon">
+
+                <i class="fa-solid fa-award"></i>
+
+            </div>
+
+            <h3>
+                Excellence
+            </h3>
+
+            <p>
+
+                Delivering high-quality legal services
+                with professionalism and commitment.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+                        CTA
+====================================================== -->
+
+<section class="cta">
+
+
+    <div class="cta-content reveal-up">
+
+
+        <h5>
+            LET'S WORK TOGETHER
+        </h5>
+
+
+        <h2>
+
+            Need Professional Legal Assistance?
+
+        </h2>
+
+
+        <p>
+
+            Book a consultation today and receive trusted
+            legal guidance tailored to your needs.
+            We're here to help you every step of the way.
+
+        </p>
+
+
+        <div class="cta-buttons">
+
+
+            <a href="{{ url_for('auth.appointment') }}">
+
+                Book Appointment
+
+            </a>
+
+
+            <a href="{{ url_for('contact') }}">
+
+                Contact Us
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+                        FOOTER
+====================================================== -->
+
+<footer>
+
+
+    <div class="footer-container">
+
+
+        <!-- ABOUT -->
+
+        <div class="footer-about">
+
+            <h2>
+                LegalEase
+            </h2>
+
+            <p>
+
+                Professional Advocate Appointment &
+                Case Management System.
+
+            </p>
+
+        </div>
+
+
+        <!-- QUICK LINKS -->
+
+        <div class="footer-links">
+
+            <h3>
+                Quick Links
+            </h3>
+
+
+            <ul>
+
+
+                <li>
+
+                    <a href="{{ url_for('home') }}">
+                        Home
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="{{ url_for('auth.appointment') }}">
+                        Appointment
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="#why">
+                        Practice Area
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="{{ url_for('about') }}">
+                        About
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="{{ url_for('contact') }}">
+                        Contact
+                    </a>
+
+                </li>
+
+
+            </ul>
+
+        </div>
+
+
+        <!-- CONTACT -->
+
+        <div class="footer-contact">
+
+
+            <h3>
+                Contact
+            </h3>
+
+
+            <p>
+
+                <i class="fa-solid fa-phone"></i>
+
+                +91 9876543210
+
+            </p>
+
+
+            <p>
+
+                <i class="fa-solid fa-envelope"></i>
+
+                support@legalease.com
+
+            </p>
+
+
+            <p>
+
+                <i class="fa-solid fa-location-dot"></i>
+
+                Vengurla, Maharashtra
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER BOTTOM -->
+
+    <div class="footer-bottom">
+
+        © 2026 LegalEase. All Rights Reserved.
+
+    </div>
+
+</footer>
+
+
+
+<!-- =====================================================
+                        JAVASCRIPT
+====================================================== -->
+
+<script src="{{ url_for('static', filename='js/about.js') }}"></script>
+
+
+</body>
+
+</html>
